@@ -14,18 +14,17 @@ public class Utilisateur {
     private String ville;
     //par souci de simplicité, on utiliser String plutôt que char même si c'est moins sécurisé
     private String motDePasse;
-    private Long credit;
+    private long credit;
     private boolean administrateur;
-
 
     public Utilisateur() {
     }
 
-    public Utilisateur(String pseudo, String nom, String email, String prenom, String telephone, String rue, long codePostal, String ville, String motDePasse, Long credit, boolean administrateur) {
+    public Utilisateur(String pseudo, String nom, String prenom, String email, String telephone, String rue, long codePostal, String ville, String motDePasse, long credit, boolean administrateur) {
         this.pseudo = pseudo;
         this.nom = nom;
-        this.email = email;
         this.prenom = prenom;
+        this.email = email;
         this.telephone = telephone;
         this.rue = rue;
         this.codePostal = codePostal;
@@ -35,30 +34,30 @@ public class Utilisateur {
         this.administrateur = administrateur;
     }
 
-    public Utilisateur(long id_Utilisateur, String pseudo, String nom, String prenom, String email, String telephone, String rue, long codePostal, String ville, String motDePasse, boolean administrateur, Long credit) {
+    public Utilisateur(long id_Utilisateur, String pseudo, String nom, String telephone, String prenom, String email, String rue, long codePostal, String ville, String motDePasse, long credit, boolean administrateur) {
         this.id_Utilisateur = id_Utilisateur;
         this.pseudo = pseudo;
         this.nom = nom;
+        this.telephone = telephone;
         this.prenom = prenom;
         this.email = email;
-        this.telephone = telephone;
         this.rue = rue;
         this.codePostal = codePostal;
         this.ville = ville;
         this.motDePasse = motDePasse;
-        this.administrateur = administrateur;
         this.credit = credit;
+        this.administrateur = administrateur;
     }
 
-    public Utilisateur(String pseudo, String nom, String prenom, String email, String telephone, long codePostal, String ville, String rue) {
+    public Utilisateur(String pseudo, String nom, String prenom, String email, String telephone, String rue, long codePostal, String ville) {
         this.pseudo = pseudo;
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
         this.telephone = telephone;
+        this.rue = rue;
         this.codePostal = codePostal;
         this.ville = ville;
-        this.rue = rue;
     }
 
     public long getId_Utilisateur() {
@@ -109,20 +108,20 @@ public class Utilisateur {
         this.telephone = telephone;
     }
 
-    public String getRue() {
-        return rue;
-    }
-
-    public void setRue(String rue) {
-        this.rue = rue;
-    }
-
     public long getCodePostal() {
         return codePostal;
     }
 
     public void setCodePostal(long codePostal) {
         this.codePostal = codePostal;
+    }
+
+    public String getRue() {
+        return rue;
+    }
+
+    public void setRue(String rue) {
+        this.rue = rue;
     }
 
     public String getVille() {
@@ -141,11 +140,11 @@ public class Utilisateur {
         this.motDePasse = motDePasse;
     }
 
-    public Long getCredit() {
+    public long getCredit() {
         return credit;
     }
 
-    public void setCredit(Long credit) {
+    public void setCredit(long credit) {
         this.credit = credit;
     }
 
@@ -160,7 +159,7 @@ public class Utilisateur {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Utilisateur that)) return false;
-        return id_Utilisateur == that.id_Utilisateur && codePostal == that.codePostal && administrateur == that.administrateur && Objects.equals(pseudo, that.pseudo) && Objects.equals(nom, that.nom) && Objects.equals(prenom, that.prenom) && Objects.equals(email, that.email) && Objects.equals(telephone, that.telephone) && Objects.equals(rue, that.rue) && Objects.equals(ville, that.ville) && Objects.equals(motDePasse, that.motDePasse) && Objects.equals(credit, that.credit);
+        return id_Utilisateur == that.id_Utilisateur && codePostal == that.codePostal && credit == that.credit && administrateur == that.administrateur && Objects.equals(pseudo, that.pseudo) && Objects.equals(nom, that.nom) && Objects.equals(prenom, that.prenom) && Objects.equals(email, that.email) && Objects.equals(telephone, that.telephone) && Objects.equals(rue, that.rue) && Objects.equals(ville, that.ville) && Objects.equals(motDePasse, that.motDePasse);
     }
 
     @Override
