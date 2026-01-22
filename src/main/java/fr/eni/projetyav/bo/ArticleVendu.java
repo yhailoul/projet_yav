@@ -1,0 +1,154 @@
+package fr.eni.projetyav.bo;
+
+import java.time.LocalDate;
+import java.util.Objects;
+
+public class ArticleVendu {
+
+    private long id_article;
+    private String nomArticle;
+    private String description;
+    private LocalDate dateDebutEnchere;
+    private LocalDate dateFinEnchere;
+    private long miseAPrix;
+    private long prixVente;
+    private boolean etatVente;
+    private Utilisateur utilisateur;
+    private Categorie categorie;
+
+    public ArticleVendu() {
+    }
+
+    public ArticleVendu(String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, long prixVente, Utilisateur utilisateur, boolean etatVente, Categorie categorie) {
+        this.nomArticle = nomArticle;
+        this.description = description;
+        this.dateDebutEnchere = dateDebutEnchere;
+        this.dateFinEnchere = dateFinEnchere;
+        this.miseAPrix = miseAPrix;
+        this.prixVente = prixVente;
+        this.utilisateur = utilisateur;
+        this.etatVente = etatVente;
+        this.categorie = categorie;
+    }
+
+    public ArticleVendu(long id_article, String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, long prixVente, boolean etatVente, Utilisateur utilisateur, Categorie categorie) {
+        this.id_article = id_article;
+        this.nomArticle = nomArticle;
+        this.description = description;
+        this.dateDebutEnchere = dateDebutEnchere;
+        this.dateFinEnchere = dateFinEnchere;
+        this.miseAPrix = miseAPrix;
+        this.prixVente = prixVente;
+        this.etatVente = etatVente;
+        this.utilisateur = utilisateur;
+        this.categorie = categorie;
+    }
+
+    public String getNomArticle() {
+        return nomArticle;
+    }
+
+    public void setNomArticle(String nomArticle) {
+        this.nomArticle = nomArticle;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public LocalDate getDateDebutEnchere() {
+        return dateDebutEnchere;
+    }
+
+    public void setDateDebutEnchere(LocalDate dateDebutEnchere) {
+        this.dateDebutEnchere = dateDebutEnchere;
+    }
+
+    public LocalDate getDateFinEnchere() {
+        return dateFinEnchere;
+    }
+
+    public void setDateFinEnchere(LocalDate dateFinEnchere) {
+        this.dateFinEnchere = dateFinEnchere;
+    }
+
+    public long getId_article() {
+        return id_article;
+    }
+
+    public void setId_article(long id_article) {
+        this.id_article = id_article;
+    }
+
+    public long getMiseAPrix() {
+        return miseAPrix;
+    }
+
+    public void setMiseAPrix(long miseAPrix) {
+        this.miseAPrix = miseAPrix;
+    }
+
+    public boolean isEtatVente() {
+        return etatVente;
+    }
+
+    public void setEtatVente(boolean etatVente) {
+        this.etatVente = etatVente;
+    }
+
+    public long getPrixVente() {
+        return prixVente;
+    }
+
+    public void setPrixVente(long prixVente) {
+        this.prixVente = prixVente;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
+    }
+
+    public Categorie getCategorie() {
+        return categorie;
+    }
+
+    public void setCategorie(Categorie categorie) {
+        this.categorie = categorie;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof ArticleVendu that)) return false;
+        return id_article == that.id_article && miseAPrix == that.miseAPrix && prixVente == that.prixVente && etatVente == that.etatVente && Objects.equals(nomArticle, that.nomArticle) && Objects.equals(description, that.description) && Objects.equals(dateDebutEnchere, that.dateDebutEnchere) && Objects.equals(dateFinEnchere, that.dateFinEnchere) && Objects.equals(utilisateur, that.utilisateur) && Objects.equals(categorie, that.categorie);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id_article, nomArticle, description, dateDebutEnchere, dateFinEnchere, miseAPrix, prixVente, etatVente, utilisateur, categorie);
+    }
+
+    @Override
+    public String toString() {
+        final StringBuffer sb = new StringBuffer("ArticleVendu{");
+        sb.append("id_article=").append(id_article);
+        sb.append(", nomArticle='").append(nomArticle).append('\'');
+        sb.append(", description='").append(description).append('\'');
+        sb.append(", dateDebutEnchere=").append(dateDebutEnchere);
+        sb.append(", dateFinEnchere=").append(dateFinEnchere);
+        sb.append(", miseAPrix=").append(miseAPrix);
+        sb.append(", prixVente=").append(prixVente);
+        sb.append(", etatVente=").append(etatVente);
+        sb.append(", utilisateur=").append(utilisateur);
+        sb.append(", categorie=").append(categorie);
+        sb.append('}');
+        return sb.toString();
+    }
+}

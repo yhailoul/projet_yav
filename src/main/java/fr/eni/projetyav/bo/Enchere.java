@@ -4,30 +4,28 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 public class Enchere {
-    private long id_enchere ;
+    private long id_enchere;
     private LocalDate dateEnchere;
     private long montantEnchere;
+    private ArticleVendu articleVendu;
+    private Utilisateur utilisateur;
 
     public Enchere() {
     }
 
-    public Enchere(LocalDate dateEnchere, long montantEnchere) {
+    public Enchere(LocalDate dateEnchere, long montantEnchere, ArticleVendu articleVendu, Utilisateur utilisateur) {
         this.dateEnchere = dateEnchere;
         this.montantEnchere = montantEnchere;
+        this.articleVendu = articleVendu;
+        this.utilisateur = utilisateur;
     }
 
-    public Enchere(long id_enchere, LocalDate dateEnchere, long montantEnchere) {
+    public Enchere(long id_enchere, LocalDate dateEnchere, long montantEnchere, ArticleVendu articleVendu, Utilisateur utilisateur) {
         this.id_enchere = id_enchere;
         this.dateEnchere = dateEnchere;
         this.montantEnchere = montantEnchere;
-    }
-
-    public long getMontantEnchere() {
-        return montantEnchere;
-    }
-
-    public void setMontantEnchere(long montantEnchere) {
-        this.montantEnchere = montantEnchere;
+        this.articleVendu = articleVendu;
+        this.utilisateur = utilisateur;
     }
 
     public long getId_enchere() {
@@ -46,15 +44,39 @@ public class Enchere {
         this.dateEnchere = dateEnchere;
     }
 
+    public long getMontantEnchere() {
+        return montantEnchere;
+    }
+
+    public void setMontantEnchere(long montantEnchere) {
+        this.montantEnchere = montantEnchere;
+    }
+
+    public ArticleVendu getArticleVendu() {
+        return articleVendu;
+    }
+
+    public void setArticleVendu(ArticleVendu articleVendu) {
+        this.articleVendu = articleVendu;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Enchere enchere)) return false;
-        return id_enchere == enchere.id_enchere && montantEnchere == enchere.montantEnchere && Objects.equals(dateEnchere, enchere.dateEnchere);
+        return id_enchere == enchere.id_enchere && montantEnchere == enchere.montantEnchere && Objects.equals(dateEnchere, enchere.dateEnchere) && Objects.equals(articleVendu, enchere.articleVendu) && Objects.equals(utilisateur, enchere.utilisateur);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id_enchere, dateEnchere, montantEnchere);
+        return Objects.hash(id_enchere, dateEnchere, montantEnchere, articleVendu, utilisateur);
     }
 
     @Override
@@ -63,6 +85,8 @@ public class Enchere {
         sb.append("id_enchere=").append(id_enchere);
         sb.append(", dateEnchere=").append(dateEnchere);
         sb.append(", montantEnchere=").append(montantEnchere);
+        sb.append(", articleVendu=").append(articleVendu);
+        sb.append(", utilisateur=").append(utilisateur);
         sb.append('}');
         return sb.toString();
     }
