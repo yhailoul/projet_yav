@@ -1,4 +1,4 @@
-package fr.eni.projetyav.controller;
+package fr.eni.projetyav.converter;
 
 public class StringToArticleVenduConverter {
 }
