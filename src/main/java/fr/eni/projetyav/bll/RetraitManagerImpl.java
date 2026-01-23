@@ -1,4 +1,4 @@
 package fr.eni.projetyav.bll;
 
-public class RetraitManagerImpl {
+public class RetraitManagerImpl implements RetraitManager {
 }

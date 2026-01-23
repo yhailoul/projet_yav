@@ -1,4 +1,4 @@
 package fr.eni.projetyav.bll;
 
-public class ArticleVenduManagerImpl {
+public class ArticleVenduManagerImpl implements ArticleVenduManager{
 }

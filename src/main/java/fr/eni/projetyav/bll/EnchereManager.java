@@ -7,19 +7,21 @@ import java.util.List;
 
 public interface EnchereManager {
 
-//    //l'utilisateur connecté ou pas y a accès
-    List<Enchere>  voirToutesLesEncheres();
-
-    void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere);
-
-    void creerEnchere(Enchere enchere);
-
-    void trouverEnchereParId(long id);
-
-    //possibilité de modifier jusqu'au début des enchères me semble t il
-    void modifEnchere(Enchere enchere);
-
-    void supprimerEnchere(long id);
+//    //JE LAISSE TOUT EN COMMENTAIRE, JE COMMENCE FINALLY PAR LA DAL
+////    //l'utilisateur connecté ou pas y a accès
+//    List<Enchere>  voirToutesLesEncheres();
+//
+//    void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere);
+//
+//    void creerEnchere(Enchere enchere);
+//
+//    void trouverEnchereParId(long id);
+//
+//    //possibilité de modifier jusqu'au début des enchères me semble t il
+//    void modifEnchere(Enchere enchere);
+//
+//    //ou annulerVente? le nom du diagramme etat vente
+//    void supprimerEnchere(long id);
 
 
 }
