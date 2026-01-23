@@ -6,6 +6,8 @@ public class EnchereRepositorySql {
 
     //LES FONCTIONS SONT A IMPLEMENTER CORRECTEMENT ;)
 
+
+    //JE SAIS PAS SI LES FONCTIONS ONT LEUR PLACE ICI OU DANS BLL IMPL
     void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere){
     //propose prix en point > prix actuel ET si comptepoints ne finit pas dans le négatif
     //if encheres possible { crédit débité au montant proposé}
