@@ -15,6 +15,6 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     public boolean utilisateurExiste (String pseudo, String mot_de_passe) {
-        Utilisateur utilisateur = UtilisateurRepository.
+        Utilisateur utilisateur = UtilisateurRepository.seConnecter(pseudo,mot_de_passe);
     }
 }
