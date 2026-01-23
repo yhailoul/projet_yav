@@ -1,14 +1,25 @@
 package fr.eni.projetyav.bll;
 
 import fr.eni.projetyav.bo.Enchere;
+import fr.eni.projetyav.bo.Utilisateur;
 
 import java.util.List;
 
 public interface EnchereManager {
 
 //    //l'utilisateur connecté ou pas y a accès
-    List<Enchere> voirToutesLesEncheres();
+    List<Enchere>  voirToutesLesEncheres();
 
+    void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere);
+
+    void creerEnchere(Enchere enchere);
+
+    void trouverEnchereParId(long id);
+
+    //possibilité de modifier jusqu'au début des enchères me semble t il
+    void modifEnchere(Enchere enchere);
+
+    void supprimerEnchere(long id);
 
 
 }

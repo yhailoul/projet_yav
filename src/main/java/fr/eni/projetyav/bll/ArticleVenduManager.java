@@ -15,6 +15,8 @@ public interface ArticleVenduManager {
     //l'utilisateur cherche pour annuler vente?
     ArticleVendu chercherArticleVendu(long id);
 
+    ArticleVendu chercherArticleVenduNom()
+
 
 
 }
