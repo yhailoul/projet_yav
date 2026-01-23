@@ -14,13 +14,12 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         this.utilisateurRepository = utilisateurRepository;
     }
     @Override
-    public Boolean utilisateurExiste(String pseudo, String mot_de_passe) {
+    public Utilisateur utilisateurExiste(String pseudo, String mot_de_passe) {
         Utilisateur user = this.utilisateurRepository.seConnecter(pseudo, mot_de_passe);
-       //je cherche à voir si l'utilisateur existe dans ma BDD pour pouvoir par la suite confirmer sa connexion
         if (user != null && user.getMotDePasse().equals(mot_de_passe)) {
-            return true;
+            return user;
         }
-        return false;
+        return null;
     }
     @Override
     public void CanInsertUserIntoDb(Utilisateur utilisateur){

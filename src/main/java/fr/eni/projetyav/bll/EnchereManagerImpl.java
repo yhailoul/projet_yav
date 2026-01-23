@@ -1,4 +1,4 @@
 package fr.eni.projetyav.bll;
 
-public class EnchereManagerImpl {
+public class EnchereManagerImpl implements EnchereManager {
 }
