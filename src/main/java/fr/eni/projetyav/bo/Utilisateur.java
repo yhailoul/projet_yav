@@ -21,21 +21,6 @@ public class Utilisateur {
     public Utilisateur() {
     }
 
-    public Utilisateur(String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String motDePasse, long credit, boolean administrateur, boolean actif) {
-        this.pseudo = pseudo;
-        this.nom = nom;
-        this.prenom = prenom;
-        this.email = email;
-        this.telephone = telephone;
-        this.rue = rue;
-        this.codePostal = codePostal;
-        this.ville = ville;
-        this.motDePasse = motDePasse;
-        this.credit = credit;
-        this.administrateur = administrateur;
-        this.actif = actif;
-    }
-
     public Utilisateur(long id_utilisateur, String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String motDePasse, long credit, boolean administrateur, boolean actif) {
         this.id_utilisateur = id_utilisateur;
         this.pseudo = pseudo;
@@ -52,15 +37,19 @@ public class Utilisateur {
         this.actif = actif;
     }
 
-    public Utilisateur(String pseudo, String nom, String email, String prenom, long telephone, String rue, long codePostal, String ville) {
+    public Utilisateur(String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String motDePasse, long credit, boolean administrateur, boolean actif) {
         this.pseudo = pseudo;
         this.nom = nom;
-        this.email = email;
         this.prenom = prenom;
+        this.email = email;
         this.telephone = telephone;
         this.rue = rue;
         this.codePostal = codePostal;
         this.ville = ville;
+        this.motDePasse = motDePasse;
+        this.credit = credit;
+        this.administrateur = administrateur;
+        this.actif = actif;
     }
 
     public long getId_utilisateur() {
@@ -127,20 +116,20 @@ public class Utilisateur {
         this.codePostal = codePostal;
     }
 
-    public String getMotDePasse() {
-        return motDePasse;
-    }
-
-    public void setMotDePasse(String motDePasse) {
-        this.motDePasse = motDePasse;
-    }
-
     public String getVille() {
         return ville;
     }
 
     public void setVille(String ville) {
         this.ville = ville;
+    }
+
+    public String getMotDePasse() {
+        return motDePasse;
+    }
+
+    public void setMotDePasse(String motDePasse) {
+        this.motDePasse = motDePasse;
     }
 
     public long getCredit() {
@@ -168,33 +157,21 @@ public class Utilisateur {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (!(o instanceof Utilisateur that)) return false;
-        return id_utilisateur == that.id_utilisateur && telephone == that.telephone && codePostal == that.codePostal && credit == that.credit && administrateur == that.administrateur && actif == that.actif && Objects.equals(pseudo, that.pseudo) && Objects.equals(nom, that.nom) && Objects.equals(prenom, that.prenom) && Objects.equals(email, that.email) && Objects.equals(rue, that.rue) && Objects.equals(ville, that.ville) && Objects.equals(motDePasse, that.motDePasse);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id_utilisateur, pseudo, nom, prenom, email, telephone, rue, codePostal, ville, motDePasse, credit, administrateur, actif);
-    }
-
-    @Override
     public String toString() {
-        final StringBuffer sb = new StringBuffer("Utilisateur{");
-        sb.append("id_utilisateur=").append(id_utilisateur);
-        sb.append(", pseudo='").append(pseudo).append('\'');
-        sb.append(", nom='").append(nom).append('\'');
-        sb.append(", prenom='").append(prenom).append('\'');
-        sb.append(", email='").append(email).append('\'');
-        sb.append(", telephone=").append(telephone);
-        sb.append(", rue='").append(rue).append('\'');
-        sb.append(", codePostal=").append(codePostal);
-        sb.append(", ville='").append(ville).append('\'');
-        sb.append(", motDePasse='").append(motDePasse).append('\'');
-        sb.append(", credit=").append(credit);
-        sb.append(", administrateur=").append(administrateur);
-        sb.append(", actif=").append(actif);
-        sb.append('}');
-        return sb.toString();
+        return "Utilisateur{" +
+                "id_utilisateur=" + id_utilisateur +
+                ", pseudo='" + pseudo + '\'' +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", email='" + email + '\'' +
+                ", telephone=" + telephone +
+                ", rue='" + rue + '\'' +
+                ", codePostal=" + codePostal +
+                ", ville='" + ville + '\'' +
+                ", motDePasse='" + motDePasse + '\'' +
+                ", credit=" + credit +
+                ", administrateur=" + administrateur +
+                ", actif=" + actif +
+                '}';
     }
 }
