@@ -23,14 +23,14 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
 
     @Override
     public void creerCompte(Utilisateur utilisateur) {
-        //récupération de l'id
+        //creation d'un id
         GeneratedKeyHolder key = new GeneratedKeyHolder();
         String sql = "insert into utilisateur (pseudo, nom,prenom, email, telephone,rue, code_postal,ville, mot_de_passe, credit, administrateur, actif) values (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif)";
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(utilisateur);
 
         namedParameterJdbcTemplate.update(sql, map, key);
 
-        //récupération de l'id s'il existe
+        //si la key a une valeur, cette valeur sera ajoutée à la creation de l'utilisateur.
         if (key.getKey() != null) {
             utilisateur.setId_utilisateur(key.getKey().longValue());
         }
