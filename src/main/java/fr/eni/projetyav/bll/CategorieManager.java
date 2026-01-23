@@ -7,8 +7,14 @@ import java.util.List;
 
 public interface CategorieManager {
 
-//    //Yasmine l'administrateur seul peut créer une catégorie
-//    void ajouterCategorie(Categorie categorie);
+//    l'administrateur seul peut créer une catégorie, modif et supprimer
+    void ajouterCategorie(Categorie categorie);
+
+    void modifCategorie(Categorie categorie);
+
+    void supprimer(long id);
+
+
 
 //    //essentiellement utilisé dans la page d'accueil
     List<Categorie> listeCategorie();
