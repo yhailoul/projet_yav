@@ -15,7 +15,7 @@ public class EnchereRepositorySql {
         //double propositionActuelle;
     // if (nouvelleProposition > propositionActuelle) AND (nouvelleProposition <= utilisateur.getCredit()){
         //utilisateur.getCredit()= utilisateur.getCredit() - nouvelleProposition;
-        propositionActuelle.getUtilisateur()
+//        propositionActuelle.getUtilisateur()
 
     }
 
