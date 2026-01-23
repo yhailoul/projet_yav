@@ -36,15 +36,16 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         }
     }
 
-
-    @Override
-    public void seConnecter(String pseudo, String mot_de_passe) {
+        @Override
+        //fait la même chose que dans getbyId()
+    public  Utilisateur seConnecter(String pseudo, String mot_de_passe) {
         String sql = "select *  from utilisateur where pseudo =:pseudo and mot_de_passe=:mot_de_passe";
         MapSqlParameterSource map = new MapSqlParameterSource();
         map.addValue("pseudo",pseudo);
         map.addValue("mot_de_passe", mot_de_passe);
-        namedParameterJdbcTemplate.queryForObject(sql,map, new BeanPropertyRowMapper<>(Utilisateur.class));
+        Utilisateur user = namedParameterJdbcTemplate.queryForObject(sql, map, new BeanPropertyRowMapper<>(Utilisateur.class));
 
+        return user;
     }
 
     @Override
