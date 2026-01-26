@@ -2,6 +2,7 @@ package fr.eni.projetyav.bll;
 
 
 import fr.eni.projetyav.bo.Utilisateur;
+import fr.eni.projetyav.dto.ModificationProfilDTO;
 
 public interface UtilisateurService {
 
@@ -9,4 +10,7 @@ public interface UtilisateurService {
 
 
     void CanInsertUserIntoDb(Utilisateur utilisateur);
+
+    // champs qu'on peut modifier: pseudo nom prenom email telephone rue code postal ville
+    Utilisateur modificationProfil (long id_utilisateur, ModificationProfilDTO profilDTO);
 }

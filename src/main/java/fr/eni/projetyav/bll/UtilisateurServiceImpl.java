@@ -2,6 +2,7 @@ package fr.eni.projetyav.bll;
 
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dal.UtilisateurRepository;
+import fr.eni.projetyav.dto.ModificationProfilDTO;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -40,6 +41,44 @@ public class UtilisateurServiceImpl implements UtilisateurService {
             //insertion de l'utilisateur que si ce qu'il a été saisi respectent les différentes regex
             this.utilisateurRepository.creerCompte(utilisateur);
         }
+    }
+
+    @Override
+    public Utilisateur modificationProfil(long id_utilisateur, ModificationProfilDTO profilDTO){
+        //je récupère l'utilisateur que je veux modifier depuis la BDD
+        Utilisateur utilisateur = utilisateurRepository.findById(id_utilisateur);
+        //je ne modifie que dans les champs fournis
+        /*en gros je vérifie que ce que je dois modifier a déja quelquechose,
+        je ne peux pas modifier quelquechose qui n'existe pas ou qui a valeu null
+        */
+        //pseudo
+        if (profilDTO.getPseudo() != null && !profilDTO.getPseudo().trim().isEmpty())
+            utilisateur.setPseudo(profilDTO.getPseudo().trim());
+        //nom
+        if (profilDTO.getNom() != null && !profilDTO.getNom().trim().isEmpty())
+            utilisateur.setNom(profilDTO.getNom().trim());
+        //prenom
+        if (profilDTO.getPrenom() != null && !profilDTO.getPrenom().trim().isEmpty())
+            utilisateur.setPrenom(profilDTO.getNom().trim());
+        //email
+        if (profilDTO.getEmail() != null && !profilDTO.getEmail().trim().isEmpty())
+            utilisateur.setEmail(profilDTO.getEmail().trim());
+        //telephone
+        if (profilDTO.getTelephone() != null && !profilDTO.getTelephone().trim().isEmpty())
+            utilisateur.setTelephone(Long.parseLong(profilDTO.getTelephone().trim()));
+        //rue
+        if (profilDTO.getRue() != null && !profilDTO.getRue().trim().isEmpty())
+            utilisateur.setRue(profilDTO.getRue().trim());
+        //code postal
+        if (profilDTO.getCodePostal() != null && !profilDTO.getCodePostal().trim().isEmpty())
+            utilisateur.setCodePostal(Long.parseLong(profilDTO.getCodePostal().trim()));
+        //ville
+        if (profilDTO.getVille() != null && !profilDTO.getVille().trim().isEmpty())
+            utilisateur.setVille(profilDTO.getVille().trim());
+        utilisateurRepository.creerCompte(utilisateur);
+        return utilisateur;
 
     }
+
+
 }

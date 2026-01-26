@@ -25,7 +25,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
     public void creerCompte(Utilisateur utilisateur) {
         //creation d'un id
         GeneratedKeyHolder key = new GeneratedKeyHolder();
-        String sql = "insert into utilisateur (pseudo, nom,prenom, email, telephone,rue, code_postal,ville, mot_de_passe, credit, administrateur, actif) values (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif)";
+        String sql = "insert into utilisateur (pseudo, nom,prenom, email, telephone,rue, code_postal,ville, mot_de_passe, credit, administrateur, actif) values (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :motDePasse, :credit, :administrateur, :actif)";
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(utilisateur);
 
         namedParameterJdbcTemplate.update(sql, map, key);
@@ -39,7 +39,10 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         @Override
         //fait la même chose que dans getbyId()
     public  Utilisateur seConnecter(String pseudo, String mot_de_passe) {
-        String sql = "select *  from utilisateur where pseudo =:pseudo and mot_de_passe=:mot_de_passe";
+        /*mot_de_passe=:motDePasse (pour avoir le getter plus facilement
+         même chose pour code_postal=:codePostal*/
+
+        String sql = "select *  from utilisateur where pseudo =:pseudo and mot_de_passe=:motDePasse";
         MapSqlParameterSource map = new MapSqlParameterSource();
         map.addValue("pseudo",pseudo);
         map.addValue("mot_de_passe", mot_de_passe);
@@ -48,9 +51,27 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         return user;
     }
 
-    @Override
-    public void miseAJourDuCompte() {
+ @Override
+ public Utilisateur findById(long id_utilisateur){
+        String sql="select * from utilisateur where id_utilisateur=:id_utilisateur";
+        MapSqlParameterSource map = new MapSqlParameterSource();
+                map.addValue("id_utilisateur", id_utilisateur);
+     Utilisateur user = namedParameterJdbcTemplate.queryForObject(sql, map, new BeanPropertyRowMapper<>(Utilisateur.class));
+        return user;
+ }
 
+    /*
+    ce qu'on s'attend de moi c'est que je dois pouvoir modifier chaque attribut de la classe utilisateur
+    (pseudo nom prenom email telephone rue code postal ville)
+    et que l'utilisateur devrait pouvoir changer que ce qu'il veut et pas tout
+    */
+
+    @Override
+    public void miseAJourDuCompte(Utilisateur profilUtilisateur) {
+        //select * from mission where id = :id;
+        String sql = "update utilisateur  set pseudo=:pseudo, nom=:nom,prenom=:prenom, email=:email, telephone=:telephone,rue=:rue, code_postal=:codePostal,ville=:ville where id_utilisateur = :id_utilisateur";
+        BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(profilUtilisateur);
+        namedParameterJdbcTemplate.update(sql,map);
     }
 
     @Override
