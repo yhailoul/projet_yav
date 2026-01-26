@@ -1,9 +1,42 @@
 <!DOCTYPE html>
-<html data-th-replace="~{layout/layout :: frag-layout (title= ~{:: title},content= ~{::main} )}">
-    <meta charset="UTF-8">
-    <title>Title</title>
+<html data-th-replace="~{layout/layout :: frag-layout
+						(title= ~{:: title},
+						content= ~{::main} )}">
+<head>
+    <title>Se connecter</title>
+    <link rel="stylesheet" href="/css/connexion.css">
+</head>
+<body>
 <main>
-    <h2></h2>
+    <div>
+        <h1>Se connecter</h1>
 
+        <form>
+
+            <div>
+                <label for="idIdentifiant">Identifiant</label>
+                <input type="text" id="idIdentifiant" placeholder="Entrez votre email ou pseudo" required>
+            </div>
+
+            <div>
+                <label for="idMdp">Mot de passe</label>
+                <input type="password" id="idMdp" placeholder="Entrez votre mot de passe" required>
+            </div>
+
+            <div>
+                <input type="checkbox" id="idRappel">
+                <label for="idRappel">Se souvenir de moi</label>
+            </div>
+
+            <div>
+                <button type="submit">Connexion</button>
+            </div>
+        </form>
+        <div>
+            <button>Creer un compte</button>
+        </div>
+    </div>
 </main>
+
+</body>
 </html>
