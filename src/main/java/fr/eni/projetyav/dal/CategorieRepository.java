@@ -1,8 +1,10 @@
 package fr.eni.projetyav.dal;
 
 import fr.eni.projetyav.bo.Categorie;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
+
 
 public interface CategorieRepository {
 
@@ -12,10 +14,10 @@ public interface CategorieRepository {
 
     void modifCategorie(Categorie categorie);
 
-    void supprimer(long id);
+    void supprimerCategorie(long id);
 
-
+    Categorie trouverCategorieParId(long id);
 
     //essentiellement utilisé dans la page d'accueil
-    List<Categorie> listeCategorie();
+    List<Categorie> voirLesCategories();
 }

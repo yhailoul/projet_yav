@@ -19,6 +19,16 @@ public class ArticleVendu {
     public ArticleVendu() {
     }
 
+    //constructeur pour l'ajout
+    public ArticleVendu(String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, Categorie categorie) {
+        this.nomArticle = nomArticle;
+        this.description = description;
+        this.dateDebutEnchere = dateDebutEnchere;
+        this.dateFinEnchere = dateFinEnchere;
+        this.miseAPrix = miseAPrix;
+        this.categorie = categorie;
+    }
+
     public ArticleVendu(String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, long prixVente, Utilisateur utilisateur, boolean etatVente, Categorie categorie) {
         this.nomArticle = nomArticle;
         this.description = description;
