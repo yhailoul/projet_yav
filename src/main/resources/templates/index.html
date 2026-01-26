@@ -2,6 +2,56 @@
 <html data-th-replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
 						content= ~{::main} )}">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des enchères</title>
+</head>
+<body>
 <main>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="inscription.html">S'inscrire</a></li>
+                <li><a href="seConnecter.html">Se connecter</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <h2>YAV-Enchere</h2>
+        <h1>Liste des enchères</h1>
+    </section>
+
+    <form action="#" method="get">
+        <h3>Filtres:</h3>
+
+        <div >
+            <label>
+                <input type="text" name="nomArticle" placeholder="Nom d'article">
+            </label>
+        </div>
+
+        <div>
+            <label for="idCategorie">Catégorie :</label>
+            <select id="idCategorie">
+                <option value="">Selection</option>
+            </select>
+        </div>
+
+        <div>
+            <div>
+            <!-- a faire-->
+            </div>
+            <div>
+                <!-- a faire-->
+            </div>
+        </div>
+
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <div class="resultats">
+    </div>
 </main>
+</body>
 </html>
