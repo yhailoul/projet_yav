@@ -7,7 +7,7 @@ import java.util.List;
 public interface ArticleVenduRepository {
 
     //    je sais pas si y'a besoin d'avoir une liste d'articles
-    List<ArticleVendu> voirArticleVenduParId (long id);
+    List<ArticleVendu> voirArticleVendu ();
 
     //l'utilisateur cherche pour annuler vente?
     ArticleVendu chercherArticleVendu(long id);
