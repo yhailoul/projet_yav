@@ -2,8 +2,10 @@ package fr.eni.projetyav.dal;
 
 import fr.eni.projetyav.bo.Enchere;
 import fr.eni.projetyav.bo.Utilisateur;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
+
 
 public interface EnchereRepository {
 
@@ -14,7 +16,7 @@ public interface EnchereRepository {
 
     void creerEnchere(Enchere enchere);
 
-    void trouverEnchereParId(long id);
+    public Enchere trouverEnchereParId(long id);
 
     //possibilité de modifier jusqu'au début des enchères me semble t il
     void modifEnchere(Enchere enchere);

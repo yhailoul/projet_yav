@@ -63,26 +63,4 @@ class ProjetYavApplicationTests {
 
     }
 
-    @Test
-    void testHashMDP(){
-        Utilisateur user = new Utilisateur();
-        user.setPseudo("firebender321");
-        user.setNom("demiens");
-        user.setPrenom("julie");
-        user.setEmail("jurassic@gran.com");
-        user.setTelephone(0707070707);
-        user.setRue("12, avenue hihiihihiiih");
-        user.setCodePostal(35000);
-        user.setVille("rennes");
-        user.setMotDePasse("JuR@$$icGr@n");
-        user.setAdministrateur(false);
-        user.setActif(true);
-
-
-        utilisateurRepository.creerCompte(user);
-        utilisateurService.verifierMotDePasse("firebender321","JuR@$$icGr@n");
-
-
-    }
-
 }

@@ -5,10 +5,31 @@ import java.util.Objects;
 
 public class ArticleVendu {
 
+
+    //clef étrangères
+    private long id_utilisateur;
+    private long id_categorie;
+
     private long id_article;
     private String nomArticle;
     private String description;
     private LocalDate dateDebutEnchere;
+
+    public ArticleVendu(long id_utilisateur, long id_categorie, long id_article, String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, long prixVente, boolean etatVente, Utilisateur utilisateur, Categorie categorie) {
+        this.id_utilisateur = id_utilisateur;
+        this.id_categorie = id_categorie;
+        this.id_article = id_article;
+        this.nomArticle = nomArticle;
+        this.description = description;
+        this.dateDebutEnchere = dateDebutEnchere;
+        this.dateFinEnchere = dateFinEnchere;
+        this.miseAPrix = miseAPrix;
+        this.prixVente = prixVente;
+        this.etatVente = etatVente;
+        this.utilisateur = utilisateur;
+        this.categorie = categorie;
+    }
+
     private LocalDate dateFinEnchere;
     private long miseAPrix;
     private long prixVente;
@@ -17,6 +38,16 @@ public class ArticleVendu {
     private Categorie categorie;
 
     public ArticleVendu() {
+    }
+
+    //constructeur pour l'ajout
+    public ArticleVendu(String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, Categorie categorie) {
+        this.nomArticle = nomArticle;
+        this.description = description;
+        this.dateDebutEnchere = dateDebutEnchere;
+        this.dateFinEnchere = dateFinEnchere;
+        this.miseAPrix = miseAPrix;
+        this.categorie = categorie;
     }
 
     public ArticleVendu(String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, long prixVente, Utilisateur utilisateur, boolean etatVente, Categorie categorie) {
@@ -44,6 +75,21 @@ public class ArticleVendu {
         this.categorie = categorie;
     }
 
+    public long getId_utilisateur() {
+        return id_utilisateur;
+    }
+
+    public void setId_utilisateur(long id_utilisateur) {
+        this.id_utilisateur = id_utilisateur;
+    }
+
+    public long getId_categorie() {
+        return id_categorie;
+    }
+
+    public void setId_categorie(long id_categorie) {
+        this.id_categorie = id_categorie;
+    }
     public String getNomArticle() {
         return nomArticle;
     }
