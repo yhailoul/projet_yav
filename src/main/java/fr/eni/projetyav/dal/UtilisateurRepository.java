@@ -3,6 +3,8 @@ package fr.eni.projetyav.dal;
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dto.ModificationProfilDTO;
 
+import java.util.List;
+
 
 public interface UtilisateurRepository  {
 
@@ -17,10 +19,12 @@ public interface UtilisateurRepository  {
     Utilisateur findById(long id_utilisateur);
 
 
+    Utilisateur findByPseudo(String pseudo);
+
     void miseAJourDuCompte(Utilisateur profilUtilisateur);// je modifie un aspect du compte
+    boolean notUniquePseudoAndEmail (String pseudo, String email);
 
-
-    public void changementMDP (); //je modifie le mdp.
+    public void changementMDP (Utilisateur profilUtilisateur); //je modifie le mdp.
     public void deleteCompte(long id); //je delete un compte avec l'id du compte donné.
 
 }

@@ -1,5 +1,7 @@
 package fr.eni.projetyav.bo;
 
+import jakarta.validation.constraints.Size;
+
 import java.util.Objects;
 
 public class Utilisateur {
@@ -12,7 +14,9 @@ public class Utilisateur {
     private String rue;
     private long codePostal;
     private String ville;
-    //par souci de simplicité, on utiliser String plutôt que char même si c'est moins sécurisé
+    //par souci de simplicité, on utilisera String plutôt que char même si c'est moins sécurisé
+    //aussi, on va s'assurer que la taille du mot de passe rentre dans la base de données (car après hashage, le mot de passe augmente en taille)
+    @Size(min = 8, max = 70)
     private String motDePasse;
     private long credit;
     private boolean administrateur;

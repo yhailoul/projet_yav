@@ -13,4 +13,6 @@ public interface UtilisateurService {
 
     // champs qu'on peut modifier: pseudo nom prenom email telephone rue code postal ville
     Utilisateur modificationProfil (long id_utilisateur, ModificationProfilDTO profilDTO);
+
+    boolean verifierMotDePasse(String pseudo, String mdp);
 }

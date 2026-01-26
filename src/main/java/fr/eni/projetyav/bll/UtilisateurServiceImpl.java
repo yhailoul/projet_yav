@@ -3,13 +3,18 @@ package fr.eni.projetyav.bll;
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dal.UtilisateurRepository;
 import fr.eni.projetyav.dto.ModificationProfilDTO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService {
 
     UtilisateurRepository utilisateurRepository;
-
+    @Autowired
+    PasswordEncoder passwordEncoder;
     public UtilisateurServiceImpl(UtilisateurRepository utilisateurRepository) {
         super();
         this.utilisateurRepository = utilisateurRepository;
@@ -79,6 +84,19 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         return utilisateur;
 
     }
-
-
+    @Override
+    public boolean verifierMotDePasse(String pseudo, String mdp) {
+        Utilisateur utilisateur = utilisateurRepository.findByPseudo(pseudo);
+        if (utilisateur == null) {
+            return false;
+        }
+        return passwordEncoder.matches(mdp, utilisateur.getMotDePasse());
+    }
 }
+
+   // @Override
+
+
+
+
+
