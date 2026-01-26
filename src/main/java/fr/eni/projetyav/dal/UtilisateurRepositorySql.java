@@ -48,9 +48,27 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         return user;
     }
 
-    @Override
-    public void miseAJourDuCompte() {
+ @Override
+ public Utilisateur findById(long id_utilisateur){
+        String sql="select * from utilisateur where id_utilisateur=:id_utilisateur";
+        MapSqlParameterSource map = new MapSqlParameterSource();
+                map.addValue("id_utilisateur", id_utilisateur);
+     Utilisateur user = namedParameterJdbcTemplate.queryForObject(sql, map, new BeanPropertyRowMapper<>(Utilisateur.class));
+        return user;
+ }
 
+    /*
+    ce qu'on s'attend de moi c'est que je dois pouvoir modifier chaque attribut de la classe utilisateur
+    (pseudo nom prenom email telephone rue code postal ville)
+    et que l'utilisateur devrait pouvoir changer que ce qu'il veut et pas tout
+    */
+
+    @Override
+    public void miseAJourDuCompte(Utilisateur profilUtilisateur) {
+        //select * from mission where id = :id;
+        String sql = "update utilisateur  set pseudo=:pseudo, nom=:nom,prenom=:prenom, email=:email, telephone=:telephone,rue=:rue, code_postal=:code_postal,ville=:ville where id_utilisateur = :id_utilisateur";
+        BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(profilUtilisateur);
+        namedParameterJdbcTemplate.update(sql,map);
     }
 
     @Override

@@ -1,10 +1,7 @@
 package fr.eni.projetyav.dal;
 
 import fr.eni.projetyav.bo.Utilisateur;
-import jdk.jshell.execution.Util;
-
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+import fr.eni.projetyav.dto.ModificationProfilDTO;
 
 
 public interface UtilisateurRepository  {
@@ -16,7 +13,13 @@ public interface UtilisateurRepository  {
 
     public  Utilisateur seConnecter(String pseudo, String mot_de_passe);
 
-    public void  miseAJourDuCompte(); // je modifie un aspect du compte
+
+    Utilisateur findById(long id_utilisateur);
+
+
+    void miseAJourDuCompte(Utilisateur profilUtilisateur);// je modifie un aspect du compte
+
+
     public void changementMDP (); //je modifie le mdp.
     public void deleteCompte(long id); //je delete un compte avec l'id du compte donné.
 
