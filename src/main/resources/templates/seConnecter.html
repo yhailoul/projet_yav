@@ -6,6 +6,42 @@
     <meta charset="UTF-8">
     <title>Se connecter</title>
     <link rel="stylesheet" href="/css/connexion.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        form {
+            width: 300px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: aqua;
+        }
+
+
+        div {
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px; color: white;
+        }
+
+        button[type="submit"] {
+            background-color: green;
+        }
+
+        button[type="reset"] {
+            background-color: red;
+            margin-left: 10px;
+        }
+
+    </style>
 </head>
 <body>
 <main>
@@ -25,8 +61,8 @@
             </div>
 
             <div>
-                <input type="checkbox" id="idRappel">
-                <label for="idRappel">Se souvenir de moi</label>
+                <label for="idRappel">Se souvenir de moi</label> <input type="checkbox" id="idRappel">
+
             </div>
 
             <div>
@@ -34,7 +70,7 @@
             </div>
         </form>
         <div>
-            <button>Creer un compte</button>
+            <a href="inscription.html" >Creer un compte</a>
         </div>
     </div>
 </main>
