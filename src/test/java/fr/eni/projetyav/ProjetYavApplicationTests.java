@@ -1,9 +1,12 @@
 package fr.eni.projetyav;
 
 import fr.eni.projetyav.bll.UtilisateurService;
+import fr.eni.projetyav.bo.ArticleVendu;
+import fr.eni.projetyav.bo.Categorie;
+import fr.eni.projetyav.bo.Enchere;
 import fr.eni.projetyav.bo.Utilisateur;
-import fr.eni.projetyav.dal.UtilisateurRepository;
-import fr.eni.projetyav.dto.ModificationProfilDTO;
+import fr.eni.projetyav.dal.ArticleVenduRepository;
+import fr.eni.projetyav.dal.CategorieRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -62,5 +65,7 @@ class ProjetYavApplicationTests {
         }
 
     }
+
+
 
 }
