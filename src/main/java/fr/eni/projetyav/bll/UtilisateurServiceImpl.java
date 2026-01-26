@@ -44,8 +44,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
-    // champs qu'on peut modifier: pseudo nom prenom email telephone rue code postal ville
-    public Utilisateur modificationProfil (long id_utilisateur, ModificationProfilDTO profilDTO){
+    public Utilisateur modificationProfil(long id_utilisateur, ModificationProfilDTO profilDTO){
         //je récupère l'utilisateur que je veux modifier depuis la BDD
         Utilisateur utilisateur = utilisateurRepository.findById(id_utilisateur);
         //je ne modifie que dans les champs fournis

@@ -25,7 +25,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
     public void creerCompte(Utilisateur utilisateur) {
         //creation d'un id
         GeneratedKeyHolder key = new GeneratedKeyHolder();
-        String sql = "insert into utilisateur (pseudo, nom,prenom, email, telephone,rue, code_postal,ville, mot_de_passe, credit, administrateur, actif) values (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif)";
+        String sql = "insert into utilisateur (pseudo, nom,prenom, email, telephone,rue, code_postal,ville, mot_de_passe, credit, administrateur, actif) values (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :motDePasse, :credit, :administrateur, :actif)";
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(utilisateur);
 
         namedParameterJdbcTemplate.update(sql, map, key);
@@ -39,7 +39,10 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         @Override
         //fait la même chose que dans getbyId()
     public  Utilisateur seConnecter(String pseudo, String mot_de_passe) {
-        String sql = "select *  from utilisateur where pseudo =:pseudo and mot_de_passe=:mot_de_passe";
+        /*mot_de_passe=:motDePasse (pour avoir le getter plus facilement
+         même chose pour code_postal=:codePostal*/
+
+        String sql = "select *  from utilisateur where pseudo =:pseudo and mot_de_passe=:motDePasse";
         MapSqlParameterSource map = new MapSqlParameterSource();
         map.addValue("pseudo",pseudo);
         map.addValue("mot_de_passe", mot_de_passe);
@@ -66,7 +69,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
     @Override
     public void miseAJourDuCompte(Utilisateur profilUtilisateur) {
         //select * from mission where id = :id;
-        String sql = "update utilisateur  set pseudo=:pseudo, nom=:nom,prenom=:prenom, email=:email, telephone=:telephone,rue=:rue, code_postal=:code_postal,ville=:ville where id_utilisateur = :id_utilisateur";
+        String sql = "update utilisateur  set pseudo=:pseudo, nom=:nom,prenom=:prenom, email=:email, telephone=:telephone,rue=:rue, code_postal=:codePostal,ville=:ville where id_utilisateur = :id_utilisateur";
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(profilUtilisateur);
         namedParameterJdbcTemplate.update(sql,map);
     }
