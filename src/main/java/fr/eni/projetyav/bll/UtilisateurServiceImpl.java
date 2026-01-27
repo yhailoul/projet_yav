@@ -7,14 +7,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService {
 
     UtilisateurRepository utilisateurRepository;
+
     @Autowired
     PasswordEncoder passwordEncoder;
+
     public UtilisateurServiceImpl(UtilisateurRepository utilisateurRepository) {
         super();
         this.utilisateurRepository = utilisateurRepository;
@@ -28,21 +28,30 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         return null;
     }
     @Override
-    public void CanInsertUserIntoDb(Utilisateur utilisateur){
+    public Utilisateur getUserById(long id){
+        Utilisateur user = this.utilisateurRepository.findById(id);
+        if (user != null && user.getId_utilisateur()==id) {
+            return user;
+        }
+        return null;
+    }
+
+    @Override
+    public void insertionProfilDansBDD(Utilisateur utilisateur){
         //test de validité de l'utilisateur créé.
         String pseudoRegEx = "^[a-zA-Z0-9]+$"; //regex alphanumérique
-        String nomEtPrenomRegEx="^[a-zA-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ]+$"; //regex pour alphabet français
+        //String nomEtPrenomRegEx="^[a-zA-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ]+$"; //regex pour alphabet français
         String mailRegEX = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
-        String rueRegEx = "^[a-zA-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ,]+$"; //regex pour alphabet français prenant en considération les virgules
-        String villeRegEx ="^[a-zA-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ-]+$"; //regex pour alphabet français qui prend en considération les tirets.
+       // String rueRegEx = "^[a-zA-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ,]+$"; //regex pour alphabet français prenant en considération les virgules
+       // String villeRegEx ="^[a-zA-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ-]+$"; //regex pour alphabet français qui prend en considération les tirets.
         if(
         (utilisateur.getPseudo().matches(pseudoRegEx)&&
-        utilisateur.getNom().matches(nomEtPrenomRegEx))&&
-        (utilisateur.getPrenom().matches(nomEtPrenomRegEx)&&
-        utilisateur.getEmail().matches(mailRegEX))&&
-        (utilisateur.getRue().matches(rueRegEx)&&
-        utilisateur.getVille().matches(villeRegEx))
-         ) {
+        //utilisateur.getNom().matches(nomEtPrenomRegEx))&&
+        (//utilisateur.getPrenom().matches(nomEtPrenomRegEx)&&
+        utilisateur.getEmail().matches(mailRegEX))//&&
+//        (utilisateur.getRue().matches(rueRegEx)&&
+//        utilisateur.getVille().matches(villeRegEx))
+         )){
             //insertion de l'utilisateur que si ce qu'il a été saisi respectent les différentes regex
             this.utilisateurRepository.creerCompte(utilisateur);
         }
@@ -52,8 +61,12 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     public Utilisateur modificationProfil(long id_utilisateur, ModificationProfilDTO profilDTO){
         //je récupère l'utilisateur que je veux modifier depuis la BDD
         Utilisateur utilisateur = utilisateurRepository.findById(id_utilisateur);
+        //si l'utilisateur n'existe pas alors on ne pourra pas faire de modif
+        if (utilisateur == null) {
+            throw new IllegalArgumentException("Utilisateur non trouvé");
+        }
         //je ne modifie que dans les champs fournis
-        /*en gros je vérifie que ce que je dois modifier a déja quelquechose,
+        /*en gros je vérifie que ce que je dois modifier contient déja quelquechose,
         je ne peux pas modifier quelquechose qui n'existe pas ou qui a valeu null
         */
         //pseudo
@@ -80,10 +93,12 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         //ville
         if (profilDTO.getVille() != null && !profilDTO.getVille().trim().isEmpty())
             utilisateur.setVille(profilDTO.getVille().trim());
+        if (profilDTO.getMotDePasse() != null && !profilDTO.getMotDePasse().trim().isEmpty())
+            utilisateur.setMotDePasse(profilDTO.getMotDePasse().trim());
         utilisateurRepository.creerCompte(utilisateur);
         return utilisateur;
-
     }
+
     @Override
     public boolean verifierMotDePasse(String pseudo, String mdp) {
         Utilisateur utilisateur = utilisateurRepository.findByPseudo(pseudo);
@@ -92,9 +107,22 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         }
         return passwordEncoder.matches(mdp, utilisateur.getMotDePasse());
     }
+
+    @Override
+    public void eliminationProfil(Utilisateur user){
+    utilisateurRepository.deleteCompte(user);
+
+    }
+
+    @Override
+    public void modificationMdpOublie(Utilisateur user){
+        utilisateurRepository.mdpOublie(user);
+
+    }
 }
 
-   // @Override
+
+
 
 
 

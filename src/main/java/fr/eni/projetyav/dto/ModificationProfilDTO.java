@@ -5,6 +5,7 @@ public class ModificationProfilDTO {
     private String nom;
     private String prenom;
     private String email;
+    private String motDePasse;
     private String telephone;
     private String rue;
     private String codePostal;
@@ -13,11 +14,12 @@ public class ModificationProfilDTO {
     public ModificationProfilDTO() {
     }
 
-    public ModificationProfilDTO(String pseudo, String nom, String prenom, String email, String telephone, String rue, String codePostal, String ville) {
+    public ModificationProfilDTO(String pseudo, String nom, String prenom, String email, String motDePasse, String telephone, String rue, String codePostal, String ville) {
         this.pseudo = pseudo;
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
+        this.motDePasse = motDePasse;
         this.telephone = telephone;
         this.rue = rue;
         this.codePostal = codePostal;
@@ -56,6 +58,14 @@ public class ModificationProfilDTO {
         this.email = email;
     }
 
+    public String getMotDePasse() {
+        return motDePasse;
+    }
+
+    public void setMotDePasse(String motDePasse) {
+        this.motDePasse = motDePasse;
+    }
+
     public String getTelephone() {
         return telephone;
     }
@@ -90,11 +100,12 @@ public class ModificationProfilDTO {
 
     @Override
     public String toString() {
-        return "ModificationProfil{" +
+        return "ModificationProfilDTO{" +
                 "pseudo='" + pseudo + '\'' +
                 ", nom='" + nom + '\'' +
                 ", prenom='" + prenom + '\'' +
                 ", email='" + email + '\'' +
+                ", motDePasse='" + motDePasse + '\'' +
                 ", telephone='" + telephone + '\'' +
                 ", rue='" + rue + '\'' +
                 ", codePostal='" + codePostal + '\'' +
