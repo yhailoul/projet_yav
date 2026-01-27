@@ -57,66 +57,64 @@
 </head>
 
 <body>
-    <main>
-        <h1>Inscription</h1>
-        <form action="#" method="post">
+<main>
+    <form th:action="@{/inscription}" method="post" th:object="${utilisateur}">
 
-            <div>
-                <label for="idPseudo">Pseudo :</label>
-                <input type="text" id="idPseudo">
-            </div>
+        <div>
+            <label for="idPseudo">Pseudo :</label>
+            <input type="text" id="idPseudo" th:field="*{pseudo}" required>
+        </div>
 
-            <div>
-                <label for="idNom">Nom :</label>
-                <input type="text" id="idNom">
-            </div>
+        <div>
+            <label for="idNom">Nom :</label>
+            <input type="text" id="idNom" th:field="*{nom}" required>
+        </div>
 
-            <div>
-                <label for="idPrenom">Prénom :</label>
-                <input type="text" id="idPrenom">
-            </div>
+        <div>
+            <label for="idPrenom">Prénom :</label>
+            <input type="text" id="idPrenom" th:field="*{prenom}" required>
+        </div>
 
-            <div>
-                <label for="idEmail">Email :</label>
-                <input type="email" id="idEmail">
-            </div>
+        <div>
+            <label for="idEmail">Email :</label>
+            <input type="email" id="idEmail" th:field="*{email}" required>
+        </div>
 
-            <div>
-                <label for="idTel">Téléphone :</label>
-                <input type="number" id="idTel" >
-            </div>
+        <div>
+            <label for="idTel">Téléphone :</label>
+            <input type="text" id="idTel" th:field="*{telephone}">
+        </div>
 
-            <div>
-                <label for="idRue">Rue :</label>
-                <input type="text" id="idRue" >
-            </div>
+        <div>
+            <label for="idRue">Rue :</label>
+            <input type="text" id="idRue" th:field="*{rue}" required>
+        </div>
 
-            <div>
-                <label for="idCP">Code Postal :</label>
-                <input type="number" id="idCP" >
-            </div>
+        <div>
+            <label for="idCP">Code Postal :</label>
+            <input type="number" id="idCP" th:field="*{codePostal}" required>
+        </div>
 
-            <div>
-                <label for="idVille">Ville :</label>
-                <input type="text" id="idVille">
-            </div>
+        <div>
+            <label for="idVille">Ville :</label>
+            <input type="text" id="idVille" th:field="*{ville}" required>
+        </div>
 
+        <div>
+            <label for="idMdp">Mot de passe :</label>
+            <input type="password" id="idMdp" th:field="*{motDePasse}" required>
+        </div>
 
-            <div>
-                <label for="idMdp">Mot de passe :</label>
-                <input type="password" id="idMdp" >
-            </div>
+        <div>
+            <label for="idConfirme">Confirmer le mot de passe :</label>
+            <input type="password" id="idConfirme">
+        </div>
 
-            <div>
-                <label for="idConfirme">Confirmer le mot de passe :</label>
-                <input type="password" id="idConfirme">
-            </div>
-
-            <div>
-                <button type="submit">Créer</button>
-                <button type="reset">Annuler</button>
-            </div>
-        </form>
-    </main>
+        <div>
+            <button type="submit">Créer</button>
+            <button type="reset">Annuler</button>
+        </div>
+    </form>
+</main>
 </body>
 </html>
