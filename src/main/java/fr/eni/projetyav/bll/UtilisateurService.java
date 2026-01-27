@@ -18,7 +18,7 @@ public interface UtilisateurService {
     boolean verifierMotDePasse(String pseudo, String mdp);
 
 
-    void eliminationProfil(Utilisateur user);
+    void eliminationProfil(long id_utilisateur);
 
     void modificationMdpOublie(Utilisateur user);
 }

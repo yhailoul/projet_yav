@@ -157,10 +157,9 @@ public Utilisateur findById(long id_utilisateur) {
     }
 
 
-    @Override
-    public void deleteCompte(Utilisateur user) {
+    public void deleteCompte(long id_utilisateur) {
         String sql =" update utilisateur set actif=:actif where id_utilisateur=:id_utilisateur";
-        BeanPropertySqlParameterSource map =  new BeanPropertySqlParameterSource(user);
+        BeanPropertySqlParameterSource map =  new BeanPropertySqlParameterSource(id_utilisateur);
         namedParameterJdbcTemplate.update(sql, map );
     }
 

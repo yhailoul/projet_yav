@@ -91,7 +91,7 @@ class ProjetYavApplicationTests {
         user.setAdministrateur(false);
 
         utilisateurService.insertionProfilDansBDD(user);
-        utilisateurService.eliminationProfil(user);
+        utilisateurService.eliminationProfil(user.getId_utilisateur());
 
     }
 

@@ -109,8 +109,8 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
     @Override
-    public void eliminationProfil(Utilisateur user){
-    utilisateurRepository.deleteCompte(user);
+    public void eliminationProfil(long id_utilisateur){
+    utilisateurRepository.deleteCompte(id_utilisateur);
 
     }
 

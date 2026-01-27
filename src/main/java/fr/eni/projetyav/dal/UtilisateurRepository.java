@@ -30,7 +30,7 @@ public interface UtilisateurRepository  {
     int notUniquePseudoAndEmail (String pseudo, String email);
 
 
-    public void deleteCompte(Utilisateur user); //je désactive uniquement un compte avec l'id du compte donné, parce que je ne veux pas perdre des informations importantes
+    public void deleteCompte(long id_utilisateur); //je désactive uniquement un compte avec l'id du compte donné, parce que je ne veux pas perdre des informations importantes
 
     void mdpOublie(Utilisateur user);
 }
