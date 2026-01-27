@@ -40,6 +40,5 @@ public class CategorieManagerImpl implements CategorieManager{
     @Override
     public void supprimerCategorie(long id) {
     this.categorieRepository.supprimerCategorie(id);
-
     }
 }

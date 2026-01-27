@@ -13,13 +13,13 @@ public class RetraitManagerImpl implements RetraitManager {
         this.retraitRepository = retraitRepository;
     }
 
+
     @Override
     public void ajouterRetrait(Retrait retrait) {
-
+        this.retraitRepository.ajouterRetrait(retrait);
     }
 
     @Override
     public Retrait getRetraitById(long id) {
-        return null;
-    }
+        return this.retraitRepository.getRetraitById(id);    }
 }

@@ -12,7 +12,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import javax.sql.DataSource;
 
 @Configuration
-public class SecurityConfiguration {
+public class
+SecurityConfiguration {
 
 
         //configuration de l'utilisation de la base de donnée pour se connecter
