@@ -52,6 +52,19 @@ public class Utilisateur {
         this.actif = actif;
     }
 
+    //pour l'inscription
+    public Utilisateur(String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String motDePasse) {
+        this.pseudo = pseudo;
+        this.nom = nom;
+        this.prenom = prenom;
+        this.email = email;
+        this.telephone = telephone;
+        this.rue = rue;
+        this.codePostal = codePostal;
+        this.ville = ville;
+        this.motDePasse = motDePasse;
+    }
+
     public long getId_utilisateur() {
         return id_utilisateur;
     }
