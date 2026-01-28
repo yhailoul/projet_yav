@@ -6,7 +6,9 @@ import fr.eni.projetyav.dal.EnchereRepository;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class EnchereManagerImpl implements EnchereManager {
@@ -18,6 +20,34 @@ public class EnchereManagerImpl implements EnchereManager {
     @Override
     public List<Enchere> voirToutesLesEncheres() {
         return this.enchereRepository.voirToutesLesEncheres();
+    }
+
+    public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie) {
+
+        LocalDate today = LocalDate.now();
+
+        return enchereRepository.voirToutesLesEncheres()
+                .stream()
+
+                //enchere en cours
+                .filter(e -> e.getArticleVendu() != null
+                        && e.getArticleVendu().getDateFinEnchere() != null
+                && e.getArticleVendu().getDateFinEnchere().isAfter(today)
+                )
+
+                //filtre sur le nom de l'article
+                .filter(e -> nomArticle == null || nomArticle.isBlank()
+                || e.getArticleVendu().getNomArticle()
+                                .toLowerCase()
+                                .contains(nomArticle.toLowerCase())
+                )
+
+                //filtre sur catégorie
+                .filter(e -> id_categorie == null
+                || (e.getArticleVendu().getCategorie() != null
+                        && e.getArticleVendu().getCategorie().getId_categorie() == (id_categorie)))
+
+                .collect(Collectors.toList());
     }
 
     @Override

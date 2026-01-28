@@ -14,6 +14,12 @@ public class ArticleVendu {
     private String nomArticle;
     private String description;
     private LocalDate dateDebutEnchere;
+    private LocalDate dateFinEnchere;
+    private long miseAPrix;
+    private long prixVente;
+    private boolean etatVente;
+    private Utilisateur utilisateur;
+    private Categorie categorie;
 
     public ArticleVendu(long id_utilisateur, long id_categorie, long id_article, String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, long prixVente, boolean etatVente, Utilisateur utilisateur, Categorie categorie) {
         this.id_utilisateur = id_utilisateur;
@@ -30,12 +36,7 @@ public class ArticleVendu {
         this.categorie = categorie;
     }
 
-    private LocalDate dateFinEnchere;
-    private long miseAPrix;
-    private long prixVente;
-    private boolean etatVente;
-    private Utilisateur utilisateur;
-    private Categorie categorie;
+
 
     public ArticleVendu() {
     }

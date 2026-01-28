@@ -33,6 +33,10 @@ public class EnchereRepositorySql implements EnchereRepository{
         return List.of();
     }
 
+    @Override
+    public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie) {
+        return List.of();
+    }
 
 
     @Override
