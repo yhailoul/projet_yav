@@ -1,7 +1,7 @@
 img{
     width: max-content;
 }
-@charset "UTF-8";
+
 
 
 nav ul {
@@ -20,9 +20,6 @@ header li {
     padding: 0 20px;
 }
 
-body {
-    color: black;
-}
 .master {
     position: relative;
 }
@@ -110,6 +107,7 @@ main h1 {
 }
 
 body {
+    color:black;
     display: flex;
     flex-direction: column;
     justify-content: space-between;

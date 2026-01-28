@@ -2,6 +2,7 @@ package fr.eni.projetyav.controller;
 
 
 import fr.eni.projetyav.bll.UtilisateurService;
+import fr.eni.projetyav.bo.Enchere;
 import fr.eni.projetyav.bo.Utilisateur;
 import jdk.jshell.execution.Util;
 import org.springframework.http.ResponseEntity;
@@ -10,6 +11,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.List;
 
 @Controller
 public class UtilisateurController {
@@ -20,6 +23,16 @@ public class UtilisateurController {
         this.userService = userService;
     }
 
+//    @GetMapping("/")
+//    public String afficherIndex(Model model) {
+//        List<Enchere> listeEncheres = enchereManager.voirToutesLesEncheres();
+//        model.addAttribute("listeEncheres", listeEncheres);
+//        return "index";
+//    }
+
+    //pour tester
+@GetMapping("/")
+public String index() {return "index";}
 
 //inscription de l'utilisateur
     @GetMapping("/sign-up")
