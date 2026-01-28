@@ -58,7 +58,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
             }
 
     @Override
-    public void creerCompte(Utilisateur utilisateur) {
+    public void creerCompte(Utilisateur utilisateur)  {
         //il y a une contrainte UNIQUE dans la BDD, du coup, si je l'ai bien respectée, je pourrais créer un compte.
         if (notUniquePseudoAndEmail(utilisateur.getPseudo(),utilisateur.getEmail())==1) {
             //creation d'un id
@@ -148,6 +148,8 @@ public Utilisateur findById(long id_utilisateur) {
 
     @Override
     public void mdpOublie(Utilisateur user){
+        //hashage du mot de passe
+        user.setMotDePasse(passwordEncoder.encode(user.getMotDePasse()));
         String sql = "update utilisateur set mot_de_passe=:motDePasse where id_utilisateur=:id_utilisateur";
         BeanPropertySqlParameterSource map =  new BeanPropertySqlParameterSource(user);
         namedParameterJdbcTemplate.update(sql, map );

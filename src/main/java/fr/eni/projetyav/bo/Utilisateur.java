@@ -3,7 +3,7 @@ package fr.eni.projetyav.bo;
 
 
 import java.util.Objects;
-
+//mettre les beans nécessaires pour se conformer à la BDD
 public class Utilisateur {
     private long id_utilisateur;
     private String pseudo;
