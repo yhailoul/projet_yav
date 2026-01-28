@@ -22,9 +22,9 @@ public class EnchereController {
     }
 
     @GetMapping("/")
-    public String afficheeIndex(Model model) {
+    public String afficherIndex(Model model) {
         List<Enchere> listeEncheres = enchereManager.voirToutesLesEncheres();
-        model.addAttribute("listeEnceher", listeEncheres);
+        model.addAttribute("listeEncheres", listeEncheres);
         return "index";
     }
 
