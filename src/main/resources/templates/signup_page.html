@@ -58,8 +58,7 @@
 
 <body>
 <main>
-    <form th:action="@{/sign-up}" method="post" th:object="${utilisateur}">
-
+    <form th:action="@{/register}" method="post" th:object="${user}">
         <div>
             <label for="idPseudo">Pseudo :</label>
             <input type="text" id="idPseudo" th:field="*{pseudo}" required>
