@@ -12,6 +12,8 @@ public interface EnchereRepository {
     //    //l'utilisateur connecté ou pas y a accès
     List<Enchere> voirToutesLesEncheres();
 
+    public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie);
+
     void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere);
 
     void creerEnchere(Enchere enchere);

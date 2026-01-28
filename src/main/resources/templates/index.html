@@ -30,7 +30,7 @@
     </form>
     <div>
 
-        <div th:each="enchere : ${enchereList}" >
+        <div th:each="enchere : ${listeEncheres}" >
 
             <h3>
                 <a href="#" th:text="${enchere.articleVendu.nomArticle}">Nom Article</a>
@@ -45,6 +45,21 @@
         <div>
             <p>pas d'enchère en cours pour le moment</p>
         </div>
+
+    </div>
+    <div class="listeEnchere">
+        <h2>Liste Encheres</h2>
+        <form action ="/"
+              method ="post"
+              data-th-object="${listeEncheres}">
+            <ul class="flex-outer">
+                <li>
+                    <label for="idCategorie">categorie</label>
+                    <
+                </li>
+            </ul>
+
+        </form>
 
     </div>
 </main>
