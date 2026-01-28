@@ -1,7 +1,46 @@
+
 img{
-    width: max-content;
+    width: 200px;
+    border-radius: 50%;
+    margin-right: 20px;
+    margin-left: 0px;
 }
-@charset "UTF-8";
+
+body {
+    color: black;
+}
+header {
+    display: flex;
+    background-color: #777;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 50px;
+    box-shadow: 0 1px 8px #ddd;
+    padding: 5px;
+}
+
+header li {
+    list-style: none;
+    display: inline-block;
+    padding: 0 20px;
+}
+
+header li {
+    list-style: none;
+    display: inline-block;
+    padding: 0 20px;
+}
+
+header a {
+    text-decoration: none;
+    color: black;
+    transition: all 0.3s ease 0s;
+}
+
+header a:hover {
+    color: rgb(0, 128, 192);
+}
+
 
 
 nav ul {
@@ -14,15 +53,9 @@ nav ul {
     font-weight: bold;
 }
 
-header li {
-    list-style: none;
-    display: inline-block;
-    padding: 0 20px;
-}
 
-body {
-    color: black;
-}
+
+
 .master {
     position: relative;
 }
@@ -54,18 +87,10 @@ body {
     font-family: Arial, Helvetica;
 }
 
-/* Header */
-header {
-    display: flex;
-    background-color: #777;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 20px 50px;
-    box-shadow: 0 1px 8px #ddd;
-}
+
 
 #nav-title {
-    font-family: "Imperial Script", cursive;
+    font-family: "amiri";
     margin-right: auto;
     font-size: 3em;
 }
@@ -89,11 +114,12 @@ header a:hover {
 main {
     margin-top: 15px;
     margin-left: 15px;
+    flex: 1;
 }
 
 main h1 {
     margin: 10px;
-    font-family: "Imperial Script", cursive;
+    font-family: "amiri";
     font-size: 3em;
 }
 
@@ -116,6 +142,8 @@ body {
     height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
     margin: 0;
+    margin-bottom: 0px;
+
 }
 
 header {
@@ -124,13 +152,17 @@ header {
 
 h1 {
     font-size: 1.8em;
+    font-family: "Amiri", serif;
 }
+
 
 footer {
     background-color: #777;
     padding: 10px;
     text-align: center;
     height: auto;
+    margin-bottom: 0px;
+
 }
 
 nav li {
@@ -235,5 +267,11 @@ form h1 {
 .imperial-script-regular {
     font-family: "Imperial Script", cursive;
     font-weight: 400;
+    font-style: normal;
+}
+
+.amiri-bold {
+    font-family: "Amiri", serif;
+    font-weight: 700;
     font-style: normal;
 }
