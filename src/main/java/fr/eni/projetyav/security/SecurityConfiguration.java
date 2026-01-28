@@ -5,6 +5,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
 import org.springframework.security.provisioning.UserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
@@ -12,7 +15,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import javax.sql.DataSource;
 
 @Configuration
-public class SecurityConfiguration {
+public class
+SecurityConfiguration {
 
 
         //configuration de l'utilisation de la base de donnée pour se connecter
@@ -36,7 +40,16 @@ public class SecurityConfiguration {
         @Bean
         SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
             //c'est ici que l'on va autoriser les chemins en fonction des utilisateurs
-            http.authorizeHttpRequests(auth -> {
+            http
+                    //  déconnexion automatique suite à 5 min d'inactivité
+                    .sessionManagement(session -> session
+                            .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+                            .maximumSessions(1)
+                            .maxSessionsPreventsLogin(false)
+                            .expiredUrl("/login?expired")
+                    ).
+                     //gestion des autorisations
+                    authorizeHttpRequests(auth -> {
                 //autoriser l'accès à la liste des glaces aux employés
                 //accès au chemin /icecream en Get pour les employés
                 auth.
@@ -88,5 +101,10 @@ public class SecurityConfiguration {
             return http.build();
         }
 
+        //pour hashage du mot de passe
+        @Bean
+    public PasswordEncoder passwordEncoder(){
+            return new BCryptPasswordEncoder();
+        }
 
     }

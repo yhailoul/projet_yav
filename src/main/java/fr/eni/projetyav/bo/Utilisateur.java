@@ -1,5 +1,7 @@
 package fr.eni.projetyav.bo;
 
+
+
 import java.util.Objects;
 
 public class Utilisateur {
@@ -12,7 +14,7 @@ public class Utilisateur {
     private String rue;
     private long codePostal;
     private String ville;
-    //par souci de simplicité, on utiliser String plutôt que char même si c'est moins sécurisé
+    //par souci de simplicité, on utilisera String plutôt que char même si c'est moins sécurisé
     private String motDePasse;
     private long credit;
     private boolean administrateur;
