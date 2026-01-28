@@ -23,6 +23,16 @@ public class UtilisateurController {
         this.userService = userService;
     }
 
+//    @GetMapping("/")
+//    public String afficherIndex(Model model) {
+//        List<Enchere> listeEncheres = enchereManager.voirToutesLesEncheres();
+//        model.addAttribute("listeEncheres", listeEncheres);
+//        return "index";
+//    }
+
+    //pour tester
+//@GetMapping("/")
+//public String index() {return "index";}
 
 
 //inscription de l'utilisateur

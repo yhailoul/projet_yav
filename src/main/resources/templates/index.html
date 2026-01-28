@@ -10,6 +10,7 @@
         <h1>Liste des enchères</h1>
     </section>
 
+
     <form action="#" method="get">
         <h3>Filtres:</h3>
 
@@ -19,18 +20,12 @@
             </label>
         </div>
 
-        <div>
-            <label for="idCategorie">Catégorie :</label>
-            <select id="idCategorie">
-                <option value="">Selection</option>
-            </select>
-        </div>
 
         <button type="submit">Rechercher</button>
     </form>
     <div>
 
-        <div th:each="enchere : ${enchereList}" >
+        <div th:each="enchere : ${listeEncheres}" >
 
             <h3>
                 <a href="#" th:text="${enchere.articleVendu.nomArticle}">Nom Article</a>
@@ -47,5 +42,6 @@
         </div>
 
     </div>
+
 </main>
 </html>

@@ -1,39 +1,35 @@
 <!DOCTYPE html>
 <html data-th-fragment="frag-layout(title, content)">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <title>Yav</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
 <body class="global">
 <header>
+    <a th:href="@{/}" title="retour vers accueil">
+        <img th:src="@{image/logo_yav.png}" alt="Logo Yav Enchères">
+    </a>
     <h1 id="nav-title">YAV Auction</h1>
-        <a th:href="@{/}" title="retour vers accueil">
-            <img th:src="@{/image/logoYav.png}" alt="Logo Yav Enchères">
-        </a>
 
-        <nav>
-            <ul>
-                <li><a th:href="@{/sign-up}">S'inscrire</a></li>
-                <li><a th:href="@{/login}">Se connecter</a></li>
-            </ul>
-        </nav>
-<nav>
-    <ul>
-        <li><a th:href="@{/}">index</a></li>
-        <li><a href="#">Vendre</a></li>
-        <li><a href="#">Acheter</a></li>
-        <li><a href="#">Catégories</a></li>
-        <li><a th:href="@{/login}">Se connecter</a></li>
-        <li><a th:href ="@{/sign-up}">S'inscrire</a></li>
-    </ul>
-</nav>
+    <nav>
+        <ul>
+            <li><a href="#">Vendre</a></li>
+            <li><a href="#">Acheter</a></li>
+            <li><a href="#">Catégories</a></li>
+            <li><a th:href="@{/login}">Se connecter</a></li>
+            <li><a th:href ="@{/sign-up}">S'inscrire</a></li>
+        </ul>
+    </nav>
 </header>
 <main th:replace="${content}">
 
 </main>
-<footer>
+<footer class="footer-nav">
     <ul>
         <div>
             <li><a href="#">Mentions légales</a></li>

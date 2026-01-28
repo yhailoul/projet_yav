@@ -28,16 +28,16 @@ public class EnchereController {
         return "index";
     }
 
-/*
-    @GetMapping("/")
-    public String index(){return "index";}
+//
+//    @GetMapping("/")
+//    public String index(){return "index";}
 
-    @GetMapping("/enchere")
-    public String displayEncheres(Model model){
-        List<Enchere> enchereList = enchereManager.voirToutesLesEncheres();
-
-        model.addAttribute("enchereList", enchereList);
-        return "view_enchere";
-    }*/
+//    @GetMapping("/enchere")
+//    public String displayEncheres(Model model){
+//        List<Enchere> enchereList = enchereManager.voirToutesLesEncheres();
+//
+//        model.addAttribute("enchereList", enchereList);
+//        return "view_enchere";
+//    }
 
 }

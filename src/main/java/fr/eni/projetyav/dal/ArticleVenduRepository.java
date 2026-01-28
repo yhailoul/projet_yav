@@ -16,7 +16,7 @@ public interface ArticleVenduRepository {
     ArticleVendu chercherArticleVenduNom(String nomArticle);
 
 
-
+    //la date ne doit pas être antérieure à la date du jour
     //je ne sais pas si on doit ajouter un article + une enchere
     void ajouterArticleVendu(ArticleVendu articleVendu);
 
