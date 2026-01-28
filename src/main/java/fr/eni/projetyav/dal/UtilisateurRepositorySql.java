@@ -58,7 +58,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
             }
 
     @Override
-    public void creerCompte(Utilisateur utilisateur) {
+    public void creerCompte(Utilisateur utilisateur)  {
         //il y a une contrainte UNIQUE dans la BDD, du coup, si je l'ai bien respectée, je pourrais créer un compte.
         if (notUniquePseudoAndEmail(utilisateur.getPseudo(),utilisateur.getEmail())==1) {
             //creation d'un id
@@ -108,24 +108,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         return users.get(0);
     }
 
-// @Override
-// public Utilisateur findById(long id_utilisateur){
-//        String sql="select * from utilisateur where id_utilisateur=:id_utilisateur";
-//        MapSqlParameterSource map = new MapSqlParameterSource();
-//                map.addValue("id_utilisateur", id_utilisateur);
-//     Utilisateur user = namedParameterJdbcTemplate.queryForObject(sql, map, new BeanPropertyRowMapper<>(Utilisateur.class));
-//        return user;
-// }
 
-//    @Override
-//    public Utilisateur findByPseudo(String pseudo){
-//        String sql="select * from utilisateur where pseudo=:pseudo";
-//        MapSqlParameterSource map = new MapSqlParameterSource();
-//        map.addValue("pseudo", pseudo);
-//        Utilisateur user = namedParameterJdbcTemplate.queryForObject(sql, map, new BeanPropertyRowMapper<>(Utilisateur.class));
-//
-//        return user;
-//    }
 @Override
 public Utilisateur findById(long id_utilisateur) {
     String sql = "SELECT * FROM utilisateur WHERE id_utilisateur = :id_utilisateur";
@@ -165,6 +148,8 @@ public Utilisateur findById(long id_utilisateur) {
 
     @Override
     public void mdpOublie(Utilisateur user){
+        //hashage du mot de passe
+        user.setMotDePasse(passwordEncoder.encode(user.getMotDePasse()));
         String sql = "update utilisateur set mot_de_passe=:motDePasse where id_utilisateur=:id_utilisateur";
         BeanPropertySqlParameterSource map =  new BeanPropertySqlParameterSource(user);
         namedParameterJdbcTemplate.update(sql, map );
