@@ -6,12 +6,11 @@
     <title>Yav</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body>
+<body class="global">
 <header>
-    <div class="log">
+    <h1 id="nav-title">YAV Auction</h1>
         <a th:href="@{/}" title="retour vers accueil">
             <img th:src="@{/image/logoYav.png}" alt="Logo Yav Enchères">
-
         </a>
 
         <nav>
@@ -20,8 +19,6 @@
                 <li><a th:href="@{/login}">Se connecter</a></li>
             </ul>
         </nav>
-    </div>
-</header>
 <nav>
     <ul>
         <li><a th:href="@{/}">index</a></li>
@@ -32,7 +29,7 @@
         <li><a th:href ="@{/sign-up}">S'inscrire</a></li>
     </ul>
 </nav>
-
+</header>
 <main th:replace="${content}">
 
 </main>
