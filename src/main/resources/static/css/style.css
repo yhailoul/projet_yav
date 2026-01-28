@@ -28,13 +28,13 @@ header nav a {
 }
 
 header nav a:hover {
-    color: #00bcd4; /* Bleu cyan au survol */
+    color: #556081;
 }
 
 header {
     background-color: cornflowerblue;
     display: flex;
-    justify-content: space-between; /* Ecarte les éléments */
+    justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     padding: 5px;
@@ -60,10 +60,6 @@ header a {
     text-decoration: none;
     color: black;
     transition: all 0.3s ease 0s;
-}
-
-header a:hover {
-    color: rgb(0, 128, 192);
 }
 
 
@@ -106,7 +102,7 @@ header a {
 }
 
 header a:hover {
-    color: #00bcd4;
+    color: #150000;
 }
 
 main {
@@ -119,7 +115,6 @@ main {
 
 main h1 {
     margin: 10px;
-    font-family: "amiri";
     font-size: 3em;
 }
 
@@ -141,9 +136,6 @@ body {
     justify-content: space-between;
     height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    margin-bottom: 0px;
-
 }
 
 header {
@@ -165,7 +157,7 @@ footer {
 
 }
 .footer-nav {
-    background-color: cornflowerblue;
+    background-color: #556081;
     padding: 20px;
     text-align: center;
 }
