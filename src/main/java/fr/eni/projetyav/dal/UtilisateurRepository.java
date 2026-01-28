@@ -8,6 +8,8 @@ import java.util.List;
 
 public interface UtilisateurRepository  {
 
+    String hashPassword(String rawPassword);
+
     //sert à calculer combien de fois des pseudo ou des adresses mail sont apparues dans la table utilisateur
     int notUniquePseudo(String pseudo);
 

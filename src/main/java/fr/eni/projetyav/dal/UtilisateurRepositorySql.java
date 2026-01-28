@@ -1,14 +1,13 @@
 package fr.eni.projetyav.dal;
 
 import fr.eni.projetyav.bo.Utilisateur;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.BeanPropertySqlParameterSource;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -16,8 +15,11 @@ import java.util.List;
 @Repository
 public class UtilisateurRepositorySql implements UtilisateurRepository {
 
-    @Autowired
-    PasswordEncoder passwordEncoder;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    @Override
+    public String hashPassword(String rawPassword){
+        return passwordEncoder.encode(rawPassword);
+    }
 
     JdbcTemplate jdbcTemplate;
     NamedParameterJdbcTemplate namedParameterJdbcTemplate;
@@ -63,8 +65,6 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         if (notUniquePseudoAndEmail(utilisateur.getPseudo(),utilisateur.getEmail())==1) {
             //creation d'un id
             GeneratedKeyHolder key = new GeneratedKeyHolder();
-            //hashage mot de passe avant de le mettre dans la BDD
-            utilisateur.setMotDePasse(passwordEncoder.encode(utilisateur.getMotDePasse()));
                 /*mot_de_passe=:motDePasse (pour avoir le getter plus facilement
                   même chose pour code_postal=:codePostal*/
             String sql = "insert into utilisateur (pseudo, nom,prenom, email, telephone,rue, code_postal,ville, mot_de_passe, credit, administrateur, actif) values (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :motDePasse, :credit, :administrateur, :actif)";

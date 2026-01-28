@@ -23,8 +23,11 @@ public class UtilisateurController {
 
 //inscription de l'utilisateur
     @GetMapping("/sign-up")
-    public String newUser (Model model, Utilisateur user) {
+    public String newUser (Model model, Utilisateur user,RedirectAttributes redirectAttributes) {
         model.addAttribute("user",user);
+        //pour s'assurer que dès la saisie le mdp est haché
+        String hashedPassword = userService.hashPassword(user.getMotDePasse());
+        redirectAttributes.addFlashAttribute("success", "Mot de passe modifié avec succès !");
         return "signup_page";
     }
 

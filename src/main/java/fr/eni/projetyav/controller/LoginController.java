@@ -1,18 +1,29 @@
 package fr.eni.projetyav.controller;
 
+import fr.eni.projetyav.bll.UtilisateurService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class LoginController {
+    public LoginController(UtilisateurService userService) {
+        this.userService = userService;
+    }
+
+    UtilisateurService userService;
 
 //    @GetMapping("/")
 //    public String index() {
 //        {return "index";}
 //}
     @GetMapping("/login")
-    public String DisplayLogin() {
+    public String DisplayLogin(@RequestParam String password, @RequestParam String storedHashedPassword,RedirectAttributes redirectAttributes) {
+       boolean isMatch = userService.verifyHashedPassword(password,storedHashedPassword);
+       if(isMatch){
+           redirectAttributes.addFlashAttribute("success", "Connexion réussie !");
+       }else{redirectAttributes.addFlashAttribute("error", "Mot de passe incorrect, veuillez réessayer.");}
 
         return "login";
     }
