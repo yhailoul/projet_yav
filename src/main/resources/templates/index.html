@@ -13,7 +13,15 @@
 
     <form action="#" method="get">
         <h3>Filtres:</h3>
+        <label for="idCategorie">GCategorie</label>
+        <select id="idCategorie" th:field="${ListeCategorie}">
+            <option th:each="item:${ListeCategorie}"
+                    th:text="${item.libelle}"
+                    th:value="${item.id}">
 
+            </option>
+
+        </select>
         <div>
             <label>
                 <input type="text" name="nomArticle" placeholder="Nom d'article">
