@@ -28,7 +28,7 @@ header nav a {
 }
 
 header nav a:hover {
-    color: #00bcd4;
+    color: #556081;
 }
 
 header {
@@ -60,10 +60,6 @@ header a {
     text-decoration: none;
     color: black;
     transition: all 0.3s ease 0s;
-}
-
-header a:hover {
-    color: rgb(0, 128, 192);
 }
 
 
@@ -106,7 +102,7 @@ header a {
 }
 
 header a:hover {
-    color: #00bcd4;
+    color: #150000;
 }
 
 main {
@@ -161,7 +157,7 @@ footer {
 
 }
 .footer-nav {
-    background-color: cornflowerblue;
+    background-color: #556081;
     padding: 20px;
     text-align: center;
 }
