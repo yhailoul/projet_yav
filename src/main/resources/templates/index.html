@@ -1,20 +1,8 @@
 <!DOCTYPE html>
-<html data-th-replace="~{layout/layout :: frag-layout
+<html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
 						content= ~{::main} )}">
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des enchères</title>
-</head>
-<body>
-<header>
-    <nav>
-        <ul>
-            <li><a href="signup_page.html" th:href="@{/signup_page.html}">S'inscrire</a></li>
-            <li><a href="login.html" th:href="@{/login}">Se connecter</a></li>
-        </ul>
-    </nav>
-</header>
+
 
 <main>
     <section>
@@ -60,5 +48,4 @@
 
     </div>
 </main>
-</body>
 </html>

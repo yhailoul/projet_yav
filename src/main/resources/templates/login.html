@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-th-replace="~{layout/layout :: frag-layout
+<html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
 						content= ~{::main} )}">
 <head>
@@ -81,7 +81,7 @@
             </div>
         </form>
         <div>
-            <a href="signup_page.html" >Creer un compte</a>
+            <a th:href="@{signup_page.html}" >Creer un compte</a>
         </div>
     </div>
 </main>

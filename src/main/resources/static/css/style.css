@@ -1,0 +1,239 @@
+img{
+    width: max-content;
+}
+@charset "UTF-8";
+
+
+nav ul {
+    display: flex;
+    justify-content: space-between;
+}
+
+.error {
+    color: #8B0000 ;
+    font-weight: bold;
+}
+
+header li {
+    list-style: none;
+    display: inline-block;
+    padding: 0 20px;
+}
+
+body {
+    color: black;
+}
+.master {
+    position: relative;
+}
+.master h1 {
+    position: relative;
+    z-index: 2;
+}
+
+.master nav {
+    position: relative;
+    z-index: 2;
+}
+.master main {
+    position: relative;
+    z-index: 2;
+}
+.master img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    opacity: 0.5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica;
+}
+
+/* Header */
+header {
+    display: flex;
+    background-color: #777;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 50px;
+    box-shadow: 0 1px 8px #ddd;
+}
+
+#nav-title {
+    font-family: "Imperial Script", cursive;
+    margin-right: auto;
+    font-size: 3em;
+}
+
+header li {
+    list-style: none;
+    display: inline-block;
+    padding: 0 20px;
+}
+
+header a {
+    text-decoration: none;
+    color: black;
+    transition: all 0.3s ease 0s;
+}
+
+header a:hover {
+    color: rgb(0, 128, 192);
+}
+
+main {
+    margin-top: 15px;
+    margin-left: 15px;
+}
+
+main h1 {
+    margin: 10px;
+    font-family: "Imperial Script", cursive;
+    font-size: 3em;
+}
+
+.center-main {
+    display: flex;
+    width: 100%;
+    height: 300px;
+    margin: auto;
+}
+
+.center-section {
+    margin: auto;
+    text-align: center;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+header {
+    padding: 5px;
+}
+
+h1 {
+    font-size: 1.8em;
+}
+
+footer {
+    background-color: #777;
+    padding: 10px;
+    text-align: center;
+    height: auto;
+}
+
+nav li {
+    font-size: 1.5em;
+}
+
+table {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    color: deeppink;
+    width: 90%;
+}
+
+table td, table th {
+    border: 1px solid lightpink;
+    padding: 8px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tr:hover {
+    background-color: lightpink;
+}
+
+table th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: deeppink;
+    color: white;
+}
+
+table td{
+    background-color: rgba(255, 0, 255, 0.55) ;
+    color: black;
+}
+
+table a:link, table a:visited {
+    background-color: hotpink;
+    color: white;
+    padding: 14px 25px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button {
+
+    background-color: deeppink;
+    color: white;
+    padding: 14px 25px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+form {
+    padding: 14px 25px;
+
+    background-color: rgba(115, 115, 115, 0.5);
+}
+
+form h1 {
+    margin: 15px;
+    color: black;
+}
+
+.flex-outer li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 5px;
+}
+
+.flex-outer>li select {
+    flex: 1 0 220px;
+}
+
+.flex-outer>li>label {
+    flex: 1 0 120px;
+    max-width: 220px;
+}
+
+.flex-outer>li>label+* {
+    flex: 1 0 220px;
+}
+
+.flex-outer li button {
+    margin-left: auto;
+    margin-bottom: 5px; padding : 8px 16px;
+    border: none;
+    background: #333;
+    color: black;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    border-radius: 2px;
+    padding: 8px 16px
+}
+
+.imperial-script-regular {
+    font-family: "Imperial Script", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
