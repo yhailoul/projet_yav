@@ -25,6 +25,9 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         super();
         this.utilisateurRepository = utilisateurRepository;
     }
+
+
+
     @Override
     public Utilisateur utilisateurExiste(String pseudo, String mot_de_passe) {
         Utilisateur user = this.utilisateurRepository.seConnecter(pseudo, mot_de_passe);

@@ -14,10 +14,6 @@ public class LoginController {
 
     UtilisateurService userService;
 
-//    @GetMapping("/")
-//    public String index() {
-//        {return "index";}
-//}
     @GetMapping("/login")
     public String DisplayLogin(@RequestParam String password, @RequestParam String storedHashedPassword,RedirectAttributes redirectAttributes) {
        boolean isMatch = userService.verifyHashedPassword(password,storedHashedPassword);

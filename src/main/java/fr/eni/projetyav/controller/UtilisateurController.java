@@ -34,6 +34,7 @@ public class UtilisateurController {
 //@GetMapping("/")
 //public String index() {return "index";}
 
+
 //inscription de l'utilisateur
     @GetMapping("/sign-up")
     public String newUser (Model model, Utilisateur user,RedirectAttributes redirectAttributes) {

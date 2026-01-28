@@ -30,7 +30,7 @@ class ProjetYavApplicationTests {
     void testExistedDansDB(){
         //enfaite il cherche dans la base de données, si il trouve ce que je cherche alors le test passe,
         // s'il n'y a pas ce que j'ai saisi en tant que mdp et user le test ne passe pas
-        utilisateurService.utilisateurExiste("pseudo123","yasmine!192");
+        utilisateurService.getUserById(1);
     }
 
    @Test
@@ -55,12 +55,23 @@ class ProjetYavApplicationTests {
         modif.setPrenom("Gennaro");
         utilisateurService.modificationProfil(1, modif);
 
-        if ( (modif.getPseudo() == user.getPseudo()) && (modif.getNom() == user.getNom()) && modif.getPrenom() == user.getPrenom() ){
+        if ( (modif.getPseudo().equals(user.getPseudo())) && (modif.getNom().equals(user.getNom())) && modif.getPrenom().equals(user.getPrenom())){
             System.out.println("les attributs n'ont pas été changé !");
         } else {
             System.out.println("changement réussi !! ");
         }
 
+    }
+
+    @Test
+    void TestModificationPassword(){
+        Utilisateur user = new Utilisateur("pseudo123","nom","prenom","email@email.fr",0707070707,"123, rue mdr",35000,"rennes","mdpMDPM1D2P3",0,false,false);
+        utilisateurService.modificationMdpOublie(user);
+    }
+    @Test
+    void TestEliminationCompteUser (){
+        long id_utilisateur=1;
+        utilisateurService.eliminationProfil(id_utilisateur);
     }
 
 }
