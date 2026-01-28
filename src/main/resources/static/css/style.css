@@ -28,13 +28,13 @@ header nav a {
 }
 
 header nav a:hover {
-    color: #00bcd4; /* Bleu cyan au survol */
+    color: #00bcd4;
 }
 
 header {
     background-color: cornflowerblue;
     display: flex;
-    justify-content: space-between; /* Ecarte les éléments */
+    justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     padding: 5px;
@@ -119,7 +119,6 @@ main {
 
 main h1 {
     margin: 10px;
-    font-family: "amiri";
     font-size: 3em;
 }
 
@@ -141,9 +140,6 @@ body {
     justify-content: space-between;
     height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    margin-bottom: 0px;
-
 }
 
 header {
