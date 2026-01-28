@@ -3,10 +3,17 @@ package fr.eni.projetyav.dal;
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dto.ModificationProfilDTO;
 
+import java.util.List;
+
 
 public interface UtilisateurRepository  {
 
-     public void creerCompte(Utilisateur utilisateur);
+    //sert à calculer combien de fois des pseudo ou des adresses mail sont apparues dans la table utilisateur
+    int notUniquePseudo(String pseudo);
+
+    int notUniqueEmail(String email);
+
+    public void creerCompte(Utilisateur utilisateur);
      // je cherche si ce qu'il a été saisi est dans la base de données (association et mdp comme clé de recherche dans la base de données)
 
     //je vais chercher un utilisateur par le mail saisi
@@ -17,10 +24,13 @@ public interface UtilisateurRepository  {
     Utilisateur findById(long id_utilisateur);
 
 
+    Utilisateur findByPseudo(String pseudo);
+
     void miseAJourDuCompte(Utilisateur profilUtilisateur);// je modifie un aspect du compte
+    int notUniquePseudoAndEmail (String pseudo, String email);
 
 
-    public void changementMDP (); //je modifie le mdp.
-    public void deleteCompte(long id); //je delete un compte avec l'id du compte donné.
+    public void deleteCompte(long id_utilisateur); //je désactive uniquement un compte avec l'id du compte donné, parce que je ne veux pas perdre des informations importantes
 
+    void mdpOublie(Utilisateur user);
 }

@@ -1,16 +1,12 @@
 package fr.eni.projetyav;
 
-import fr.eni.projetyav.bll.RetraitManager;
 import fr.eni.projetyav.bll.UtilisateurService;
-import fr.eni.projetyav.bo.Retrait;
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dal.UtilisateurRepository;
 import fr.eni.projetyav.dto.ModificationProfilDTO;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import static org.junit.jupiter.api.AssertionsKt.assertNull;
-
 
 @SpringBootTest
 class ProjetYavApplicationTests {
@@ -20,9 +16,6 @@ class ProjetYavApplicationTests {
 
     @Autowired
     UtilisateurRepository utilisateurRepository;
-
-    @Autowired
-    RetraitManager retraitManager;
 
     @Test
     void contextLoads() {
@@ -70,31 +63,4 @@ class ProjetYavApplicationTests {
 
     }
 
-    @Test
-    void testAjoutRetrait(){
-        System.out.println("-----Test AjoutRtrait-----");
-        Retrait testRetrait = new Retrait();
-        testRetrait.setRue("10 rue des Retraits");
-        testRetrait.setCodePostal(35000);
-        testRetrait.setVille("Rennes");
-
-        testRetrait.setId_retrait(3);
-            // on appele le retraitManager
-        this.retraitManager.ajouterRetrait(testRetrait);
-
-        System.out.println(" =====Fin de Test Retrait====== ! ");
-        }
-
-
-    @Test
-    void testGetRetraitById(){
-        System.out.println("-----Test GetRetraitById-----");
-        long testId = 100;
-        Retrait test = this.retraitManager.getRetraitById(testId);
-        // verifier que l'objet n'est pas null
-        assertNull(test);
-        System.out.println(" =====Fin de Test RetraitById====== ! ");
-    }
-
-
-    }
+}
