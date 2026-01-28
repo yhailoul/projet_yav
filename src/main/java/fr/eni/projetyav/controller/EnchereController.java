@@ -22,6 +22,14 @@ public class EnchereController {
     }
 
     @GetMapping("/")
+    public String afficheeIndex(Model model) {
+        List<Enchere> listeEncheres = enchereManager.voirToutesLesEncheres();
+        model.addAttribute("listeEnceher", listeEncheres);
+        return "index";
+    }
+
+/*
+    @GetMapping("/")
     public String index(){return "index";}
 
     @GetMapping("/enchere")
@@ -30,6 +38,6 @@ public class EnchereController {
 
         model.addAttribute("enchereList", enchereList);
         return "view_enchere";
-    }
+    }*/
 
 }

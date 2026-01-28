@@ -7,16 +7,16 @@
     <title>Liste des enchères</title>
 </head>
 <body>
-<main>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="inscription.html">S'inscrire</a></li>
-                <li><a href="seConnecter.html">Se connecter</a></li>
-            </ul>
-        </nav>
-    </header>
+<header>
+    <nav>
+        <ul>
+            <li><a href="inscription.html" th:href="@{/inscription}">S'inscrire</a></li>
+            <li><a href="seConnecter.html" th:href="@{/seConnecter}">Se connecter</a></li>
+        </ul>
+    </nav>
+</header>
 
+<main>
     <section>
         <h2>YAV-Enchere</h2>
         <h1>Liste des enchères</h1>
@@ -25,7 +25,7 @@
     <form action="#" method="get">
         <h3>Filtres:</h3>
 
-        <div >
+        <div>
             <label>
                 <input type="text" name="nomArticle" placeholder="Nom d'article">
             </label>
@@ -38,17 +38,27 @@
             </select>
         </div>
 
-        <div>
-            <div>
-            <!-- a faire-->
-            </div>
-            <div>
-                <!-- a faire-->
-            </div>
-        </div>
-
         <button type="submit">Rechercher</button>
     </form>
+    <div>
+
+        <div th:each="enchere : ${enchereList}" >
+
+            <h3>
+                <a href="#" th:text="${enchere.articleVendu.nomArticle}">Nom Article</a>
+            </h3>
+
+            <p>Prix : <strong th:text="${enchere.montant_enchere}">10</strong> €</p>
+            <p>Fin : <span th:text="${enchere.dateEnchere}">Date</span></p>
+            <p>Vendeur : <a href="#" th:text="${enchere.utilisateur.pseudo}">Pseudo</a></p>
+
+        </div>
+
+        <div>
+            <p>pas d'enchère en cours pour le moment</p>
+        </div>
+
+    </div>
 </main>
 </body>
 </html>
