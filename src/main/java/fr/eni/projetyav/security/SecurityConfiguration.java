@@ -39,14 +39,7 @@ public class SecurityConfiguration {
         @Bean
         SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
             //c'est ici que l'on va autoriser les chemins en fonction des utilisateurs
-            http
-                    //  déconnexion automatique suite à 5 min d'inactivité
-                    .sessionManagement(session -> session
-                            .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
-                            .maximumSessions(1)
-                            .maxSessionsPreventsLogin(false)
-                            .expiredUrl("/login?expired")
-                    ).
+            http.
                      //gestion des autorisations
                     authorizeHttpRequests(auth -> {
                 //autoriser l'accès à la liste des glaces aux employés
@@ -73,7 +66,8 @@ public class SecurityConfiguration {
                         .requestMatchers("/image/*").permitAll()
                         //Tout ce qui n'est pas spécifié n'est pas accessible
                         .anyRequest().denyAll();
-            });
+                        //déconnexion de la session automatique après 5 minutes
+            }).sessionManagement(session-> session.invalidSessionUrl("/login?expired"));
 
             //gestion automatique du login
             http.formLogin( form -> {

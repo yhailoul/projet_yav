@@ -108,24 +108,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         return users.get(0);
     }
 
-// @Override
-// public Utilisateur findById(long id_utilisateur){
-//        String sql="select * from utilisateur where id_utilisateur=:id_utilisateur";
-//        MapSqlParameterSource map = new MapSqlParameterSource();
-//                map.addValue("id_utilisateur", id_utilisateur);
-//     Utilisateur user = namedParameterJdbcTemplate.queryForObject(sql, map, new BeanPropertyRowMapper<>(Utilisateur.class));
-//        return user;
-// }
 
-//    @Override
-//    public Utilisateur findByPseudo(String pseudo){
-//        String sql="select * from utilisateur where pseudo=:pseudo";
-//        MapSqlParameterSource map = new MapSqlParameterSource();
-//        map.addValue("pseudo", pseudo);
-//        Utilisateur user = namedParameterJdbcTemplate.queryForObject(sql, map, new BeanPropertyRowMapper<>(Utilisateur.class));
-//
-//        return user;
-//    }
 @Override
 public Utilisateur findById(long id_utilisateur) {
     String sql = "SELECT * FROM utilisateur WHERE id_utilisateur = :id_utilisateur";
