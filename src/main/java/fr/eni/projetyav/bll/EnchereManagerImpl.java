@@ -23,10 +23,11 @@ public class EnchereManagerImpl implements EnchereManager {
     }
 
     public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie) {
-
         LocalDate today = LocalDate.now();
+        List<Enchere> encheresFiltrees = enchereRepository.voirToutesLesEncheres()
 
-        return enchereRepository.voirToutesLesEncheres()
+
+
                 .stream()
 
                 //enchere en cours
@@ -48,6 +49,8 @@ public class EnchereManagerImpl implements EnchereManager {
                         && e.getArticleVendu().getCategorie().getId_categorie() == (id_categorie)))
 
                 .collect(Collectors.toList());
+        System.out.println("listeEncheresEnCours");
+        return encheresFiltrees;
     }
 
     @Override
