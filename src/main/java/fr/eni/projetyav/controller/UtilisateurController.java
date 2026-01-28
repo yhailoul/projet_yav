@@ -26,7 +26,7 @@ public class UtilisateurController {
 
 
 //inscription de l'utilisateur
-    @GetMapping("/sign-up")
+    @GetMapping("/utilisateur/inscription")
     public String newUser (Model model, Utilisateur user,RedirectAttributes redirectAttributes) {
         model.addAttribute("user",user);
         //pour s'assurer que dès la saisie le mdp est haché
@@ -35,7 +35,7 @@ public class UtilisateurController {
         return "signup_page";
     }
 
-    @PostMapping("/register")
+    @PostMapping("/utilisateur/register")
     public String signUpUser (@ModelAttribute("utilisateur") Utilisateur user, BindingResult binding, Model model){
         this.userService.insertionProfilDansBDD(user);
         return "redirect:/xxxxxxx"; // techniquement c'est une erreur,
