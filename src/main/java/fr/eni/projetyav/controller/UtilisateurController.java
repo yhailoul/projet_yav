@@ -31,8 +31,8 @@ public class UtilisateurController {
 //    }
 
     //pour tester
-@GetMapping("/")
-public String index() {return "index";}
+//@GetMapping("/")
+//public String index() {return "index";}
 
 //inscription de l'utilisateur
     @GetMapping("/sign-up")
