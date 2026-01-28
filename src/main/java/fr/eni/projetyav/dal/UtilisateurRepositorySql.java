@@ -10,7 +10,9 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Repository;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Repository
 public class UtilisateurRepositorySql implements UtilisateurRepository {
@@ -138,12 +140,17 @@ public Utilisateur findById(long id_utilisateur) {
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(profilUtilisateur);
         namedParameterJdbcTemplate.update(sql,map);
     }
-
-
+    @Override
     public void deleteCompte(long id_utilisateur) {
-        String sql =" update utilisateur set actif=:actif where id_utilisateur=:id_utilisateur";
-        BeanPropertySqlParameterSource map =  new BeanPropertySqlParameterSource(id_utilisateur);
-        namedParameterJdbcTemplate.update(sql, map );
+        String sql = "UPDATE utilisateur SET actif = :actif WHERE id_utilisateur = :id_utilisateur";
+        //il faut prendre en considération que dans SQL actif est un bit et qu'en java, actif est un boolean
+        // Création d'un objet pour contenir les paramètres.
+        Map<String, Object> params = new HashMap<>();
+        params.put("actif", false); // Désactiver l'utilisateur
+        params.put("id_utilisateur", id_utilisateur);
+
+        // Exécution de la requête avec les paramètres.
+        namedParameterJdbcTemplate.update(sql, params);
     }
 
     @Override
