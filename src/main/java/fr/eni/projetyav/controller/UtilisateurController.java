@@ -38,7 +38,7 @@ public class UtilisateurController {
     @PostMapping("/utilisateur/register")
     public String signUpUser (@ModelAttribute("utilisateur") Utilisateur user, BindingResult binding, Model model){
         this.userService.insertionProfilDansBDD(user);
-        return "redirect:/xxxxxxx"; // techniquement c'est une erreur,
+        return "redirect:/"; // techniquement c'est une erreur,
         // car il faut redirect vers la page d'accueil
     }
 

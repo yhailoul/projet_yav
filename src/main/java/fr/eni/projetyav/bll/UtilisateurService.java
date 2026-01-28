@@ -4,6 +4,8 @@ package fr.eni.projetyav.bll;
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dto.ModificationProfilDTO;
 
+import java.util.List;
+
 public interface UtilisateurService {
 
     String hashPassword(String rawPassword);
@@ -25,4 +27,8 @@ public interface UtilisateurService {
     void eliminationProfil(long id_utilisateur);
 
     void modificationMdpOublie(Utilisateur user);
+
+    void permanentDeleteUser(long id);
+
+    List<Utilisateur> voirTousUtilisateurs();
 }

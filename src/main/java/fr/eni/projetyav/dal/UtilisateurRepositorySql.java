@@ -1,6 +1,7 @@
 package fr.eni.projetyav.dal;
 
 import fr.eni.projetyav.bo.Utilisateur;
+import fr.eni.projetyav.dal.rowMapper.UtilisateurRowMapper;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.BeanPropertySqlParameterSource;
@@ -69,7 +70,8 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
             GeneratedKeyHolder key = new GeneratedKeyHolder();
                 /*mot_de_passe=:motDePasse (pour avoir le getter plus facilement
                   même chose pour code_postal=:codePostal*/
-            String sql = "insert into utilisateur (pseudo, nom,prenom, email, telephone,rue, code_postal,ville, mot_de_passe, credit, administrateur, actif) values (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :motDePasse, :credit, :administrateur, :actif)";
+            String sql ="insert into utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif);  insert into USERS (pseudo, password, actif) values (:pseudo, :password, :actif);  insert into ROLES (pseudo, administrateur) values(:pseudo, :administrateur);";
+            // cette commande sql ne ciblait que la table utilisateur alors que de doit remplir 2 autres tables pour savoir qui peut se connecter, --> requête sql originelle String sql = "insert into utilisateur (pseudo, nom,prenom, email, telephone,rue, code_postal,ville, mot_de_passe, credit, administrateur, actif) values (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :motDePasse, :credit, :administrateur, :actif)";
             BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(utilisateur);
 
             namedParameterJdbcTemplate.update(sql, map, key);
@@ -83,11 +85,10 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
 
     }
 
+
         @Override
         //fait la même chose que dans getbyId()
     public  Utilisateur seConnecter(String pseudo, String mot_de_passe) {
-
-
         String sql = "select *  from utilisateur where pseudo =:pseudo and mot_de_passe=:motDePasse";
         MapSqlParameterSource map = new MapSqlParameterSource();
         map.addValue("pseudo",pseudo);
@@ -152,7 +153,21 @@ public Utilisateur findById(long id_utilisateur) {
         // Exécution de la requête avec les paramètres.
         namedParameterJdbcTemplate.update(sql, params);
     }
-
+    //fonction pour l'administrateur
+    @Override
+    public List<Utilisateur> viewAllUsers(){
+        String sql = "select * from utilisateur";
+        List<Utilisateur> utilisateurList = jdbcTemplate.query(sql, new UtilisateurRowMapper());
+                return utilisateurList;
+    }
+    //fonction pour l'administrateur
+    @Override
+    public void deleteUserAdminPERMANENT(long id_utilisateur){
+        String sql ="delete from utilisateur where id_utilisateur=:id_utilisateur on delete cascade";
+        MapSqlParameterSource map = new MapSqlParameterSource();
+        map.addValue("id_utilisateur",id_utilisateur);
+        this.namedParameterJdbcTemplate.update(sql,map);
+    }
     @Override
     public void mdpOublie(Utilisateur user){
         //hashage du mot de passe

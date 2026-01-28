@@ -34,5 +34,9 @@ public interface UtilisateurRepository  {
 
     public void deleteCompte(long id_utilisateur); //je désactive uniquement un compte avec l'id du compte donné, parce que je ne veux pas perdre des informations importantes
 
+    List<Utilisateur> viewAllUsers();
+
+    public void deleteUserAdminPERMANENT(long id_utilisateur);
+
     void mdpOublie(Utilisateur user);
 }

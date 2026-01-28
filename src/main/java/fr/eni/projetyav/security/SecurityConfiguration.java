@@ -42,22 +42,25 @@ public class SecurityConfiguration {
                         authorizeHttpRequests(auth -> {
                     //autoriser l'accès à la liste des glaces aux employés
                     //accès au chemin /icecream en Get pour les employés
-                    auth.
+                    auth
                             /* les changements sont ici le reste ne changent pas, car il n'y a pas de raison
                              *********************************************    */
-
-                                    requestMatchers(HttpMethod.GET, "/astronauts").hasRole("EMPLOYE")
+                    .requestMatchers(HttpMethod.GET, "/astronauts").hasRole("EMPLOYE")
                             /*accès au chemin /icecream/add en Get pour les admins */
                             .requestMatchers(HttpMethod.GET, "/astronauts/add").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET, "/missions").hasRole("EMPLOYE")
                             /*accès au chemin /icecream/add en Get pour les admins */
                             .requestMatchers(HttpMethod.GET, "/missions/add").hasRole("ADMIN")
+                            .requestMatchers("/utilisateur/profil").hasRole("EMPLOYE")
 
                             /* *********************************************
                              jusqu'à là */
 
                             //donne à tous la permission sur la page d'accueil
                             .requestMatchers("/*").permitAll()
+                            .requestMatchers("/utilisateur/inscription").permitAll()
+
+                            .requestMatchers("/login").permitAll()
                             //donner accès au css
                             .requestMatchers("/css/*").permitAll()
                             //donner accès aux images
