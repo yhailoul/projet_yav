@@ -2,23 +2,44 @@ package fr.eni.projetyav.bo;
 
 
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 import java.util.Objects;
-//mettre les beans nécessaires pour se conformer à la BDD
+//beans nécessaires pour se conformer à la BDD
 public class Utilisateur {
     private long id_utilisateur;
+    @NotNull
+    @Size(min=3, max=255, message = "la taille doit être entre 3 et 255 caractères alphanumériques")
     private String pseudo;
+    @NotNull
+    @Size(min=3, max=255, message = "la taille doit être entre 3 et 255 caractères.")
     private String nom;
+    @NotNull
+    @Size(min=3, max=255, message = "la taille doit être entre 3 et 255 caractères.")
     private String prenom;
+    @Email
     private String email;
+    @NotNull
+    @Size(min = 10, max = 10,  message="il faut 10 chiffres")
     private long telephone;
+    @NotNull
+    @Size(min = 10, max = 255)
     private String rue;
+    @NotNull
+    @Size(min = 5, max = 5)
     private long codePostal;
+    @NotNull
+    @Size(min = 3, max = 255)
     private String ville;
     //par souci de simplicité, on utilisera String plutôt que char même si c'est moins sécurisé
+    @NotNull
+    @Size(min = 8, max = 255, message = "il faut minimum 8 caractères pour le mot de passe")
     private String motDePasse;
-    private long credit;
-    private boolean administrateur;
-    private boolean actif;
+    private long credit = 0;
+    private boolean administrateur = false;
+    private boolean actif = true;
 
     public Utilisateur() {
     }

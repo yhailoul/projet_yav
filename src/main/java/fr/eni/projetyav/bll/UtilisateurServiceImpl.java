@@ -6,6 +6,8 @@ import fr.eni.projetyav.dto.ModificationProfilDTO;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService {
 
@@ -126,6 +128,15 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     @Override
     public void modificationMdpOublie(Utilisateur user){
         utilisateurRepository.mdpOublie(user);
+
+    }
+    @Override
+    public void permanentDeleteUser(long id){
+        utilisateurRepository.deleteUserAdminPERMANENT(id);
+    }
+    @Override
+    public List<Utilisateur> voirTousUtilisateurs(){
+        return utilisateurRepository.viewAllUsers();
 
     }
 }
