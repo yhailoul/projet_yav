@@ -94,10 +94,6 @@ public class SecurityConfiguration {
         return http.build();
     }
 
-    //pour hashage du mot de passe
-    @Bean
-    public PasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder();
-    }
+
 
 }

@@ -16,7 +16,8 @@ import java.util.List;
 @Repository
 public class UtilisateurRepositorySql implements UtilisateurRepository {
 
-    @Autowired
+
+   @Autowired
     PasswordEncoder passwordEncoder;
 
     JdbcTemplate jdbcTemplate;

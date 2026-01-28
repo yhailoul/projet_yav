@@ -24,7 +24,7 @@ class ProjetYavApplicationTests {
     @Test
     void testCreateUser () {
         Utilisateur user = new Utilisateur("pseudo123","nom","prenom","email@email.fr",0707070707,"123, rue mdr",35000,"rennes","mdpMDPM1D2P3",0,false,false);
-        utilisateurService.CanInsertUserIntoDb(user);
+        utilisateurService.insertionProfilDansBDD(user);
     }
     @Test
     void testExistedDansDB(){

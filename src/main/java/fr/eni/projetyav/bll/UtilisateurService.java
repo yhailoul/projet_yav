@@ -6,6 +6,10 @@ import fr.eni.projetyav.dto.ModificationProfilDTO;
 
 public interface UtilisateurService {
 
+    String hashPassword(String rawPassword);
+
+    boolean verifyHashedPassword(String rawPassword, String hashedPassword);
+
     public Utilisateur utilisateurExiste(String pseudo, String mot_de_passe);
 
 
