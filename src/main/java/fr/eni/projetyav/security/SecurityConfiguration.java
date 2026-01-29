@@ -58,6 +58,7 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/delete").hasRole("ADMIN")
                             //Catégorie
                             .requestMatchers(HttpMethod.GET,"/categorie").hasRole("EMPLOYE")
+                            .requestMatchers(HttpMethod.GET,"/categorie/add").hasRole("ADMIN")
                             /*accès au chemin /icecream/add en Get pour les admins */
                             .requestMatchers(HttpMethod.GET, "/astronauts/add").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET, "/missions").hasRole("EMPLOYE")
