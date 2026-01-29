@@ -2,7 +2,6 @@ package fr.eni.projetyav.bll;
 
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dal.UtilisateurRepository;
-import fr.eni.projetyav.dto.ModificationProfilDTO;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -93,6 +92,10 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     public void modificationMdpOublie(Utilisateur user){
         utilisateurRepository.mdpOublie(user);
 
+    }
+    @Override
+    public List<Utilisateur> readAll(){
+        return utilisateurRepository.viewAllUsers();
     }
     @Override
     public void permanentDeleteUser(long id){

@@ -19,6 +19,7 @@ public class CategorieController {
     public CategorieController(CategorieManager categorieManager){
         this.categorieManager = categorieManager;
     }
+
     @GetMapping("/categorie")
     public String afficherCategorie(Model model) {
         List<Categorie> listeCategorie = categorieManager.voirLesCategories();

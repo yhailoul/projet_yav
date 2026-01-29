@@ -28,6 +28,8 @@ public interface UtilisateurService {
 
     void modificationMdpOublie(Utilisateur user);
 
+    List<Utilisateur> readAll();
+
     void permanentDeleteUser(long id);
 
     List<Utilisateur> voirTousUtilisateurs();

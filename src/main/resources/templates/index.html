@@ -11,13 +11,16 @@
     </section>
 
 
-    <form action="#" method="get">
+    <form th:action="@{/categorie}" method="get">
         <h3>Filtres:</h3>
-        <label for="idCategorie">GCategorie</label>
+        <label for="idCategorie">Categorie</label>
         <select id="idCategorie" th:field="${ListeCategorie}">
             <option th:each="item:${ListeCategorie}"
                     th:text="${item.libelle}"
                     th:value="${item.id}">
+<!--                    il ne manque pas  un th:selected="${itme.id == selectedTypeId}"-->
+
+
 
             </option>
 
