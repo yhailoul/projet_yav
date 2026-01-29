@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
-						content= ~{::main} )}">
+						content= ~{::main} )}" lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Creation de compte</title>
@@ -13,7 +13,7 @@
     <form th:action="@{/utilisateur/register}" method="post" th:object="${user}">
         <div>
             <label for="idPseudo">Pseudo :</label>
-            <input type="text" id="idPseudo" th:field="*{pseudo}" required>
+            <input type="text" id="idPseudo" th:field="*{pseudo}" required autofocus>
         </div>
 
         <div>
@@ -33,7 +33,7 @@
 
         <div>
             <label for="idTel">Téléphone :</label>
-            <input type="text" id="idTel" th:field="*{telephone}">
+            <input type="text" id="idTel" th:field="*{telephone}" required>
         </div>
 
         <div>
@@ -58,14 +58,15 @@
 
         <div>
             <label for="idConfirme">Confirmer le mot de passe :</label>
-            <input type="password" id="idConfirme">
+            <input type="password" id="idConfirme" required>
         </div>
 
-        <div>
+        <div th:if="${#messages}" class="alert alert-success">
+            <span th:text="${#messages}"></span>
             <button type="submit">Créer</button>
             <button type="reset">Annuler</button>
         </div>
     </form>
 </main>
-</body>
+
 </html>

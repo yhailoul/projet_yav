@@ -21,11 +21,19 @@
 
     <nav>
         <ul>
-            <li><a href="#">Vendre</a></li>
+            <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
+            ><a href="#">Vendre</a></li>
             <li><a href="#">Acheter</a></li>
             <li><a th:href="@{/categorie}">Categories</a></li>
-            <li><a th:href="@{/login}">Se connecter</a></li>
+            <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
+            ><a th:href="@{/login}">Se connecter</a></li>
             <li><a th:href ="@{/utilisateur/inscription}">S'inscrire</a></li>
+            <li th:if="${#authorization.expression('isAuthenticated()')}">
+                <form th:action="@{/logout}" method="post">
+                    <input type="hidden" name="_csrf" value="${_csrf.token}">
+                    <button type="submit" style="border:none; appearance: none;">Déconnexion</button>
+                </form>
+            </li>
         </ul>
     </nav>
 </header>
