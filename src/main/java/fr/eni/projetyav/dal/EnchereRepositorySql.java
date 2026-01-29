@@ -2,8 +2,12 @@ package fr.eni.projetyav.dal;
 
 import fr.eni.projetyav.bo.Enchere;
 import fr.eni.projetyav.bo.Utilisateur;
+import fr.eni.projetyav.dal.rowMapper.EnchereRowMapper;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -12,6 +16,15 @@ import java.util.List;
 @Primary
 @Repository
 public class EnchereRepositorySql implements EnchereRepository{
+
+    JdbcTemplate jdbcTemplate;
+    NamedParameterJdbcTemplate namedParameterJdbcTemplate;
+
+    public EnchereRepositorySql(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate){
+        super();
+        this.jdbcTemplate = jdbcTemplate;
+        this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
+    }
 
     //LES FONCTIONS SONT A IMPLEMENTER CORRECTEMENT ;)
 
@@ -30,37 +43,53 @@ public class EnchereRepositorySql implements EnchereRepository{
     }
     @Override
     public List<Enchere> voirToutesLesEncheres() {
-        return List.of();
-    }
+//    String sql= " select * from enchere;";
+//String sql= """
+//select enchere.id_enchere, enchere.montant_enchere, enchere.date_enchere , enchere.id_article
+//from enchere left join [article_vendu] on [article_vendu].id_article = enchere.id_article;
+//""";
 
-    @Override
-    public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie) {
-        return List.of();
-    }
+        String sql="""
+SELECT e.id_enchere, e.date_enchere, e.montant_enchere,
+                a.id_article, a.nom_article, a.description, a.date_debut_encheres, a.date_fin_enchere,
+                u.id_utilisateur, u.pseudo,
+                c.id_categorie, c.libelle AS libelle
+        FROM enchere e
+        JOIN article_vendu a ON e.id_article = a.id_article
+        JOIN utilisateur u ON e.id_utilisateur = u.id_utilisateur
+        JOIN categorie c ON a.id_categorie = c.id_categorie;""";
+        List<Enchere> list = jdbcTemplate.query(sql, new EnchereRowMapper());
+  return list;
+}
+
+@Override
+public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie) {
+  return List.of();
+}
 
 
-    @Override
-    public void creerEnchere(Enchere enchere) {
-        //l'enchere doit se créer dès la mise en ligne de l'article
-        //deux enchères ne doivent pas avoir le même id article
-        //la date ne doit pas être antérieure à la date du jour
+@Override
+public void creerEnchere(Enchere enchere) {
+  //l'enchere doit se créer dès la mise en ligne de l'article
+  //deux enchères ne doivent pas avoir le même id article
+  //la date ne doit pas être antérieure à la date du jour
 
-    }
+}
 
-    @Override
-    public Enchere trouverEnchereParId(long id) {
-        return null;
-    }
+@Override
+public Enchere trouverEnchereParId(long id) {
+  return null;
+}
 
-    @Override
-    public void modifEnchere(Enchere enchere) {
+@Override
+public void modifEnchere(Enchere enchere) {
 
-    }
+}
 
-    @Override
-    public void supprimerEnchere(long id) {
+@Override
+public void supprimerEnchere(long id) {
 
-    }
+}
 
 
 }

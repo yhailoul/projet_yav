@@ -10,21 +10,19 @@
         <h1>Liste des enchères</h1>
     </section>
 
+    <h3>Filtres:</h3>
 
-    <form th:action="@{/categorie}" method="get">
-        <h3>Filtres:</h3>
-        <label for="idCategorie">Categorie</label>
-        <select id="idCategorie" th:field="${ListeCategorie}">
-            <option th:each="item:${ListeCategorie}"
+<form>
+        <label for="id_categorie">Catégorie</label>
+        <select id="id_categorie" >
+            <option th:each="item:${listeCategorie}"
                     th:text="${item.libelle}"
-                    th:value="${item.id}">
-<!--                    il ne manque pas  un th:selected="${itme.id == selectedTypeId}"-->
-
-
+                    th:value="${item.id_categorie}">
 
             </option>
 
         </select>
+
         <div>
             <label>
                 <input type="text" name="nomArticle" placeholder="Nom d'article">
@@ -36,23 +34,52 @@
     </form>
     <div>
 
-        <div th:each="enchere : ${listeEncheres}" >
+<!--        <div th:each="enchere : ${listeEncheres}" >-->
 
-            <h3>
-                <a href="#" th:text="${enchere.articleVendu.nomArticle}">Nom Article</a>
-            </h3>
+<!--            <h3>-->
+<!--                <a href="#" th:text="${enchere.articleVendu.nomArticle}">Nom Article</a>-->
+<!--            </h3>-->
 
-            <p>Prix : <strong th:text="${enchere.montant_enchere}">10</strong> €</p>
-            <p>Fin : <span th:text="${enchere.dateEnchere}">Date</span></p>
-            <p>Vendeur : <a href="#" th:text="${enchere.utilisateur.pseudo}">Pseudo</a></p>
+<!--            <p>Prix : <strong th:text="${enchere.montant_enchere}">10</strong> €</p>-->
+<!--            <p>Fin : <span th:text="${enchere.dateEnchere}">Date</span></p>-->
+<!--            <p>Vendeur : <a href="#" th:text="${enchere.utilisateur.pseudo}">Pseudo</a></p>-->
 
-        </div>
+<!--        </div>-->
 
-        <div>
-            <p>pas d'enchère en cours pour le moment</p>
-        </div>
+<!--        JUSTE POUR VOIR SI LA LISTE S'AFFICHE-->
 
-    </div>
+<!--        <ul>-->
+<!--            <li th:each="enchere : ${listeEnchere}" th:text="${enchere.nomArticle}">Nom article</li>-->
+<!--        </ul>-->        <h1>les Encheres</h1>
+        <table border="1">
+            <thead>
+            <tr>
+
+                <th>Date</th>
+                <th>Montant</th>
+                <th>Article</th>
+                <th>Vendeur</th>
+                <th>Catégorie</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="enchere : ${listeEnchere}">
+                <td th:text="${enchere.dateEnchere}"></td>
+                <td th:text="${enchere.montantEnchere}"></td>
+                <td th:text="${enchere.articleVendu.nomArticle}"></td>
+                <td th:text="${enchere.utilisateur.pseudo}"></td>
+                <td th:text="${enchere.articleVendu.categorie.libelle}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+
+<!--        <div>-->
+<!--&lt;!&ndash;faire fonction qui dit ça si pas d'enchere en cours&ndash;&gt;-->
+<!--            <p>pas d'enchère en cours pour le moment</p>-->
+<!--        </div>-->
+
+<!--    </div>-->
 
 </main>
 </html>
