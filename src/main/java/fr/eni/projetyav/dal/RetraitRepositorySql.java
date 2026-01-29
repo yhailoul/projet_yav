@@ -39,8 +39,6 @@ public class RetraitRepositorySql implements  RetraitRepository{
         // requete sql pour recuperer retrait par son id
         String sql = "select * from retrait where id_retrait = :id";
 
-
-        // comm on a juste un long et pas un objet complet, on va creer le parametre a la main
         MapSqlParameterSource params = new MapSqlParameterSource();
         params.addValue("id", id);
 
