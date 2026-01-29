@@ -1,5 +1,7 @@
 package fr.eni.projetyav.dal;
 
+import fr.eni.projetyav.bo.Roles;
+import fr.eni.projetyav.bo.Users;
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dal.rowMapper.UtilisateurRowMapper;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -70,18 +72,30 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
             GeneratedKeyHolder key = new GeneratedKeyHolder();
                 /*mot_de_passe=:motDePasse (pour avoir le getter plus facilement
                   même chose pour code_postal=:codePostal*/
-            String sql ="insert into utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif);  insert into USERS (pseudo, password, actif) values (:pseudo, :password, :actif);  insert into ROLES (pseudo, administrateur) values(:pseudo, :administrateur);";
-            // cette commande sql ne ciblait que la table utilisateur alors que de doit remplir 2 autres tables pour savoir qui peut se connecter, --> requête sql originelle String sql = "insert into utilisateur (pseudo, nom,prenom, email, telephone,rue, code_postal,ville, mot_de_passe, credit, administrateur, actif) values (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :motDePasse, :credit, :administrateur, :actif)";
-            BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(utilisateur);
-
-            namedParameterJdbcTemplate.update(sql, map, key);
+            String sqlUtilisateurs ="insert into utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif);";
+            BeanPropertySqlParameterSource mapUtilisateurs  = new BeanPropertySqlParameterSource(utilisateur);
+            namedParameterJdbcTemplate.update(sqlUtilisateurs, mapUtilisateurs, key);
 
             //si la key a une valeur, cette valeur sera ajoutée à la creation de l'utilisateur.
             if (key.getKey() != null) {
                 utilisateur.setId_utilisateur(key.getKey().longValue());
             }
-        }
 
+
+            String sqlUsers = "insert into USERS (pseudo, password, actif) values (:pseudo, :password, :actif);";
+            Users users = new Users();
+            users.setPseudo(utilisateur.getPseudo());
+            users.setMotDePasse(utilisateur.getMotDePasse());
+            users.setActif(utilisateur.isActif());
+            BeanPropertySqlParameterSource mapUsers = new BeanPropertySqlParameterSource(users);
+            namedParameterJdbcTemplate.update(sqlUsers,mapUsers);
+
+            String sqlRoles = "insert into ROLES (pseudo, administrateur) values(:pseudo, 'ROLE_EMPLOYE');";
+            Roles role = new Roles();
+            role.setPseudo(utilisateur.getPseudo());
+            BeanPropertySqlParameterSource mapRoles = new BeanPropertySqlParameterSource(role);
+            namedParameterJdbcTemplate.update(sqlRoles, mapRoles);
+                 }
 
     }
 
@@ -136,10 +150,12 @@ public Utilisateur findById(long id_utilisateur) {
     */
 
     @Override
-    public void miseAJourDuCompte(Utilisateur profilUtilisateur) {
+    public Utilisateur miseAJourDuCompte(Utilisateur profilUtilisateur) {
         String sql = "update utilisateur  set pseudo=:pseudo, nom=:nom,prenom=:prenom, email=:email, telephone=:telephone,rue=:rue, code_postal=:codePostal,ville=:ville, mot_de_passe=:motDePasse where id_utilisateur = :id_utilisateur";
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(profilUtilisateur);
-        namedParameterJdbcTemplate.update(sql,map);
+        int result = namedParameterJdbcTemplate.update(sql, map);
+        return findById(result);
+
     }
     @Override
     public void deleteCompte(long id_utilisateur) {
