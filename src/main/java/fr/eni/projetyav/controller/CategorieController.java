@@ -8,6 +8,8 @@ import fr.eni.projetyav.bo.Enchere;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
 
@@ -19,10 +21,25 @@ public class CategorieController {
     public CategorieController(CategorieManager categorieManager){
         this.categorieManager = categorieManager;
     }
+
     @GetMapping("/categorie")
     public String afficherCategorie(Model model) {
         List<Categorie> listeCategorie = categorieManager.voirLesCategories();
-        model.addAttribute("listeCategorie", listeCategorie);
-        return "view_categorie";
+        model.addAttribute("listeCategorie", this.categorieManager.voirLesCategories());
+        return "index";
     }
+
+    @GetMapping("/categorie/add")
+    public String addCategorie(Model model, Categorie categorie){
+        model.addAttribute("categorie", categorie);
+        return "add_categorie";
+    }
+
+    @PostMapping ("/categorie/create")
+        public String createCategorie(@ModelAttribute("categorie") Categorie categorie){
+        this.categorieManager.ajouterCategorie(categorie);
+        return "redirect:/categorie";
+        }
+
+
 }

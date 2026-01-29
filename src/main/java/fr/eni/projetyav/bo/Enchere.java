@@ -4,6 +4,12 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 public class Enchere {
+
+
+    //clef etrangeres
+    private long id_article;
+    private long id_utilisateur;
+
     private long id_enchere;
     private LocalDate dateEnchere;
     private long montantEnchere;
@@ -66,6 +72,21 @@ public class Enchere {
 
     public void setUtilisateur(Utilisateur utilisateur) {
         this.utilisateur = utilisateur;
+    }
+    public long getId_article() {
+        return id_article;
+    }
+
+    public void setId_article(long id_article) {
+        this.id_article = id_article;
+    }
+
+    public long getId_utilisateur() {
+        return id_utilisateur;
+    }
+
+    public void setId_utilisateur(long id_utilisateur) {
+        this.id_utilisateur = id_utilisateur;
     }
 
     @Override

@@ -21,12 +21,12 @@ public class EnchereController {
         this.articleVenduManager = articleVenduManager;
     }
 
-    @GetMapping("/")
-    public String afficherIndex(Model model) {
-        List<Enchere> listeEncheres = enchereManager.voirToutesLesEncheres();
-        model.addAttribute("listeEncheres", listeEncheres);
-        return "index";
-    }
+//    @GetMapping("/")
+//    public String afficherIndex(Model model) {
+//        List<Enchere> listeEncheres = enchereManager.voirToutesLesEncheres();
+//        model.addAttribute("listeEncheres", listeEncheres);
+//        return "index";
+//    }
 
 //
 //    @GetMapping("/")
