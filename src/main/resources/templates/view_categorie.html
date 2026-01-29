@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/layout :: frag-layout
+						(title= ~{:: title},
+						content= ~{::main} )}">
+
+<main>
+    <h1>Les Catégories</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Les catégories</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item:${listeCategorie}">
+            <td th:text="${item.libelle}"></td>
+
+        </tr>
+        </tbody>
+    </table>
+</main>
