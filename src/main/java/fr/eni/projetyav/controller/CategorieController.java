@@ -26,7 +26,7 @@ public class CategorieController {
     public String afficherCategorie(Model model) {
         List<Categorie> listeCategorie = categorieManager.voirLesCategories();
         model.addAttribute("listeCategorie", this.categorieManager.voirLesCategories());
-        return "index";
+        return "view_categorie";
     }
 
     @GetMapping("/categorie/add")
