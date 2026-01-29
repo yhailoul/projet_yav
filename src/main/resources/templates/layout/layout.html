@@ -19,7 +19,7 @@
     <nav>
         <ul>
             <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
-            ><a href="#">Vendre</a></li>
+            ><a th:href="@{/vendre}">Vendre</a></li>
             <li><a href="#">Acheter</a></li>
             <li><a th:href="@{/categorie}">Categories</a></li>
             <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"

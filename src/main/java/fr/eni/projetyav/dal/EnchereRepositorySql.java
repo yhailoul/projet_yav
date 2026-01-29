@@ -15,12 +15,12 @@ import java.util.List;
 @Profile("dev")
 @Primary
 @Repository
-public class EnchereRepositorySql implements EnchereRepository{
+public class EnchereRepositorySql implements EnchereRepository {
 
     JdbcTemplate jdbcTemplate;
     NamedParameterJdbcTemplate namedParameterJdbcTemplate;
 
-    public EnchereRepositorySql(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate){
+    public EnchereRepositorySql(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
         super();
         this.jdbcTemplate = jdbcTemplate;
         this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
@@ -28,8 +28,8 @@ public class EnchereRepositorySql implements EnchereRepository{
 
     //LES FONCTIONS SONT A IMPLEMENTER CORRECTEMENT ;)
 
-//    //JE SAIS PAS SI LES FONCTIONS ONT LEUR PLACE ICI OU DANS BLL IMPL
-    public void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere){
+    //    //JE SAIS PAS SI LES FONCTIONS ONT LEUR PLACE ICI OU DANS BLL IMPL
+    public void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere) {
         //propose prix en point > prix actuel ET si comptepoints ne finit pas dans le négatif
         //if encheres possible { crédit débité au montant proposé}
         //AND meilleur encherisseur/utilisateur précédent re-crédité de sa derniere proposition
@@ -41,6 +41,7 @@ public class EnchereRepositorySql implements EnchereRepository{
 //        propositionActuelle.getUtilisateur()
 
     }
+
     @Override
     public List<Enchere> voirToutesLesEncheres() {
 //    String sql= " select * from enchere;";
@@ -49,8 +50,9 @@ public class EnchereRepositorySql implements EnchereRepository{
 //from enchere left join [article_vendu] on [article_vendu].id_article = enchere.id_article;
 //""";
 
-        String sql="""
-SELECT e.id_enchere, e.date_enchere, e.montant_enchere,
+        String sql = """
+
+                SELECT e.id_enchere, e.date_enchere, e.montant_enchere,
                 a.id_article, a.nom_article, a.description, a.date_debut_encheres, a.date_fin_enchere,
                 u.id_utilisateur, u.pseudo,
                 c.id_categorie, c.libelle AS libelle
@@ -64,8 +66,21 @@ SELECT e.id_enchere, e.date_enchere, e.montant_enchere,
 
 @Override
 public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie) {
-  return List.of();
-}
+
+    String sql= """
+            SELECT e.id_enchere, e.date_enchere, e.montant_enchere,
+            a.id_article, a.nom_article, a.description, a.date_debut_encheres, a.date_fin_enchere, 
+            u.id_utilisateur, u.pseudo, 
+            c.id_categorie, c.libelle AS libelle
+            FROM enchere e
+            JOIN article_vendu a ON e.id_article = a.id_article
+            JOIN utilisateur u ON e.id_utilisateur = u.id_utilisateur
+            JOIN categorie c ON a.id_categorie = c.id_categorie
+                       where date_fin_encheres > getdate(now);
+                       ; """;
+    List<Enchere> enchereEnCours = jdbcTemplate.query(sql, new EnchereRowMapper());
+    return enchereEnCours;
+    }
 
 
 @Override
