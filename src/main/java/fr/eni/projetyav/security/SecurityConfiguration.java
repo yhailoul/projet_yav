@@ -1,9 +1,11 @@
 package fr.eni.projetyav.security;
 
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
@@ -14,6 +16,8 @@ import org.springframework.security.web.authentication.rememberme.PersistentToke
 
 import javax.sql.DataSource;
 
+@Configuration
+@EnableWebSecurity
 public class SecurityConfiguration {
 
     //configuration de l'utilisation de la base de donnée pour se connecter
@@ -45,7 +49,15 @@ public class SecurityConfiguration {
                     auth
                             /* les changements sont ici le reste ne changent pas, car il n'y a pas de raison
                              *********************************************    */
-                    .requestMatchers(HttpMethod.GET, "/astronauts").hasRole("EMPLOYE")
+                            //utilisateurs (ajouter l'élimination permanente des utilisateurs pour l'admin
+                    .requestMatchers(HttpMethod.GET, "/utilisateur/profil").hasRole("EMPLOYE")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/modificationProfil").hasRole("EMPLOYE")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/delete").hasRole("EMPLOYE")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers").hasRole("ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/profil").hasRole("ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/delete").hasRole("ADMIN")
+                            //Catégorie
+                            .requestMatchers(HttpMethod.GET,"/categorie").hasRole("EMPLOYE")
                             /*accès au chemin /icecream/add en Get pour les admins */
                             .requestMatchers(HttpMethod.GET, "/astronauts/add").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET, "/missions").hasRole("EMPLOYE")

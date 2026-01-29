@@ -12,11 +12,11 @@
     <div>
         <h1>Se connecter</h1>
 
-        <form>
+        <form th:action="@{/login}" method="post">
 
             <div>
                 <label for="idIdentifiant">Identifiant</label>
-                <input type="text" id="idIdentifiant" placeholder="Entrez votre email ou pseudo" required>
+                <input type="text" id="idIdentifiant" placeholder="Entrez votre pseudo" required autofocus>
             </div>
 
             <div>
@@ -28,8 +28,9 @@
                 <label for="idRappel">Se souvenir de moi</label> <input type="checkbox" id="idRappel">
 
             </div>
-
-            <div>
+<!--            en théorie ça devrait faire apparaître une alerte avec un message-->
+            <div th:if="${#messages}" class="alert alert-success">
+                <span th:text="${#messages}"></span>
                 <button type="submit">Connexion</button>
             </div>
         </form>

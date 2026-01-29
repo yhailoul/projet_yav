@@ -15,25 +15,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 
 @Controller
-public class UtilisateurController {
+public class UtilisateurController  {
 
     UtilisateurService userService;
 
     public UtilisateurController(UtilisateurService userService) {
         this.userService = userService;
     }
-
-//    @GetMapping("/")
-//    public String afficherIndex(Model model) {
-//        List<Enchere> listeEncheres = enchereManager.voirToutesLesEncheres();
-//        model.addAttribute("listeEncheres", listeEncheres);
-//        return "index";
-//    }
-
-    //pour tester
-//@GetMapping("/")
-//public String index() {return "index";}
-
+//page d'accueil
 
 //inscription de l'utilisateur
     @GetMapping("/utilisateur/inscription")
@@ -41,7 +30,7 @@ public class UtilisateurController {
         model.addAttribute("user",user);
         //pour s'assurer que dès la saisie le mdp est haché
         String hashedPassword = userService.hashPassword(user.getMotDePasse());
-        redirectAttributes.addFlashAttribute("success", "Mot de passe modifié avec succès !");
+        redirectAttributes.addFlashAttribute("success", "Compte crée avec succès !");
         return "signup_page";
     }
 
@@ -51,7 +40,7 @@ public class UtilisateurController {
         return "redirect:/";
     }
 
-//visualisation de son propre profil
+//visualisation de son propre profil, il faut être connecté.
     @GetMapping("/utilisateur/profil")
     public String displayUser(@RequestParam("id") long id, Model model) {
         Utilisateur user = userService.getUserById(id);
@@ -61,28 +50,44 @@ public class UtilisateurController {
     }
 
 //modification de son propre profil, j'ai des pb avec la fonction
-//    @PostMapping("utilisateur/update")
-//    public String updateUserProfile (@ModelAttribute ("utilisateur") Utilisateur user) {
-//            this.userService.modificationProfil()
-//
-//    }
 
-//modification du mot de passe
-@GetMapping("/utilisateur/motdepasseoublie")
-public String forgottenPassword(@ModelAttribute("userMotDePasse") Utilisateur user, RedirectAttributes redirectAttributes) {
-        this.userService.modificationMdpOublie(user);
+    @GetMapping("/utilisateur/modificationProfil")
+    public String modificationProfil (Model model, Utilisateur utilisateur,RedirectAttributes redirectAttributes){
+        model.addAttribute("utilisateur",utilisateur);
+        redirectAttributes.addFlashAttribute("success","Compte modifié avec succès !");
+        return "modification_profil";
+    }
 
-        redirectAttributes.addFlashAttribute("success", "Mot de passe modifié avec succès !");
-
-        return "redirect:/utilisateur/profil";
-
-}
+    @PostMapping("/utilisateur/update")
+    public String updateUserProfile (@ModelAttribute ("utilisateur") Utilisateur user) {
+        String hashedPassword = userService.hashPassword(user.getMotDePasse());
+            this.userService.modificationProfil(user);
+    return "redirect:/utilisateur/profil";
+    }
 //suppression du compte
     @GetMapping("/utilisateur/delete")
     public String deleteUser(@RequestParam("id") long id, RedirectAttributes redirectAttributes ) {
         redirectAttributes.addFlashAttribute("success", "Compte éliminé avec succès !");
         this.userService.eliminationProfil(id);
-        return "redirect:/utilisateur/profil";
+        return "redirect:/";
     }
+    @GetMapping("/utilisateur/allUsers")
+    public String viewAllUsers (Model model) {
+        model.addAttribute("userList",userService.readAll());
+        return "view_all_users";
+    }
+    @GetMapping("/utilisateur/allUsers/profil")
+    public String displayUserDetails (@RequestParam("id_utilisateur") long id_utilisateur, Model model) {
+        Utilisateur user = userService.getUserById(id_utilisateur);
+        model.addAttribute("user",user);
+        return "view_user_profile";
+    }
+
+    @GetMapping("/utilisateur/allUsers/delete")
+    public String deleteUserPermanent(@RequestParam(name="id_utilisateur")long id_utilisateur, Model model) {
+    userService.permanentDeleteUser(id_utilisateur);
+    return "redirect:/utilisateur/inscription";
+    }
+
 
 }
