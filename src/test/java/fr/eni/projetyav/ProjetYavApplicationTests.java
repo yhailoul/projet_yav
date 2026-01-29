@@ -14,9 +14,6 @@ class ProjetYavApplicationTests {
     @Autowired
     UtilisateurService utilisateurService;
 
-    @Autowired
-    UtilisateurRepository utilisateurRepository;
-
     @Test
     void contextLoads() {
     }
@@ -35,10 +32,9 @@ class ProjetYavApplicationTests {
 
    @Test
     void testModificationProfil(){
-        long id_utilisateur =3;
+
         // je dois d'aboud avoir un utilisateur à modifier
         Utilisateur user = new Utilisateur();
-        //user.setId_utilisateur(id_utilisateur);
         user.setPseudo("oldUser134");
         user.setNom("Capoferri");
         user.setPrenom("Erica");
@@ -47,20 +43,8 @@ class ProjetYavApplicationTests {
         user.setRue("27, rue XX septembre");
         user.setCodePostal(44000);
         user.setVille("Nantes");
-
-        ModificationProfilDTO modif = new ModificationProfilDTO();
-        //test modification pseudo, nom et prénom
-        modif.setPseudo("newPseudo987");
-        modif.setNom("Villetta");
-        modif.setPrenom("Gennaro");
-        utilisateurService.modificationProfil(1, modif);
-
-        if ( (modif.getPseudo().equals(user.getPseudo())) && (modif.getNom().equals(user.getNom())) && modif.getPrenom().equals(user.getPrenom())){
-            System.out.println("les attributs n'ont pas été changé !");
-        } else {
-            System.out.println("changement réussi !! ");
-        }
-
+        utilisateurService.insertionProfilDansBDD(user);
+        utilisateurService.modificationProfil(user);
     }
 
     @Test

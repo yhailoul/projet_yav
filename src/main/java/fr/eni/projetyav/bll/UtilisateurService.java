@@ -15,10 +15,10 @@ public interface UtilisateurService {
     public Utilisateur utilisateurExiste(String pseudo, String mot_de_passe);
 
 
-    void insertionProfilDansBDD(Utilisateur utilisateur);
+    public void insertionProfilDansBDD(Utilisateur utilisateur);
 
     // champs qu'on peut modifier: pseudo nom prenom email telephone rue code postal ville
-    Utilisateur modificationProfil (long id_utilisateur, ModificationProfilDTO profilDTO);
+    public void modificationProfil(Utilisateur utilisateur);
 
     public Utilisateur getUserById(long id);
     boolean verifierMotDePasse(String pseudo, String mdp);

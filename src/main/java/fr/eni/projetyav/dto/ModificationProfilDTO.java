@@ -6,15 +6,15 @@ public class ModificationProfilDTO {
     private String prenom;
     private String email;
     private String motDePasse;
-    private String telephone;
+    private long telephone;
     private String rue;
-    private String codePostal;
+    private long  codePostal;
     private String ville;
 
     public ModificationProfilDTO() {
     }
 
-    public ModificationProfilDTO(String pseudo, String nom, String prenom, String email, String motDePasse, String telephone, String rue, String codePostal, String ville) {
+    public ModificationProfilDTO(String pseudo, String nom, String prenom, String email, String motDePasse, long telephone, String rue, long codePostal, String ville) {
         this.pseudo = pseudo;
         this.nom = nom;
         this.prenom = prenom;
@@ -66,11 +66,11 @@ public class ModificationProfilDTO {
         this.motDePasse = motDePasse;
     }
 
-    public String getTelephone() {
+    public long getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(String telephone) {
+    public void setTelephone(long telephone) {
         this.telephone = telephone;
     }
 
@@ -82,11 +82,11 @@ public class ModificationProfilDTO {
         this.rue = rue;
     }
 
-    public String getCodePostal() {
+    public long getCodePostal() {
         return codePostal;
     }
 
-    public void setCodePostal(String codePostal) {
+    public void setCodePostal(long codePostal) {
         this.codePostal = codePostal;
     }
 
@@ -106,9 +106,9 @@ public class ModificationProfilDTO {
                 ", prenom='" + prenom + '\'' +
                 ", email='" + email + '\'' +
                 ", motDePasse='" + motDePasse + '\'' +
-                ", telephone='" + telephone + '\'' +
+                ", telephone=" + telephone +
                 ", rue='" + rue + '\'' +
-                ", codePostal='" + codePostal + '\'' +
+                ", codePostal=" + codePostal +
                 ", ville='" + ville + '\'' +
                 '}';
     }

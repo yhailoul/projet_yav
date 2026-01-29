@@ -1,7 +1,6 @@
 package fr.eni.projetyav.dal;
 
 import fr.eni.projetyav.bo.Utilisateur;
-import fr.eni.projetyav.dto.ModificationProfilDTO;
 
 import java.util.List;
 
@@ -28,7 +27,7 @@ public interface UtilisateurRepository  {
 
     Utilisateur findByPseudo(String pseudo);
 
-    void miseAJourDuCompte(Utilisateur profilUtilisateur);// je modifie un aspect du compte
+    Utilisateur miseAJourDuCompte(Utilisateur profilUtilisateur);// je modifie un aspect du compte
     int notUniquePseudoAndEmail (String pseudo, String email);
 
 
