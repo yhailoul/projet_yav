@@ -4,12 +4,9 @@ body{
     padding: 20px;
 }
 form{
-    background: aqua;
     width: 460px;
     padding: 20px;
-    border: 1px solid blueviolet ;
     border-radius: 8px;
-
 }
 
 label {
