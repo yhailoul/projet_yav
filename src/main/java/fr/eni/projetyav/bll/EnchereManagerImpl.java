@@ -55,9 +55,7 @@ public class EnchereManagerImpl implements EnchereManager {
 
     @Override
     public void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere)
-    {this.enchereRepository.proposerEnchere(id_enchere, utilisateur,montantEnchere);
-
-    }
+    {this.enchereRepository.proposerEnchere(id_enchere, utilisateur,montantEnchere);}
 
     @Override
     public Enchere trouverEnchereParId(long id) {
@@ -73,4 +71,10 @@ public class EnchereManagerImpl implements EnchereManager {
     public void supprimerEnchere(long id) {
         this.enchereRepository.supprimerEnchere(id);
     }
-}
+
+    @Override
+    public List<Enchere> listeEncheresEnCours() {this.enchereRepository.listeEncheresEnCours();
+        return List.of();
+    }
+
+    }

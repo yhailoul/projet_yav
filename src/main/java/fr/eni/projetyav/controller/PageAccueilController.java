@@ -3,6 +3,7 @@ package fr.eni.projetyav.controller;
 import fr.eni.projetyav.bll.CategorieManager;
 import fr.eni.projetyav.bll.EnchereManager;
 import fr.eni.projetyav.bo.Enchere;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,14 +29,13 @@ public class PageAccueilController {
         model.addAttribute("listeCategorie",
                 categorieManager.voirLesCategories());
 
-        List<Enchere> toutesLesEncheres = enchereManager.voirToutesLesEncheres();
+        List<Enchere> listeEncheresEnCours = enchereManager.listeEncheresEnCours();
         System.out.println("=== TOUTES LES ENCHERES ===");
-        toutesLesEncheres.forEach(System.out::println);
-
-        model.addAttribute("listeEnchere", toutesLesEncheres);
+        listeEncheresEnCours.forEach(System.out::println);
+        model.addAttribute("listeEnchere", listeEncheresEnCours);
         model.addAttribute("listeEnchere",
-                enchereManager.voirToutesLesEncheres());
-        System.out.println(enchereManager.voirToutesLesEncheres());
+                enchereManager.listeEncheresEnCours());
+        System.out.println(enchereManager.listeEncheresEnCours());
         return "index";
     }
 

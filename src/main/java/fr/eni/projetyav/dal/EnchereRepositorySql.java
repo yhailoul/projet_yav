@@ -65,20 +65,13 @@ public class EnchereRepositorySql implements EnchereRepository {
 }
 
 @Override
-public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie) {
+public List<Enchere> listeEncheresEnCours() {
 
     String sql= """
-            SELECT e.id_enchere, e.date_enchere, e.montant_enchere,
-            a.id_article, a.nom_article, a.description, a.date_debut_encheres, a.date_fin_enchere, 
-            u.id_utilisateur, u.pseudo, 
-            c.id_categorie, c.libelle AS libelle
-            FROM enchere e
-            JOIN article_vendu a ON e.id_article = a.id_article
-            JOIN utilisateur u ON e.id_utilisateur = u.id_utilisateur
-            JOIN categorie c ON a.id_categorie = c.id_categorie
-                       where date_fin_encheres > getdate(now);
-                       ; """;
+          SELECT e.id_enchere, e.date_enchere, e.montant_enchere, a.id_article, a.nom_article, a.description, a.date_debut_encheres, a.date_fin_enchere, u.id_utilisateur, u.pseudo, c.id_categorie, c.libelle AS libelle FROM enchere e JOIN article_vendu a ON e.id_article = a.id_article JOIN utilisateur u ON e.id_utilisateur = u.id_utilisateur JOIN categorie c ON a.id_categorie = c.id_categorie WHERE a.date_fin_enchere > GETDATE()
+                       """;
     List<Enchere> enchereEnCours = jdbcTemplate.query(sql, new EnchereRowMapper());
+    System.out.println(enchereEnCours);
     return enchereEnCours;
     }
 

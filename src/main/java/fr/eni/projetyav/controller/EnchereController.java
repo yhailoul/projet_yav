@@ -27,7 +27,7 @@ public class EnchereController {
 
     @GetMapping("/enchere")
     public String displayEncheres(Model model){
-        List<Enchere> enchereList = enchereManager.voirToutesLesEncheres();
+        List<Enchere> enchereList = enchereManager.listeEncheresEnCours();
 
         model.addAttribute("enchereList", enchereList);
         return "view_enchere";
