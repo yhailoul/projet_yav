@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-import java.util.Objects;
 //beans nécessaires pour se conformer à la BDD
 public class Utilisateur {
     private long id_utilisateur;
@@ -36,15 +35,30 @@ public class Utilisateur {
     //par souci de simplicité, on utilisera String plutôt que char même si c'est moins sécurisé
     @NotNull
     @Size(min = 8, max = 255, message = "il faut minimum 8 caractères pour le mot de passe")
-    private String motDePasse;
+    private String password;
     private long credit = 0;
-    private boolean administrateur = false;
+    private String administrateur = "ROLE_EMPLOYE";
     private boolean actif = true;
 
     public Utilisateur() {
     }
 
-    public Utilisateur(long id_utilisateur, String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String motDePasse, long credit, boolean administrateur, boolean actif) {
+    public Utilisateur(String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String password, long credit, String administrateur, boolean actif) {
+        this.pseudo = pseudo;
+        this.nom = nom;
+        this.prenom = prenom;
+        this.email = email;
+        this.telephone = telephone;
+        this.rue = rue;
+        this.codePostal = codePostal;
+        this.ville = ville;
+        this.password = password;
+        this.credit = credit;
+        this.administrateur = administrateur;
+        this.actif = actif;
+    }
+
+    public Utilisateur(long id_utilisateur, String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String password, long credit, String administrateur, boolean actif) {
         this.id_utilisateur = id_utilisateur;
         this.pseudo = pseudo;
         this.nom = nom;
@@ -54,38 +68,10 @@ public class Utilisateur {
         this.rue = rue;
         this.codePostal = codePostal;
         this.ville = ville;
-        this.motDePasse = motDePasse;
+        this.password = password;
         this.credit = credit;
         this.administrateur = administrateur;
         this.actif = actif;
-    }
-
-    public Utilisateur(String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String motDePasse, long credit, boolean administrateur, boolean actif) {
-        this.pseudo = pseudo;
-        this.nom = nom;
-        this.prenom = prenom;
-        this.email = email;
-        this.telephone = telephone;
-        this.rue = rue;
-        this.codePostal = codePostal;
-        this.ville = ville;
-        this.motDePasse = motDePasse;
-        this.credit = credit;
-        this.administrateur = administrateur;
-        this.actif = actif;
-    }
-
-    //pour l'inscription
-    public Utilisateur(String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String motDePasse) {
-        this.pseudo = pseudo;
-        this.nom = nom;
-        this.prenom = prenom;
-        this.email = email;
-        this.telephone = telephone;
-        this.rue = rue;
-        this.codePostal = codePostal;
-        this.ville = ville;
-        this.motDePasse = motDePasse;
     }
 
     public long getId_utilisateur() {
@@ -160,12 +146,12 @@ public class Utilisateur {
         this.ville = ville;
     }
 
-    public String getMotDePasse() {
-        return motDePasse;
+    public String getPassword() {
+        return password;
     }
 
-    public void setMotDePasse(String motDePasse) {
-        this.motDePasse = motDePasse;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public long getCredit() {
@@ -176,11 +162,11 @@ public class Utilisateur {
         this.credit = credit;
     }
 
-    public boolean isAdministrateur() {
+    public String getAdministrateur() {
         return administrateur;
     }
 
-    public void setAdministrateur(boolean administrateur) {
+    public void setAdministrateur(String administrateur) {
         this.administrateur = administrateur;
     }
 
@@ -204,12 +190,10 @@ public class Utilisateur {
                 ", rue='" + rue + '\'' +
                 ", codePostal=" + codePostal +
                 ", ville='" + ville + '\'' +
-                ", motDePasse='" + motDePasse + '\'' +
+                ", password='" + password + '\'' +
                 ", credit=" + credit +
-                ", administrateur=" + administrateur +
+                ", administrateur='" + administrateur + '\'' +
                 ", actif=" + actif +
                 '}';
     }
-
-
 }

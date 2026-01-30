@@ -28,14 +28,12 @@
                 <label for="idRappel">Se souvenir de moi</label> <input type="checkbox" id="idRappel">
 
             </div>
-<!--            en théorie ça devrait faire apparaître une alerte avec un message-->
-            <div th:if="${#messages}" class="alert alert-success">
-                <span th:text="${#messages}"></span>
+            <div>
                 <button type="submit">Connexion</button>
             </div>
         </form>
         <div>
-            <a th:href="@{signup_page.html}" >Creer un compte</a>
+            <a th:href="@{/utilisateur/inscription}" >Créer un compte</a>
         </div>
     </div>
 </main>

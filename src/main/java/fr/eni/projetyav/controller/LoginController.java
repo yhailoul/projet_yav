@@ -2,7 +2,9 @@ package fr.eni.projetyav.controller;
 
 import fr.eni.projetyav.bll.UtilisateurService;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -15,14 +17,20 @@ public class LoginController {
     UtilisateurService userService;
 
     @GetMapping("/login")
-    public String DisplayLogin(@RequestParam String password, @RequestParam String storedHashedPassword,RedirectAttributes redirectAttributes) {
-       boolean isMatch = userService.verifyHashedPassword(password,storedHashedPassword);
-       if(isMatch){
-           redirectAttributes.addFlashAttribute("success", "Connexion réussie !");
-       }else{redirectAttributes.addFlashAttribute("error", "Mot de passe incorrect, veuillez réessayer.");}
-
+    public String displayLogin() {
         return "login";
     }
+    @PostMapping("/login")
+    public String loginToHomepage(@RequestParam String pseudo, @RequestParam String password){
+        String mdp = userService.hashPassword(password);
+        if(userService.verifyHashedPassword(mdp,password)){
+            return "redirect:/";
+        }
+        else{
+            return "/login";
+        }
+    }
+
 
     //déconnexion de la session automatique après 5 minutes
     @GetMapping("/session-expiree")

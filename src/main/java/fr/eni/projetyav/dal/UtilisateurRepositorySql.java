@@ -72,7 +72,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
             GeneratedKeyHolder key = new GeneratedKeyHolder();
                 /*mot_de_passe=:motDePasse (pour avoir le getter plus facilement
                   même chose pour code_postal=:codePostal*/
-            String sqlUtilisateurs ="insert into utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif);";
+            String sqlUtilisateurs ="insert into utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :password, :credit, :administrateur, :actif);";
             BeanPropertySqlParameterSource mapUtilisateurs  = new BeanPropertySqlParameterSource(utilisateur);
             namedParameterJdbcTemplate.update(sqlUtilisateurs, mapUtilisateurs, key);
 
@@ -85,7 +85,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
             String sqlUsers = "insert into USERS (pseudo, password, actif) values (:pseudo, :password, :actif);";
             Users users = new Users();
             users.setPseudo(utilisateur.getPseudo());
-            users.setMotDePasse(utilisateur.getMotDePasse());
+            users.setMotDePasse(utilisateur.getPassword());
             users.setActif(utilisateur.isActif());
             BeanPropertySqlParameterSource mapUsers = new BeanPropertySqlParameterSource(users);
             namedParameterJdbcTemplate.update(sqlUsers,mapUsers);
@@ -103,7 +103,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         @Override
         //fait la même chose que dans getbyId()
     public  Utilisateur seConnecter(String pseudo, String mot_de_passe) {
-        String sql = "select *  from utilisateur where pseudo =:pseudo and mot_de_passe=:motDePasse";
+        String sql = "select *  from utilisateur where pseudo =:pseudo and mot_de_passe=:password";
         MapSqlParameterSource map = new MapSqlParameterSource();
         map.addValue("pseudo",pseudo);
         map.addValue("motDePasse", mot_de_passe);
@@ -151,7 +151,7 @@ public Utilisateur findById(long id_utilisateur) {
 
     @Override
     public Utilisateur miseAJourDuCompte(Utilisateur profilUtilisateur) {
-        String sql = "update utilisateur  set pseudo=:pseudo, nom=:nom,prenom=:prenom, email=:email, telephone=:telephone,rue=:rue, code_postal=:codePostal,ville=:ville, mot_de_passe=:motDePasse where id_utilisateur = :id_utilisateur";
+        String sql = "update utilisateur  set pseudo=:pseudo, nom=:nom,prenom=:prenom, email=:email, telephone=:telephone,rue=:rue, code_postal=:codePostal,ville=:ville, mot_de_passe=:password where id_utilisateur = :id_utilisateur";
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(profilUtilisateur);
         int result = namedParameterJdbcTemplate.update(sql, map);
         return findById(result);
@@ -187,8 +187,8 @@ public Utilisateur findById(long id_utilisateur) {
     @Override
     public void mdpOublie(Utilisateur user){
         //hashage du mot de passe
-        user.setMotDePasse(passwordEncoder.encode(user.getMotDePasse()));
-        String sql = "update utilisateur set mot_de_passe=:motDePasse where id_utilisateur=:id_utilisateur";
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        String sql = "update utilisateur set mot_de_passe=:password where id_utilisateur=:id_utilisateur";
         BeanPropertySqlParameterSource map =  new BeanPropertySqlParameterSource(user);
         namedParameterJdbcTemplate.update(sql, map );
     }

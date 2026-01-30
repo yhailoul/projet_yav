@@ -1,6 +1,5 @@
 package fr.eni.projetyav.dal.rowMapper;
 
-import fr.eni.projetyav.bo.ArticleVendu;
 import fr.eni.projetyav.bo.Utilisateur;
 import org.springframework.jdbc.core.RowMapper;
 
@@ -20,9 +19,9 @@ public class UtilisateurRowMapper implements RowMapper<Utilisateur> {
         user.setRue(rs.getString("rue"));
         user.setCodePostal(rs.getLong("codePostal"));
         user.setVille(rs.getString("ville"));
-        user.setMotDePasse(rs.getString("motDePasse"));
+        user.setPassword(rs.getString("password"));
         user.setCredit(rs.getLong("credit"));
-        user.setAdministrateur(rs.getBoolean("administrateur"));
+        user.setAdministrateur(rs.getString("administrateur"));
         user.setActif(rs.getBoolean("actif"));
 
 

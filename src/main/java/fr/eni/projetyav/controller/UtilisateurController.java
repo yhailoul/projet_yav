@@ -2,17 +2,12 @@ package fr.eni.projetyav.controller;
 
 
 import fr.eni.projetyav.bll.UtilisateurService;
-import fr.eni.projetyav.bo.Enchere;
 import fr.eni.projetyav.bo.Utilisateur;
-import jdk.jshell.execution.Util;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
-import java.util.List;
 
 @Controller
 public class UtilisateurController  {
@@ -28,14 +23,13 @@ public class UtilisateurController  {
     @GetMapping("/utilisateur/inscription")
     public String newUser (Model model, Utilisateur user,RedirectAttributes redirectAttributes) {
         model.addAttribute("user",user);
-        //pour s'assurer que dès la saisie le mdp est haché
-        String hashedPassword = userService.hashPassword(user.getMotDePasse());
-        redirectAttributes.addFlashAttribute("success", "Compte crée avec succès !");
+       redirectAttributes.addFlashAttribute("success", "Compte crée avec succès !");
         return "signup_page";
     }
 
     @PostMapping("/utilisateur/register")
     public String signUpUser (@ModelAttribute("utilisateur") Utilisateur user, BindingResult binding, Model model){
+        this.userService.hashPassword(user.getPassword());
         this.userService.insertionProfilDansBDD(user);
         return "redirect:/";
     }
@@ -60,7 +54,7 @@ public class UtilisateurController  {
 
     @PostMapping("/utilisateur/update")
     public String updateUserProfile (@ModelAttribute ("utilisateur") Utilisateur user) {
-        String hashedPassword = userService.hashPassword(user.getMotDePasse());
+        String hashedPassword = userService.hashPassword(user.getPassword());
             this.userService.modificationProfil(user);
     return "redirect:/utilisateur/profil";
     }
