@@ -21,9 +21,12 @@
 
     <nav>
         <ul>
+<!--&lt;!&ndash;            JE RETIRE POUR TESTER&ndash;&gt;-->
+<!--            <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"-->
+<!--            ><a th:href="@{/ajouterArticle}">Vendre</a></li>-->
+            <li><a th:href="@{/article/add}">Vendre</a></li>
             <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
-            ><a th:href="@{/vendre}">Vendre</a></li>
-            <li><a href="#">Acheter</a></li>
+            ><a th:href="@{/acheter}">Acheter</a></li>
             <li><a th:href="@{/categorie}">Categories</a></li>
             <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
             ><a th:href="@{/login}">Se connecter</a></li>

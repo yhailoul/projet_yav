@@ -3,23 +3,44 @@
 						(title= ~{:: title},
 						content= ~{::main} )}">
 <main>
-    <form th:action="@{/barbie/create}"
+    <form th:action="@{/article/create}"
           method="post"
-          data-th-object="${barbie}">
+          data-th-object="${article}">
         <ul class="flex-outer">
             <li>
                 <label for="idName">Nom</label>
-                <input id="idName" type="text" data-th-field="*{name}">
+                <input id="idName" type="text" data-th-field="*{nomArticle}">
             </li>
             <li>
-                <label for="idType">Type</label>
-                <select id="idType" th:field="*{type}">
-                    <option th:each="item: ${ListType}"
-                            th:text="${item.name}"
-                            th:value="${item.id}">
+                <label for="idCategorie">Categorie</label>
+
+                <select id="idCategorie" th:field="*{categorie}">
+                    <option th:each="item: ${listeCategorie}"
+                            th:text="${item.libelle}"
+                            th:value="${item.id_categorie}">
                     </option>
                 </select>
             </li>
+            <li>
+                <label for="idMiseAPrix">Mise à prix</label>
+                <input id="idMiseAPrix" type="number" data-th-field="*{miseAPrix}">
+            </li>
+            <div>
+                <form method="POST" enctype="multipart/form-data" action="/">
+                    <table>
+                        <tr><td>Téléchargez une photo de votre article: </td><td><input type="file" name="file" /></td></tr>
+                        <tr><td></td><td><input type="submit" value="Upload" /></td></tr>
+                    </table>
+                </form>
+            </div>
+
+            <div>
+                <ul>
+                    <li th:each="file : ${files}">
+                        <a th:href="${file}" th:text="${file}" />
+                    </li>
+                </ul>
+            </div>
             <li>
                 <button type="submit">Et hop!</button>
             </li>

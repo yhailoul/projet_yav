@@ -52,7 +52,7 @@ public class EnchereManagerImpl implements EnchereManager {
         System.out.println("listeEncheresEnCours");
         return encheresFiltrees;
     }
-
+//    SELECT e.id_enchere, e.date_enchere, e.montant_enchere, a.id_article, a.nom_article, a.description, a.date_debut_encheres, a.date_fin_enchere, u.id_utilisateur, u.pseudo, c.id_categorie, c.libelle AS libelle FROM enchere e JOIN article_vendu a ON e.id_article = a.id_article JOIN utilisateur u ON e.id_utilisateur = u.id_utilisateur JOIN categorie c ON a.id_categorie = c.id_categorie WHERE a.date_fin_enchere > GETDATE()
     @Override
     public void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere)
     {this.enchereRepository.proposerEnchere(id_enchere, utilisateur,montantEnchere);}

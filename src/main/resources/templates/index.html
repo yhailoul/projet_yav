@@ -54,7 +54,7 @@
 
         <section class="article">
 
-            <article class="cartes" th:each="enchere : ${listeEnchere}">
+            <article class="cartes" th:each="enchere : ${encheres}">
 
                 <div class="image">
                     <img th:src="@{/image/placeholder.png}" alt="Image" onerror="this.style.display='none'">
@@ -80,8 +80,14 @@
 
         </section>
 
+        <p>Nombre d'enchères : <span th:text="${#lists.size(encheres)}"></span></p>
 
-<!--        <div>-->
+        <ul>
+            <li th:each="e : ${encheres}" th:text="${e.id} + ' - ' + ${e.montantEnchere}">Test</li>
+        </ul>
+
+
+        <!--        <div>-->
 <!--&lt;!&ndash;faire fonction qui dit ça si pas d'enchere en cours&ndash;&gt;-->
 <!--            <p>pas d'enchère en cours pour le moment</p>-->
 <!--        </div>-->

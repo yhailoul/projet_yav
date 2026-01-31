@@ -29,13 +29,16 @@ public class PageAccueilController {
         model.addAttribute("listeCategorie",
                 categorieManager.voirLesCategories());
 
-        List<Enchere> listeEncheresEnCours = enchereManager.listeEncheresEnCours();
+//        List<Enchere> listeEncheresEnCours = enchereManager.listeEncheresEnCours();
+//        System.out.println("=== TOUTES LES ENCHERES ===");
+//        listeEncheresEnCours.forEach(System.out::println);
+//        model.addAttribute("encheres", listeEncheresEnCours);
+//        System.out.println(enchereManager.listeEncheresEnCours());
+        List<Enchere> listeToutesLesEncheres = enchereManager.voirToutesLesEncheres();
         System.out.println("=== TOUTES LES ENCHERES ===");
-        listeEncheresEnCours.forEach(System.out::println);
-        model.addAttribute("listeEnchere", listeEncheresEnCours);
-        model.addAttribute("listeEnchere",
-                enchereManager.listeEncheresEnCours());
-        System.out.println(enchereManager.listeEncheresEnCours());
+        listeToutesLesEncheres.forEach(System.out::println);
+        model.addAttribute("encheres", listeToutesLesEncheres);
+        System.out.println(enchereManager.voirToutesLesEncheres());
         return "index";
     }
 
