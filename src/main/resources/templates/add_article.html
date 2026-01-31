@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/layout :: frag-layout
+						(title= ~{:: title},
+						content= ~{::main} )}">
+<main>
+    <form th:action="@{/barbie/create}"
+          method="post"
+          data-th-object="${barbie}">
+        <ul class="flex-outer">
+            <li>
+                <label for="idName">Nom</label>
+                <input id="idName" type="text" data-th-field="*{name}">
+            </li>
+            <li>
+                <label for="idType">Type</label>
+                <select id="idType" th:field="*{type}">
+                    <option th:each="item: ${ListType}"
+                            th:text="${item.name}"
+                            th:value="${item.id}">
+                    </option>
+                </select>
+            </li>
+            <li>
+                <button type="submit">Et hop!</button>
+            </li>
+        </ul>
+    </form>
+</main>
