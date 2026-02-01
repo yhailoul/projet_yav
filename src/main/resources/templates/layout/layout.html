@@ -28,6 +28,9 @@
             <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
             ><a th:href="@{/acheter}">Acheter</a></li>
             <li><a th:href="@{/categorie}">Categories</a></li>
+            <li th:if="${#authorization.expression('isAuthenticated()')}">
+                <a th:href="@{/utilisateur/profil}"> Profil</a>
+            </li>
             <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
             ><a th:href="@{/login}">Se connecter</a></li>
             <li><a th:href ="@{/utilisateur/inscription}">S'inscrire</a></li>
