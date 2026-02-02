@@ -51,21 +51,17 @@ main {
 }
 
 @media (max-width: 768px) {
-    .compte-main {
+    .main {
         padding: 1rem;
     }
 
-    .compte-form {
+    .form-inscription {
         padding: 1.5rem;
         margin: 1rem;
     }
 
-    .compte-form__title {
+    .form-inscription h1 {
         font-size: 2rem;
     }
 
-    .compte-form__group {
-        padding: 1rem;
-        margin: 1rem 0;
-    }
 }
