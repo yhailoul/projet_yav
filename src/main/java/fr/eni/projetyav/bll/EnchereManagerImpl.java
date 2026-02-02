@@ -17,41 +17,41 @@ public class EnchereManagerImpl implements EnchereManager {
 
     public EnchereManagerImpl(EnchereRepository enchereRepository) {this.enchereRepository = enchereRepository;}
 
-    @Override
-    public List<Enchere> voirToutesLesEncheres() {
-        return this.enchereRepository.voirToutesLesEncheres();
-    }
+//    @Override
+//    public List<Enchere> voirToutesLesEncheres() {
+//        return this.enchereRepository.voirToutesLesEncheres();
+//    }
 
-    public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie) {
-        LocalDate today = LocalDate.now();
-        List<Enchere> encheresFiltrees = enchereRepository.voirToutesLesEncheres()
-
-
-
-                .stream()
-
-                //enchere en cours
-                .filter(e -> e.getArticleVendu() != null
-                        && e.getArticleVendu().getDateFinEnchere() != null
-                && e.getArticleVendu().getDateFinEnchere().isAfter(today)
-                )
-
-                //filtre sur le nom de l'article
-                .filter(e -> nomArticle == null || nomArticle.isBlank()
-                || e.getArticleVendu().getNomArticle()
-                                .toLowerCase()
-                                .contains(nomArticle.toLowerCase())
-                )
-
-                //filtre sur catégorie
-                .filter(e -> id_categorie == null
-                || (e.getArticleVendu().getCategorie() != null
-                        && e.getArticleVendu().getCategorie().getId_categorie() == (id_categorie)))
-
-                .collect(Collectors.toList());
-        System.out.println("listeEncheresEnCours");
-        return encheresFiltrees;
-    }
+//    public List<Enchere> listeEncheresEnCours(String nomArticle, Long id_categorie) {
+//        LocalDate today = LocalDate.now();
+//        List<Enchere> encheresFiltrees = enchereRepository.voirToutesLesEncheres()
+//
+//
+//
+//                .stream()
+//
+//                //enchere en cours
+//                .filter(e -> e.getArticleVendu() != null
+//                        && e.getArticleVendu().getDateFinEnchere() != null
+//                && e.getArticleVendu().getDateFinEnchere().isAfter(today)
+//                )
+//
+//                //filtre sur le nom de l'article
+//                .filter(e -> nomArticle == null || nomArticle.isBlank()
+//                || e.getArticleVendu().getNomArticle()
+//                                .toLowerCase()
+//                                .contains(nomArticle.toLowerCase())
+//                )
+//
+//                //filtre sur catégorie
+//                .filter(e -> id_categorie == null
+//                || (e.getArticleVendu().getCategorie() != null
+//                        && e.getArticleVendu().getCategorie().getId_categorie() == (id_categorie)))
+//
+//                .collect(Collectors.toList());
+//        System.out.println("listeEncheresEnCours");
+//        return encheresFiltrees;
+//    }
 //    SELECT e.id_enchere, e.date_enchere, e.montant_enchere, a.id_article, a.nom_article, a.description, a.date_debut_encheres, a.date_fin_enchere, u.id_utilisateur, u.pseudo, c.id_categorie, c.libelle AS libelle FROM enchere e JOIN article_vendu a ON e.id_article = a.id_article JOIN utilisateur u ON e.id_utilisateur = u.id_utilisateur JOIN categorie c ON a.id_categorie = c.id_categorie WHERE a.date_fin_enchere > GETDATE()
     @Override
     public void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere)
@@ -72,9 +72,9 @@ public class EnchereManagerImpl implements EnchereManager {
         this.enchereRepository.supprimerEnchere(id);
     }
 
-    @Override
-    public List<Enchere> listeEncheresEnCours() {this.enchereRepository.listeEncheresEnCours();
-        return List.of();
-    }
+//    @Override
+//    public List<Enchere> listeEncheresEnCours() {this.enchereRepository.listeEncheresEnCours();
+//        return List.of();
+//    }
 
     }

@@ -2,8 +2,8 @@ package fr.eni.projetyav.dal;
 
 
 import fr.eni.projetyav.bo.ArticleVendu;
-import org.springframework.context.annotation.Primary;
-import org.springframework.context.annotation.Profile;
+import fr.eni.projetyav.dal.rowMapper.ArticleVenduRowMapper;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.BeanPropertySqlParameterSource;
@@ -28,7 +28,7 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
 
     @Override
     public List<ArticleVendu> voirArticleVendu() {
-        String sql = "select * from articleVendu";
+        String sql = "select * from article_vendu";
 
         //on ajoute le beanPropertyRowMapper pour gérer la liste des objets
         //lancement de la requête de récupérer de la liste d'articleVendu qui est passé en retour
@@ -37,7 +37,39 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
 
     @Override
     public ArticleVendu chercherArticleVendu(long id) {
-        return null;
+
+        String sql = """
+      select
+           a.id_article,
+           a.nom_article,
+           a.description,
+           a.date_debut_encheres,
+           a.date_fin_enchere,
+           a.mise_a_prix,
+           a.prix_vente,
+           a.etat_vente,
+           a.id_utilisateur,
+           a.id_categorie,
+           c.libelle,
+           u.pseudo
+       from article_vendu a
+       left join utilisateur u on a.id_utilisateur = u.id_utilisateur
+       left join categorie c on a.id_categorie = c.id_categorie
+       where a.id_article = :id_article
+        """;
+
+        MapSqlParameterSource map = new MapSqlParameterSource();
+        map.addValue("id_article", id);
+
+
+        try {
+            return namedParameterJdbcTemplate.queryForObject(sql, map,
+                    new ArticleVenduRowMapper());
+        }
+        catch(EmptyResultDataAccessException e) {
+            //il n'y a pas d'astronaute pour cette id
+            return null;
+        }
     }
 
     @Override
@@ -46,12 +78,83 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
     }
 
     @Override
+    public List<ArticleVendu> chercherArticleVenduNom() {
+        String sql = """
+                         SELECT
+                e.id_article,
+                e.id_enchere,
+                        a.nom_article,
+                        a.description,
+                        a.date_debut_encheres,
+                        a.date_fin_enchere,
+                        u.id_utilisateur,
+                        u.pseudo,
+                        c.id_categorie,
+                        c.libelle,
+                        a.mise_a_prix,
+                        a.prix_vente,
+                a.etat_vente
+                FROM article_vendu a
+                LEFT JOIN enchere e ON e.id_article = a.id_article
+                LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
+                JOIN categorie c ON a.id_categorie = c.id_categorie
+                WHERE a.nom_article LIKE '%'
+                """;
+
+        return jdbcTemplate.query(sql, new ArticleVenduRowMapper());
+
+
+
+    }
+
+    public ArticleVendu chercherArticleVenduParUtilisateur(long id){
+//        String sql =select * from article_vendu WHERE id_utilisateur
+    return null;
+    }
+
+
+    public List<ArticleVendu> chercherVenteEnCours(){
+        String sql= """
+        SELECT
+        e.id_article,
+        e.id_enchere,
+                a.nom_article,
+                a.description,
+                a.date_debut_encheres,
+                a.date_fin_enchere,
+                u.id_utilisateur,
+                u.pseudo,
+                c.id_categorie,
+                c.libelle,
+                a.mise_a_prix,
+                a.prix_vente,
+        a.etat_vente
+        FROM article_vendu a
+        LEFT JOIN enchere e ON e.id_article = a.id_article
+        LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
+        JOIN categorie c ON a.id_categorie = c.id_categorie
+        WHERE a.date_fin_enchere > GETDATE()  
+         """;
+        // Exécute la requête correctement avec le RowMapper
+        List<ArticleVendu> venteEnCours = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
+
+        // Debug : affiche dans la console
+//        venteEnCours.forEach(e -> {
+//            System.out.println("Vente en Cours: " + e.getId_enchere() +
+//                    " Article: " + (e.getArticleVendu() != null ? e.getArticleVendu().getNomArticle() : "null") +
+//                    " Utilisateur: " + (e.getUtilisateur() != null ? e.getUtilisateur().getPseudo() : "null"));
+//        });
+
+        return venteEnCours;
+    }
+
+    @Override
     public void ajouterArticleVendu(ArticleVendu articleVendu) {
         //création de l'élément qui permet de récupérer l'id
         GeneratedKeyHolder keyHolder = new GeneratedKeyHolder();
 
-        String sql = "insert into articlevendu(nom, description, dateDebutEnchere, dateFinEnchere, miseAPrix, categorie)"+
-        "values(:nom, :description, :dateDebutEnchere, :dateFinEnchere, :miseAPrix, :categorie)";
+        String sql = "insert into articlevendu(nom_article, description, date_debut_encheres, date_fin_enchere, mise_a_prix, categorie)"+
+        "values(:nom_article, :description, :date_debut_encheres, :date_fin_enchere, :mise_a_prix, :categorie)";
 
         //à utiliser lorsque les noms de la table et de la bo sont identiques
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(articleVendu);
@@ -69,8 +172,12 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
 
     @Override
     public void modifArticleVendu(ArticleVendu articleVendu) {
-    String sql = "update articleVendu set nom=:nom, description=:description, dateDebutEnchere=:dateDebutEnchere, miseAPrix=:MiseAPrix, categorie=:categorie" +
-    "where id=:id";
+    String sql =  """
+update article_vendu
+    set nom_article =:nom_article , description =:description, date_debut_encheres=:date_debut_encherez, mise_a_prix=:mise_a_prix, categorie=:categorie
+
+   where id_article=:id_article
+                """;
     //utilisation de l'objet articleVendu pour gérer l'association entre les parametrs de la
     //requête et les valeurs à utiliser
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(articleVendu);
@@ -81,7 +188,7 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
 
     @Override
     public void supprimerArticleVendu(long id) {
-    String sql ="delete from articleVendu where id=:id";
+    String sql ="delete from article_vendu where id_article=:id_article";
 
     //impossible d'utiliser BeanPropertySqlParameterSource s'il n'y a pas d'objet
         MapSqlParameterSource map= new MapSqlParameterSource();

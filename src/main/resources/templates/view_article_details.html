@@ -4,30 +4,34 @@
 						content= ~{::main} )}">
 <title>Details de l'article</title>
 <main>
-  <form th:action="@{/article/update}"
+
+
+  <form th:action="@{/article/details}"
         method="post"
-        th:object="${articleVendu}">
-    <ul class="flex-outer">
-      <input type="text" th:field="*{id_articleVendu}" hidden/>
-      <li>
-        <label for="idName">Nom</label>
-        <input id="idName" type="text" th:field="*{nom}" />
-      </li>
-      <li>
-        <!--      <td><a th:href="@{/barbie/update(id=${barbie.id})}">Mettre à jour</a></td>-->
-        <label for="idCategorie">Type</label>
-        <select id="idCategorie" th:field="*{categorie}">
-          <option th:each="item : ${listeCategorie}"
-                  th:text="${item?.libelle}"
-                  th:value="${item.id_categorie}"
-                  th:selected="${item.id_categorie == selectedTypeId}">
-          </option>
-        </select>
-      </li>
-      <li>
-        <button type="submit">Mise à jour</button>
-      </li>
-    </ul>
-  </form>
+        th:object="${article}">
+      <img th:src="@{/image/placeholder.png}" alt="Image" onerror="this.style.display='none'">
+      <span class="no-img-text">Image Article</span>
+
+
+      <h3 th:text="${article.nomArticle}">Nom Article</h3>
+    <p>
+      Description : <span th:text="*{description}"></span>
+    </p>
+      <p>
+          Categorie : <span th:text="*{categorie.libelle}"></span>
+      </p>
+      <!--                    <p class="cate" th:text="${article.categorie.libelle}">Catégorie</p>-->
+    <p>Début le : <span th:text="*{dateDebutEnchere}">Date</span></p>
+      <p>Fin le : <span th:text="*{dateFinEnchere}">Date</span></p>
+
+<!--      <p>-->
+<!--        Prix actuel : <span th:text="*{enchere.montantEnchere}">0</span> points-->
+<!--      </p>-->
+
+      <p >
+        Vendeur : <strong th:text="*{utilisateur.pseudo}">Pseudo</strong>
+      </p>
+
+    <button><a th:href="@{/article/update}">Modifier</a></button>
 
 </main>

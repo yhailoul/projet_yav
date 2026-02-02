@@ -20,11 +20,13 @@ import javax.sql.DataSource;
 @EnableWebSecurity
 public class SecurityConfiguration {
 
-    //configuration de l'utilisation de la base de donnée pour se connecter
-
-    //Rien à changer
+    ////configuration de l'utilisation de la base de donnée pour se connecter
+    ////       JE METS EN PAUSE POUR TESTER VAN
+    ////Rien à changer
     @Bean
     UserDetailsManager userDetailsManager(DataSource dataSource) {
+
+
         JdbcUserDetailsManager jdbc = new JdbcUserDetailsManager(dataSource);
 
         //détermine quelle information utiliser pour la connexion
@@ -41,6 +43,7 @@ public class SecurityConfiguration {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         //c'est ici que l'on va autoriser les chemins en fonction des utilisateurs
+
         http.
                 //gestion des autorisations
                         authorizeHttpRequests(auth -> {
@@ -56,7 +59,10 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/profil").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/delete").hasRole("ADMIN")
+
+
                             //Catégorie
+                            // JE RETIRE LE TEMPS DE TESTER
                             .requestMatchers(HttpMethod.GET,"/categorie").hasRole("EMPLOYE")
                             /*accès au chemin /icecream/add en Get pour les admins */
                             .requestMatchers(HttpMethod.GET, "/astronauts/add").hasRole("ADMIN")
@@ -71,6 +77,19 @@ public class SecurityConfiguration {
                             //donne à tous la permission sur la page d'accueil
                             .requestMatchers("/*").permitAll()
                             .requestMatchers("/utilisateur/inscription").permitAll()
+
+
+                            //JE TESTE ICI POUR l'UPLOAD PHOTO
+                            .requestMatchers(HttpMethod.GET, "/article/add**").permitAll()
+                            .requestMatchers(HttpMethod.POST, "/article/add/**").permitAll()
+                            .requestMatchers(HttpMethod.GET, "/article/update/**").permitAll()
+                            .requestMatchers(HttpMethod.POST, "/article/update/**").permitAll()
+////POUR QUAND JE VEUX TESTER
+//                            .requestMatchers(HttpMethod.POST, "/categorie/**").permitAll()
+                            .requestMatchers(HttpMethod.GET, "/upload/**").permitAll()
+                            .requestMatchers(HttpMethod.POST, "/upload/**").permitAll()
+                            .requestMatchers(HttpMethod.GET, "/article/details").permitAll()
+                            .requestMatchers(HttpMethod.POST, "/article/details").permitAll()
 
                             .requestMatchers("/login").permitAll()
                             //donner accès au css
@@ -112,3 +131,4 @@ public class SecurityConfiguration {
 
 
 }
+

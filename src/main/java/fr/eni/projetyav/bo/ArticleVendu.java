@@ -16,12 +16,14 @@ public class ArticleVendu {
     private LocalDate dateDebutEnchere;
     private LocalDate dateFinEnchere;
     private long miseAPrix;
-    private long prixVente;
-    private boolean etatVente;
+    //je mets un wrapper pour qu'il puisse etre nullable
+    private Long prixVente;
+    private Boolean etatVente;
+
     private Utilisateur utilisateur;
     private Categorie categorie;
 
-    public ArticleVendu(long id_utilisateur, long id_categorie, long id_article, String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, long prixVente, boolean etatVente, Utilisateur utilisateur, Categorie categorie) {
+    public ArticleVendu(long id_utilisateur, long id_categorie, long id_article, String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, Long prixVente, Boolean etatVente, Utilisateur utilisateur, Categorie categorie) {
         this.id_utilisateur = id_utilisateur;
         this.id_categorie = id_categorie;
         this.id_article = id_article;
@@ -51,7 +53,7 @@ public class ArticleVendu {
         this.categorie = categorie;
     }
 
-    public ArticleVendu(String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, long prixVente, Utilisateur utilisateur, boolean etatVente, Categorie categorie) {
+    public ArticleVendu(String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, Long prixVente, Utilisateur utilisateur, Boolean etatVente, Categorie categorie) {
         this.nomArticle = nomArticle;
         this.description = description;
         this.dateDebutEnchere = dateDebutEnchere;
@@ -63,7 +65,7 @@ public class ArticleVendu {
         this.categorie = categorie;
     }
 
-    public ArticleVendu(long id_article, String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, long prixVente, boolean etatVente, Utilisateur utilisateur, Categorie categorie) {
+    public ArticleVendu(long id_article, String nomArticle, String description, LocalDate dateDebutEnchere, LocalDate dateFinEnchere, long miseAPrix, Long prixVente, Boolean etatVente, Utilisateur utilisateur, Categorie categorie) {
         this.id_article = id_article;
         this.nomArticle = nomArticle;
         this.description = description;
@@ -139,19 +141,19 @@ public class ArticleVendu {
         this.miseAPrix = miseAPrix;
     }
 
-    public boolean isEtatVente() {
+    public Boolean isEtatVente() {
         return etatVente;
     }
 
-    public void setEtatVente(boolean etatVente) {
+    public void setEtatVente(Boolean etatVente) {
         this.etatVente = etatVente;
     }
 
-    public long getPrixVente() {
+    public Long getPrixVente() {
         return prixVente;
     }
 
-    public void setPrixVente(long prixVente) {
+    public void setPrixVente(Long prixVente) {
         this.prixVente = prixVente;
     }
 

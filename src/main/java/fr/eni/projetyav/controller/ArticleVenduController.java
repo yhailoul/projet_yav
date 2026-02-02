@@ -34,30 +34,30 @@ public class ArticleVenduController {
         this.storageManager = storageManager;
     }
 
-
-    @GetMapping("/article")
-    public String displayArticle(Model model){
-        System.out.println("\nListe des Articles : ");
-        System.out.println(this.articleVenduManager.voirArticleVendu());
-        List<ArticleVendu> listeArticle= articleVenduManager.voirArticleVendu();
-        System.out.println(listeArticle);
-
-        model.addAttribute("listeArticle", listeArticle);
-        return "view_article";
-
-    }
-
-
-    @GetMapping("/article/details")
-    public String displayBarbieDetails(@RequestParam(name="id") long id, Model model){
-        ArticleVendu articleVendu= articleVenduManager.chercherArticleVendu(id);
-        List<Categorie>listeCategorie = categorieManager.voirLesCategories();
-        System.out.println("articles : "+ articleVendu);
-        model.addAttribute("selectedTypeId", articleVendu.getCategorie().getId_categorie());
-        model.addAttribute("article:" + articleVendu);
-        model.addAttribute("listeCategorie",listeCategorie);
-        return "view_article_details";
-    }
+//
+//    @GetMapping("/article")
+//    public String displayArticle(Model model){
+//        System.out.println("\nListe des Articles : ");
+//        System.out.println(this.articleVenduManager.voirArticleVendu());
+//        List<ArticleVendu> listeArticle= articleVenduManager.voirArticleVendu();
+//        System.out.println(listeArticle);
+//
+//        model.addAttribute("listeArticle", listeArticle);
+//        return "view_article";
+//
+//    }
+//
+//
+//    @GetMapping("/article/details")
+//    public String displayBarbieDetails(@RequestParam(name="id") long id, Model model){
+//        ArticleVendu articleVendu= articleVenduManager.chercherArticleVendu(id);
+//        List<Categorie>listeCategorie = categorieManager.voirLesCategories();
+//        System.out.println("articles : "+ articleVendu);
+//        model.addAttribute("selectedTypeId", articleVendu.getCategorie().getId_categorie());
+//        model.addAttribute("article:" + articleVendu);
+//        model.addAttribute("listeCategorie",listeCategorie);
+//        return "view_article_details";
+//    }
 
 
 
@@ -88,7 +88,7 @@ public class ArticleVenduController {
     @GetMapping("/article/update")
     public String updateArticle(Model model, ArticleVendu articleVendu){
         model.addAttribute("article", articleVendu);
-        return"article_update";
+        return"update_article";
     }
 
     @PostMapping("/article/update")

@@ -15,9 +15,9 @@ public interface ArticleVenduManager {
     ArticleVendu chercherArticleVendu(long id);
 
 //    //je suis pas sûre si on doit chercher un article ou une enchère
-//    ArticleVendu chercherArticleVenduNom(String nomArticle);
+    public List<ArticleVendu> chercherArticleVenduNom();
 
-
+    public List<ArticleVendu> chercherVenteEnCours();
 
     //je ne sais pas si on doit ajouter un article + une enchere
     void ajouterArticleVendu(ArticleVendu articleVendu);
