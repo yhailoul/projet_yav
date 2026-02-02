@@ -53,7 +53,7 @@
 
         <div>
             <label for="idMdp">Mot de passe :</label>
-            <input type="password" id="idMdp" th:field="*{password}" required>
+            <input type="password" id="idMdp" th:field="*{motDePasse}" required>
         </div>
 
         <div>
@@ -61,7 +61,7 @@
             <input type="password" id="idConfirme" required>
         </div>
 
-        <div>
+        <div th:if="${#messages}" class="alert alert-success">
             <span th:text="${#messages}"></span>
             <button type="submit">Créer</button>
             <button type="reset">Annuler</button>
