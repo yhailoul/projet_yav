@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/layout :: frag-layout
+						(title= ~{:: title},
+						content= ~{::main} )}">
+
+<main>
+
+    <h1>Liste des article</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Categorie</th>
+            <th>Details</th>
+            <th>Détruire</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr data-th-each="item: ${listeArticle}">
+            <td data-th-text="${item.nom}"></td>
+            <td data-th-text="${item.categorie?.libelle}"></td>
+            <td><a th:href="@{/article/details(id=${item.id})}">details</a></td>
+            <td><a th:href="@{/article/delete(id=${item.id})}">EXTERMINATE!</a></td>
+
+
+        </tr>
+        </tbody>
+    </table>
+</main>
+</html>

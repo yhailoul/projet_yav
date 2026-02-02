@@ -107,9 +107,20 @@ public class SecurityConfiguration {
                     .permitAll();
         });
 
+        http.rememberMe(remember -> {remember.key("uniqueAndSecret").tokenValidity(1209600))
+        });
+
         return http.build();
     }
-
+    @Bean
+    public PasswordEncoder passwordEncoder(){
+        return new BCryptPasswordEncoder();
+    }
+    @Bean
+    public UserDetailsService userDetailsService(UtilisateurService user){
+        return new CustomUserDetailsService(user);
+    }
+}
 
 
 }

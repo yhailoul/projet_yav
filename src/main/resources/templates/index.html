@@ -2,37 +2,37 @@
 <html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
 						content= ~{::main} )}">
-
+<head>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <title>accueil</title>
+</head>
 
 <main>
     <section>
-        <h2>YAV-Enchere</h2>
-        <h1>Liste des enchères</h1>
+        <h1 style="text-align: center;">Liste des enchères</h1>
     </section>
 
     <h3>Filtres:</h3>
-
-<form>
-        <label for="id_categorie">Catégorie</label>
-        <select id="id_categorie" >
-            <option th:each="item:${listeCategorie}"
-                    th:text="${item.libelle}"
-                    th:value="${item.id_categorie}">
-
-            </option>
-
-        </select>
-
-        <div>
-            <label>
-                <input type="text" name="nomArticle" placeholder="Nom d'article">
-            </label>
-        </div>
+    <section>
+        <form class="form">
+            <label for="id_categorie">Catégorie</label>
+            <select id="id_categorie" >
+                <option value="">Toutes</option>
+                <option th:each="item:${listeCategorie}"
+                        th:text="${item.libelle}"
+                        th:value="${item.id_categorie}">
+                </option>
+            </select>
+            <div>
+                <label>
+                    <input type="text" name="nomArticle" placeholder="Nom d'article">
+                </label>
+            </div>
 
 
-        <button type="submit">Rechercher</button>
-    </form>
-    <div>
+            <button type="submit" class="btn-search">Rechercher</button>
+        </form>
+    <section>
 
 <!--        <div th:each="enchere : ${listeEncheres}" >-->
 
@@ -51,30 +51,43 @@
 <!--        <ul>-->
 <!--            <li th:each="enchere : ${listeEnchere}" th:text="${enchere.nomArticle}">Nom article</li>-->
 <!--        </ul>-->        <h1>les Encheres</h1>
-        <table border="1">
-            <thead>
-            <tr>
 
-                <th>Date</th>
-                <th>Montant</th>
-                <th>Article</th>
-                <th>Vendeur</th>
-                <th>Catégorie</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="enchere : ${listeEnchere}">
-                <td th:text="${enchere.dateEnchere}"></td>
-                <td th:text="${enchere.montantEnchere}"></td>
-                <td th:text="${enchere.articleVendu.nomArticle}"></td>
-                <td th:text="${enchere.utilisateur.pseudo}"></td>
-                <td th:text="${enchere.articleVendu.categorie.libelle}"></td>
-            </tr>
-            </tbody>
-        </table>
+        <section class="article">
+
+            <article class="cartes" th:each="enchere : ${encheres}">
+
+                <div class="image">
+                    <img th:src="@{/image/placeholder.png}" alt="Image" onerror="this.style.display='none'">
+                    <span class="no-img-text">Image Article</span>
+                </div>
+
+                <div class="carte">
+                    <h3 th:text="${enchere.articleVendu.nomArticle}">Nom Article</h3>
+
+                    <p class="cate" th:text="${enchere.articleVendu.categorie.libelle}">Catégorie</p>
+
+                    <p>Fin le : <span th:text="${enchere.dateEnchere}">Date</span></p>
+
+                    <p>
+                        Prix actuel : <span th:text="${enchere.montantEnchere}">0</span> points
+                    </p>
+
+                    <p >
+                        Vendeur : <strong th:text="${enchere.utilisateur.pseudo}">Pseudo</strong>
+                    </p>
+                </div>
+            </article>
+
+        </section>
+
+        <p>Nombre d'enchères : <span th:text="${#lists.size(encheres)}"></span></p>
+
+        <ul>
+            <li th:each="e : ${encheres}" th:text="${e.id} + ' - ' + ${e.montantEnchere}">Test</li>
+        </ul>
 
 
-<!--        <div>-->
+        <!--        <div>-->
 <!--&lt;!&ndash;faire fonction qui dit ça si pas d'enchere en cours&ndash;&gt;-->
 <!--            <p>pas d'enchère en cours pour le moment</p>-->
 <!--        </div>-->

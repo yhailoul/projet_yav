@@ -11,6 +11,7 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;
@@ -20,19 +21,21 @@ import java.util.Map;
 @Repository
 public class UtilisateurRepositorySql implements UtilisateurRepository {
 
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-    @Override
-    public String hashPassword(String rawPassword){
-        return passwordEncoder.encode(rawPassword);
-    }
+
 
     JdbcTemplate jdbcTemplate;
     NamedParameterJdbcTemplate namedParameterJdbcTemplate;
+    PasswordEncoder passwordEncoder;
 
-    public UtilisateurRepositorySql(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
+    public UtilisateurRepositorySql(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate, PasswordEncoder passwordEncoder) {
         super();
         this.jdbcTemplate = jdbcTemplate;
         this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
+        this.passwordEncoder = passwordEncoder;
+    }
+    @Override
+    public String hashPassword(String rawPassword){
+        return passwordEncoder.encode(rawPassword);
     }
 
     @Override
@@ -72,7 +75,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
             GeneratedKeyHolder key = new GeneratedKeyHolder();
                 /*mot_de_passe=:motDePasse (pour avoir le getter plus facilement
                   même chose pour code_postal=:codePostal*/
-            String sqlUtilisateurs ="insert into utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :password, :credit, :administrateur, :actif);";
+            String sqlUtilisateurs ="insert into utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif);";
             BeanPropertySqlParameterSource mapUtilisateurs  = new BeanPropertySqlParameterSource(utilisateur);
             namedParameterJdbcTemplate.update(sqlUtilisateurs, mapUtilisateurs, key);
 
@@ -103,18 +106,13 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         @Override
         //fait la même chose que dans getbyId()
     public  Utilisateur seConnecter(String pseudo, String mot_de_passe) {
-        String sql = "select *  from utilisateur where pseudo =:pseudo and mot_de_passe=:password";
-        MapSqlParameterSource map = new MapSqlParameterSource();
-        map.addValue("pseudo",pseudo);
-        map.addValue("motDePasse", mot_de_passe);
-        Utilisateur user = namedParameterJdbcTemplate.queryForObject(sql, map, new BeanPropertyRowMapper<>(Utilisateur.class));
 
-        return user;
+        return findByPseudo(pseudo);
     }
 
     @Override
     public Utilisateur findByPseudo(String pseudo) {
-        String sql = "select * from utilisateur where pseudo = :pseudo";
+        String sql = "select * from utilisateur where pseudo = :pseudo AND if actif= true";
         MapSqlParameterSource map = new MapSqlParameterSource("pseudo", pseudo);
 
         List<Utilisateur> users = namedParameterJdbcTemplate.query(
@@ -128,7 +126,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
 
 @Override
 public Utilisateur findById(long id_utilisateur) {
-    String sql = "SELECT * FROM utilisateur WHERE id_utilisateur = :id_utilisateur";
+    String sql = "SELECT * FROM utilisateur WHERE id_utilisateur = :id_utilisateur AND if actif = true ";
     MapSqlParameterSource map = new MapSqlParameterSource("id_utilisateur", id_utilisateur);
 
     List<Utilisateur> users = namedParameterJdbcTemplate.query(
@@ -188,7 +186,7 @@ public Utilisateur findById(long id_utilisateur) {
     public void mdpOublie(Utilisateur user){
         //hashage du mot de passe
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        String sql = "update utilisateur set mot_de_passe=:password where id_utilisateur=:id_utilisateur";
+        String sql = "update utilisateur set mot_de_passe=:motDePasse where id_utilisateur=:id_utilisateur";
         BeanPropertySqlParameterSource map =  new BeanPropertySqlParameterSource(user);
         namedParameterJdbcTemplate.update(sql, map );
     }
