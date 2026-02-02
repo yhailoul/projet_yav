@@ -181,34 +181,6 @@ nav li {
     font-size: 1.5em;
 }
 
-/*
-form {
-    background: white;
-    max-width: 450px;
-    margin: 0 auto;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    border: 1px solid #ddd;
-}
-
-form label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-    color: #555;
-}
-
-form h1 {
-    margin: 15px;
-    color: black;
-}form input, form select {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}*/
 
 .flex-outer li {
     display: flex;
