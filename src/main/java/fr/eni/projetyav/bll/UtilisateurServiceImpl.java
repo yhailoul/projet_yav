@@ -32,7 +32,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     @Override
     public Utilisateur utilisateurExiste(String pseudo, String mot_de_passe) {
         Utilisateur user = this.utilisateurRepository.seConnecter(pseudo, mot_de_passe);
-        if (user != null && user.getMotDePasse().equals(mot_de_passe)) {
+        if (user != null && user.getPassword().equals(mot_de_passe)) {
             return user;
         }
         return null;
@@ -79,7 +79,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         if (utilisateur == null) {
             return false;
         }
-        return passwordEncoder.matches(mdp, utilisateur.getMotDePasse());
+        return passwordEncoder.matches(mdp, utilisateur.getPassword());
     }
 
     @Override

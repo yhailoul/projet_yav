@@ -6,6 +6,7 @@ import fr.eni.projetyav.uploadingfiles.storage.StorageFileNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -60,6 +61,11 @@ public class FileUploadController {
                 "Votre fichier a été téléchargé avec succès" + file.getOriginalFilename() + "!");
 
         return "redirect:/";
+    }
+    @GetMapping("/images/{filename}")
+    public Resource getImage (@PathVariable String filename){
+        Resource resource = storageManager.loadAsResource(filename);
+        return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG).body(resource).getBody();
     }
 
     @ExceptionHandler(StorageFileNotFoundException.class)

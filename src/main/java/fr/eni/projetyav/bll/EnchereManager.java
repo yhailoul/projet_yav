@@ -25,4 +25,5 @@ public interface EnchereManager {
     void supprimerEnchere(long id);
 
 
+    List<Enchere> listeEncheresEnCours();
 }

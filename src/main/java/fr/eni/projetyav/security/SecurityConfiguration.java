@@ -1,11 +1,15 @@
 package fr.eni.projetyav.security;
 
+import fr.eni.projetyav.bll.UtilisateurService;
+import fr.eni.projetyav.config.CustomUserDetailsService;
+import fr.eni.projetyav.dal.UtilisateurRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
@@ -58,6 +62,7 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/delete").hasRole("ADMIN")
                             //Catégorie
                             .requestMatchers(HttpMethod.GET,"/categorie").hasRole("EMPLOYE")
+                            .requestMatchers(HttpMethod.GET,"/categorie/add").hasRole("ADMIN")
                             /*accès au chemin /icecream/add en Get pour les admins */
                             .requestMatchers(HttpMethod.GET, "/astronauts/add").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET, "/missions").hasRole("EMPLOYE")
@@ -106,9 +111,18 @@ public class SecurityConfiguration {
                     .permitAll();
         });
 
+        http.rememberMe(remember -> {remember.key("uniqueAndSecret").tokenValiditySeconds(1209600);
+        });
+
         return http.build();
     }
-
-
-
+    @Bean
+    public PasswordEncoder passwordEncoder(){
+        return new BCryptPasswordEncoder();
+    }
+    @Bean
+    public UserDetailsService userDetailsService(UtilisateurRepository user){
+        return new CustomUserDetailsService(user);
+    }
 }
+
