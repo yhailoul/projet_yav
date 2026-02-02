@@ -16,12 +16,17 @@
 
             <div>
                 <label for="idIdentifiant">Identifiant</label>
-                <input type="text" id="idIdentifiant" placeholder="Entrez votre pseudo" required autofocus>
+                <input type="text" id="idIdentifiant" placeholder="Entrez votre pseudo" name="username"required autofocus>
             </div>
 
             <div>
                 <label for="idMdp">Mot de passe*</label>
-                <input type="password" id="idMdp" placeholder="Entrez votre mot de passe" required>
+                <input type="password" id="idMdp" placeholder="Entrez votre mot de passe" name="password" required>
+            </div>
+            <div>
+<!--                <button id="togglePassword" type="button">-->
+<!--                    voir password-->
+<!--                </button>-->
             </div>
 
             <div>
@@ -41,6 +46,17 @@
         </div>
     </div>
 </main>
+<!--<script>-->
+<!--    document.getElementById('togglePassword').addEventListener('click', function (){-->
+<!--        e.preventDefault();-->
+<!--        const passwordInput = document.getElementById('idMdp');-->
+<!--        if(passwordInput.type === 'password'){-->
+<!--            passwordInput.type ='text';-->
+<!--        }else{-->
+<!--            passwordInput.type='password';-->
+<!--        }-->
+<!--    })-->
+<!--</script>-->
 
 </body>
 </html>

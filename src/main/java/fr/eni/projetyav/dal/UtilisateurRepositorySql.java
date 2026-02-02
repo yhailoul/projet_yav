@@ -127,7 +127,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
 
     @Override
     public Utilisateur findByPseudo(String pseudo) {
-        String sql = "select * from utilisateur where pseudo = :pseudo AND if actif= true";
+        String sql = "select * from utilisateur where pseudo = :pseudo ";
         MapSqlParameterSource map = new MapSqlParameterSource("pseudo", pseudo);
 
         List<Utilisateur> users = namedParameterJdbcTemplate.query(
@@ -141,7 +141,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
 
 @Override
 public Utilisateur findById(long id_utilisateur) {
-    String sql = "SELECT * FROM utilisateur WHERE id_utilisateur = :id_utilisateur AND if actif = true ";
+    String sql = "SELECT * FROM utilisateur WHERE id_utilisateur = :id_utilisateur";
     MapSqlParameterSource map = new MapSqlParameterSource("id_utilisateur", id_utilisateur);
 
     List<Utilisateur> users = namedParameterJdbcTemplate.query(
@@ -185,7 +185,7 @@ public Utilisateur findById(long id_utilisateur) {
     //fonction pour l'administrateur
     @Override
     public void deleteUserAdminPERMANENT(long id_utilisateur){
-        String sql ="delete from utilisateur where id_utilisateur=:id_utilisateur on delete cascade";
+        String sql ="delete from utilisateur where id_utilisateur=:id_utilisateur --on delete cascade";
         MapSqlParameterSource map = new MapSqlParameterSource();
         map.addValue("id_utilisateur",id_utilisateur);
         this.namedParameterJdbcTemplate.update(sql,map);
@@ -194,7 +194,7 @@ public Utilisateur findById(long id_utilisateur) {
     public void mdpOublie(Utilisateur user){
         //hashage du mot de passe
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        String sql = "update utilisateur set mot_de_passe=:motDePasse where id_utilisateur=:id_utilisateur";
+        String sql = "update utilisateur set mot_de_passe=:password where id_utilisateur=:id_utilisateur";
         BeanPropertySqlParameterSource map =  new BeanPropertySqlParameterSource(user);
         namedParameterJdbcTemplate.update(sql, map );
     }

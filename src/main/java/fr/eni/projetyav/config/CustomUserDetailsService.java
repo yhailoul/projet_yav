@@ -18,55 +18,57 @@ import java.util.*;
 public class CustomUserDetailsService implements UserDetailsService {
 
     private final JdbcTemplate jdbcTemplate;
-    private final PasswordEncoder passwordEncoder;
 
-    public CustomUserDetailsService(JdbcTemplate jdbcTemplate, PasswordEncoder passwordEncoder) {
+    public CustomUserDetailsService(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
-        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        // 1. Chercher l'utilisateur dans USERS (pseudo uniquement)
-        String sqlUser = "SELECT pseudo, password, actif FROM USERS WHERE pseudo = ?";
 
         try {
-            Map<String, Object> userMap = jdbcTemplate.queryForMap(sqlUser, username);
+            // 1. Récupérer l'utilisateur depuis la table USERS
+            String sqlUser = "SELECT pseudo, password, actif FROM USERS WHERE pseudo = ?";
+            var userMap = jdbcTemplate.queryForMap(sqlUser, username);
 
             String pseudo = (String) userMap.get("pseudo");
             String password = (String) userMap.get("password");
-            boolean actif = Boolean.TRUE.equals(userMap.get("actif"));
+            boolean actif = Boolean.parseBoolean(userMap.get("actif").toString());
 
-            // 2. Chercher les rôles dans ROLES
+            // 2. Récupérer les rôles depuis la table ROLES
             String sqlRoles = "SELECT administrateur FROM ROLES WHERE pseudo = ?";
-            List<String> roles = jdbcTemplate.queryForList(sqlRoles, String.class, pseudo);
+            List<Map<String, Object>> rolesResult = jdbcTemplate.queryForList(sqlRoles, username);
 
-            // 3. Convertir en GrantedAuthority
+            // 3. Créer les autorisations avec le préfixe "ROLE_"
             List<GrantedAuthority> authorities = new ArrayList<>();
 
-            // Ajouter ROLE_USER par défaut
-            authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
-
-            // Ajouter les rôles depuis la table ROLES
-            for (String role : roles) {
-                // Assurez-vous que le rôle a le préfixe ROLE_
+            for (Map<String, Object> roleMap : rolesResult) {
+                String role = (String) roleMap.get("administrateur");
+                // Assurez-vous que le rôle a le préfixe "ROLE_"
                 if (!role.startsWith("ROLE_")) {
                     role = "ROLE_" + role;
                 }
                 authorities.add(new SimpleGrantedAuthority(role));
             }
 
-            // 4. Créer CustomUserDetails
+            // Si aucun rôle n'est trouvé, ajoutez ROLE_USER par défaut
+            if (authorities.isEmpty()) {
+                authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
+            }
+            //Si aucun rôle n'est trouvé, on donne automatiquement à vanina, almo et yamine le rôle d'admin
+
+            // 4. Créer l'objet Utilisateur pour CustomUserDetails
             Utilisateur utilisateur = new Utilisateur();
             utilisateur.setPseudo(pseudo);
             utilisateur.setPassword(password);
             utilisateur.setActif(actif);
-            utilisateur.setAdministrateur(roles.contains("ROLE_ADMIN") ? "true" : "false");
 
             return new CustomUserDetails(utilisateur, authorities);
 
         } catch (EmptyResultDataAccessException e) {
-            throw new UsernameNotFoundException("Utilisateur non trouvé: " + username);
+            throw new UsernameNotFoundException("Utilisateur '" + username + "' non trouvé");
+        } catch (Exception e) {
+            throw new UsernameNotFoundException("Erreur lors de la recherche de l'utilisateur: " + e.getMessage());
         }
     }
 }

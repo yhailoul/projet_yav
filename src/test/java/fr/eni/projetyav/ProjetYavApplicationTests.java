@@ -20,7 +20,7 @@ class ProjetYavApplicationTests {
 
     @Test
     void testCreateUser () {
-        Utilisateur user = new Utilisateur("pseudo123","nom","prenom","email@email.fr",0707070707,"123, rue mdr",35000,"rennes","mdpMDPM1D2P3",0,false,false);
+        Utilisateur user = new Utilisateur("pseudo123","nom","prenom","email@email.fr",0707070707,"123, rue mdr",35000,"rennes","mdpMDPM1D2P3",0,"ROLE_EMPLOYE",false);
         utilisateurService.insertionProfilDansBDD(user);
     }
     @Test
@@ -49,7 +49,7 @@ class ProjetYavApplicationTests {
 
     @Test
     void TestModificationPassword(){
-        Utilisateur user = new Utilisateur("pseudo123","nom","prenom","email@email.fr",0707070707,"123, rue mdr",35000,"rennes","mdpMDPM1D2P3",0,false,false);
+        Utilisateur user = new Utilisateur("pseudo123","nom","prenom","email@email.fr",0707070707,"123, rue mdr",35000,"rennes","mdpMDPM1D2P3",0,"ROLE_EMPLOYE",false);
         utilisateurService.modificationMdpOublie(user);
     }
     @Test

@@ -35,10 +35,8 @@ public class UtilisateurController  {
     }
 
     @PostMapping("/utilisateur/register")
-    public String signUpUser (@Valid @ModelAttribute("utilisateur") Utilisateur user, BindingResult binding, Model model){
-        if(binding.hasErrors()){
-            return "signup_page";
-        }
+    public String signUpUser (@ModelAttribute("utilisateur") Utilisateur user, Model model){
+
         if(userService.utilisateurExiste(user.getPseudo())){
             model.addAttribute("errorPseudo", "ce pseudo est déjà utilisé");
             return "signup_page";
@@ -56,17 +54,22 @@ public class UtilisateurController  {
     @GetMapping("/utilisateur/profil")
 
     public String profile(Authentication authentication, Model model) {
-        if (authentication != null) {
+        if (authentication != null && authentication.getPrincipal() instanceof  CustomUserDetails) {
             CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
             assert userDetails != null;
-            model.addAttribute("utilisateur", userDetails.getUtilisateur());
+            model.addAttribute("currentUser", userDetails.getUtilisateur());
+            //model.addAttribute("utilisateur", userService.utilisateurExiste(userDetails.getUsername()));
             return "view_user_profile";
         }
         return "redirect:/login";
     }
+//    @GetMapping ("utilisateur/profil")
+//    public String profileView(Model model, Utilisateur user){
+//        model.addAttribute("utilisateur", user);
+//        return "view_user_profile";
+//    }
 
-
-//modification de son propre profil, j'ai des pb avec la fonction
+//modification de son propre profil
 
     @GetMapping("/utilisateur/modificationProfil")
     public String modificationProfil (Model model, Utilisateur utilisateur,RedirectAttributes redirectAttributes){

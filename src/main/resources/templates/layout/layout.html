@@ -22,18 +22,21 @@
     <nav>
         <ul>
 <!--&lt;!&ndash;            JE RETIRE POUR TESTER&ndash;&gt;-->
-<!--            <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"-->
+<!--            <li th:if="${#authorization.expression('hasRole(''USER'')')}"-->
 <!--            ><a th:href="@{/ajouterArticle}">Vendre</a></li>-->
             <li><a th:href="@{/article/add}">Vendre</a></li>
-            <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
+            <li th:if="${#authorization.expression('hasRole(''USER'')')}"
             ><a th:href="@{/acheter}">Acheter</a></li>
             <li><a th:href="@{/categorie}">Categories</a></li>
             <li th:if="${#authorization.expression('isAuthenticated()')}">
                 <a th:href="@{/utilisateur/profil}"> Profil</a>
             </li>
-            <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
+            <li th:if="${#authorization.expression('hasRole(''USER'')')}"
             ><a th:href="@{/login}">Se connecter</a></li>
+
+
             <li><a th:href ="@{/utilisateur/inscription}">S'inscrire</a></li>
+
             <li th:if="${#authorization.expression('isAuthenticated()')}">
                 <form th:action="@{/logout}" method="post">
                     <input type="hidden" name="_csrf" value="${_csrf.token}">
