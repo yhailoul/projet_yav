@@ -1,36 +1,30 @@
 package fr.eni.projetyav.bll;
 
-import fr.eni.projetyav.bo.AjoutCredit;
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dal.AjoutCreditRepository;
 import fr.eni.projetyav.dal.UtilisateurRepository;
+import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import fr.eni.projetyav.bo.AjoutCredit;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
 @Service
 public class AjoutCreditServiceImpl implements AjoutCreditService {
 
-    private final AjoutCreditRepository ajoutCreditRepository;
-    private final UtilisateurRepository utilisateurRepository;
+    AjoutCreditRepository ajoutCreditRepository;
+    UtilisateurRepository utilisateurRepository;
     private final Random random = new Random();
 
     // Configuration des récompenses
-    private static final int POINTS_MIN = 10;
+
     private static final int POINTS_MAX = 50;
     private static final int BONUS_CONSECUTIF = 5; // Bonus par jour consécutif
 
-    public AjoutCreditRepositoryServiceImpl(AjoutCreditRepository ajoutCreditRepository,
-                                            UtilisateurRepository utilisateurRepository) {
-        this.ajoutCreditRepository = ajoutCreditRepository;
-        this.utilisateurRepository = utilisateurRepository;
-    }
+
 
     @Override
     @Transactional
@@ -46,22 +40,19 @@ public class AjoutCreditServiceImpl implements AjoutCreditService {
         }
 
         // Calculer les points à attribuer
-        int pointsBase = genererPointsAleatoires();
-        int bonusConsecutif = calculerBonusConsecutif(utilisateur.getId_utilisateur());
-        int pointsTotaux = pointsBase + bonusConsecutif;
-
-        // S'assurer qu'on ne dépasse pas la limite de 50 points
-        pointsTotaux = Math.min(pointsTotaux, POINTS_MAX);
+        long pointsBase = (utilisateur.getCredit());
+        int bonusConsecutif =POINTS_MAX;
+        long  pointsTotaux = pointsBase + bonusConsecutif;
 
         // Créer et enregistrer la récompense
-        AjouterCredit recompense = new AjouterCredit(
-                utilisateur.getId_utilisateur(),
-                pointsTotaux
-        );
-        ajouterCreditRepository.enregistrerRecompense(recompense);
+        AjoutCredit recompense = new AjoutCredit(utilisateur.getId_utilisateur(), LocalDate.now(), pointsTotaux, true);
+
+
+
+        ajoutCreditRepository.enregistrerRecompense(recompense);
 
         // Mettre à jour les crédits de l'utilisateur
-        utilisateur.ajouterCredits(pointsTotaux);
+        utilisateur.setCredit(pointsTotaux);
         utilisateurRepository.miseAJourDuCompte(utilisateur);
 
         // Préparer la réponse
@@ -73,7 +64,6 @@ public class AjoutCreditServiceImpl implements AjoutCreditService {
         result.put("nouveauxCredits", utilisateur.getCredit());
         result.put("peutCliquer", false);
         result.put("prochainClique", LocalDate.now().plusDays(1).atStartOfDay());
-
         return result;
     }
 

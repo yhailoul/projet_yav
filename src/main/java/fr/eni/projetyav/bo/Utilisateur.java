@@ -36,6 +36,7 @@ public class Utilisateur {
     @NotNull
     @Size(min = 8, max = 255, message = "il faut minimum 8 caractères pour le mot de passe")
     private String password;
+    @NotNull
     private long credit = 0;
     private String administrateur = "ROLE_EMPLOYE";
     private boolean actif = true;

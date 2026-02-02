@@ -27,27 +27,28 @@ public class SecurityConfiguration {
     //configuration de l'utilisation de la base de donnée pour se connecter
 
     //Rien à changer
-    @Bean
-    UserDetailsManager userDetailsManager(DataSource dataSource) {
-        JdbcUserDetailsManager jdbc = new JdbcUserDetailsManager(dataSource);
-
-        //détermine quelle information utiliser pour la connexion
-        //requête à utiliser pour l'utilisateur
-        jdbc.setUsersByUsernameQuery("select pseudo, password, actif from utilisateur where pseudo = ?");
-
-        //requête utiliser pour le role
-        jdbc.setAuthoritiesByUsernameQuery("select pseudo, role from roles where pseudo = ?");
-
-        return jdbc;
-    }
+//    @Bean
+//    UserDetailsManager userDetailsManager(DataSource dataSource) {
+//        JdbcUserDetailsManager jdbc = new JdbcUserDetailsManager(dataSource);
+//
+//        //détermine quelle information utiliser pour la connexion
+//        //requête à utiliser pour l'utilisateur
+//        jdbc.setUsersByUsernameQuery("select pseudo, password, actif from USERS where pseudo = ?");
+//
+//        //requête utiliser pour le role
+//        jdbc.setAuthoritiesByUsernameQuery("select pseudo, administrateur from ROLES where pseudo = ?");
+//
+//        return jdbc;
+//    }
 
     //mise en place de la gestion des droits en fonction des pages affichées
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http, CustomUserDetailsService customUserDetailsService) throws Exception {
         //c'est ici que l'on va autoriser les chemins en fonction des utilisateurs
         http.
+                csrf(csrf->csrf.disable())
                 //gestion des autorisations
-                        authorizeHttpRequests(auth -> {
+                .authorizeHttpRequests(auth -> {
                     //autoriser l'accès à la liste des glaces aux employés
                     //accès au chemin /icecream en Get pour les employés
                     auth
@@ -85,9 +86,7 @@ public class SecurityConfiguration {
                             //Tout ce qui n'est pas spécifié n'est pas accessible
                             .anyRequest().denyAll();
                     //déconnexion de la session automatique après 5 minutes
-                }).sessionManagement(session-> session.invalidSessionUrl("/login?expired")).
-                //"se souvenir de moi"
-                rememberMe(Customizer.withDefaults());
+                }).sessionManagement(session-> session.invalidSessionUrl("/login?expired"));
 
         //gestion automatique du login
         http.formLogin( form -> {
@@ -110,8 +109,11 @@ public class SecurityConfiguration {
                     .logoutSuccessUrl("/")
                     .permitAll();
         });
+        // REMEMBER ME
 
-        http.rememberMe(remember -> {remember.key("uniqueAndSecret").tokenValiditySeconds(1209600);
+        http.rememberMe(remember -> {remember.
+                key("uniqueAndSecret").tokenValiditySeconds(1209600)
+                .userDetailsService(customUserDetailsService);
         });
 
         return http.build();
@@ -120,9 +122,12 @@ public class SecurityConfiguration {
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
-    @Bean
-    public UserDetailsService userDetailsService(UtilisateurRepository user){
-        return new CustomUserDetailsService(user);
-    }
+
+
+
+//    @Bean
+//    public UserDetailsService userDetailsService(UtilisateurRepository user){
+//        return new CustomUserDetailsService(user);
+//    }
 }
 

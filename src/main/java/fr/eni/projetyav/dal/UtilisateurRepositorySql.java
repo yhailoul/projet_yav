@@ -9,6 +9,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.BeanPropertySqlParameterSource;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -76,7 +77,20 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
                 /*mot_de_passe=:motDePasse (pour avoir le getter plus facilement
                   même chose pour code_postal=:codePostal*/
             String sqlUtilisateurs ="insert into utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif);";
-            BeanPropertySqlParameterSource mapUtilisateurs  = new BeanPropertySqlParameterSource(utilisateur);
+
+            SqlParameterSource mapUtilisateurs = new MapSqlParameterSource()
+                    .addValue("pseudo", utilisateur.getPseudo())
+                    .addValue("nom", utilisateur.getNom())
+                    .addValue("prenom", utilisateur.getPrenom())
+                    .addValue("email", utilisateur.getEmail())
+                    .addValue("telephone", utilisateur.getTelephone())
+                    .addValue("rue", utilisateur.getRue())
+                    .addValue("codePostal", utilisateur.getCodePostal())
+                    .addValue("ville", utilisateur.getVille())
+                    .addValue("motDePasse", hashPassword(utilisateur.getPassword())) // Hash du mot de passe
+                    .addValue("credit", utilisateur.getCredit())
+                    .addValue("administrateur", utilisateur.getAdministrateur())
+                    .addValue("actif", utilisateur.isActif());
             namedParameterJdbcTemplate.update(sqlUtilisateurs, mapUtilisateurs, key);
 
             //si la key a une valeur, cette valeur sera ajoutée à la creation de l'utilisateur.
@@ -106,6 +120,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         @Override
         //fait la même chose que dans getbyId()
     public  Utilisateur seConnecter(String pseudo, String mot_de_passe) {
+        //techniquement, elle est une méthode inutile puisque spring gère la vérif du mdp
 
         return findByPseudo(pseudo);
     }
@@ -139,13 +154,6 @@ public Utilisateur findById(long id_utilisateur) {
 
     return users.get(0);
 }
-
-
-    /*
-    ce qu'on s'attend de moi c'est que je dois pouvoir modifier chaque attribut de la classe utilisateur
-    (pseudo nom prenom email telephone rue code postal ville)
-    et que l'utilisateur devrait pouvoir changer que ce qu'il veut et pas tout
-    */
 
     @Override
     public Utilisateur miseAJourDuCompte(Utilisateur profilUtilisateur) {

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 public class AjoutCredit {
     private long idRecompense;
+    private long utilisateurId;
     private LocalDate dateRecompense;
     private long credit;
     private boolean aCliqueAujourdhui; // Pour vérification rapide
@@ -11,14 +12,16 @@ public class AjoutCredit {
     public AjoutCredit() {
     }
 
-    public AjoutCredit(LocalDate dateRecompense, long credit, boolean aCliqueAujourdhui) {
+    public AjoutCredit(long idRecompense, long utilisateurId, LocalDate dateRecompense, long credit, boolean aCliqueAujourdhui) {
+        this.idRecompense = idRecompense;
+        this.utilisateurId = utilisateurId;
         this.dateRecompense = dateRecompense;
         this.credit = credit;
         this.aCliqueAujourdhui = aCliqueAujourdhui;
     }
 
-    public AjoutCredit(long idRecompense, LocalDate dateRecompense, long credit, boolean aCliqueAujourdhui) {
-        this.idRecompense = idRecompense;
+    public AjoutCredit(long utilisateurId, LocalDate dateRecompense, long credit, boolean aCliqueAujourdhui) {
+        this.utilisateurId = utilisateurId;
         this.dateRecompense = dateRecompense;
         this.credit = credit;
         this.aCliqueAujourdhui = aCliqueAujourdhui;
@@ -30,6 +33,14 @@ public class AjoutCredit {
 
     public void setIdRecompense(long idRecompense) {
         this.idRecompense = idRecompense;
+    }
+
+    public long getUtilisateurId() {
+        return utilisateurId;
+    }
+
+    public void setUtilisateurId(long utilisateurId) {
+        this.utilisateurId = utilisateurId;
     }
 
     public LocalDate getDateRecompense() {
@@ -60,6 +71,7 @@ public class AjoutCredit {
     public String toString() {
         return "AjoutCredit{" +
                 "idRecompense=" + idRecompense +
+                ", utilisateurId=" + utilisateurId +
                 ", dateRecompense=" + dateRecompense +
                 ", credit=" + credit +
                 ", aCliqueAujourdhui=" + aCliqueAujourdhui +

@@ -1,6 +1,6 @@
 package fr.eni.projetyav.controller;
 
-import fr.eni.projetyav.bll.RecompenseQuotidienneService;
+import fr.eni.projetyav.bll.AjoutCreditService;
 import fr.eni.projetyav.config.CustomUserDetails;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -28,8 +28,8 @@ public class AjoutCreditController {
         if (authentication.getPrincipal() instanceof CustomUserDetails) {
             CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
 
-            Map<String, Object> result = recompenseService.cliquerPourRecompense(userDetails.getUtilisateur());
-//            Map<String, Object> result = ajoutCreditService.cliquerPourRecompense(userDetails.getUtilisateur()); peut être que ça marche mieux
+            Map<String, Object> result = ajoutCreditService.cliquerPourRecompense(userDetails.getUtilisateur());
+
             if ((boolean) result.get("success")) {
 
                 redirectAttributes.addFlashAttribute("successMessage",

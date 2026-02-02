@@ -4,8 +4,11 @@ package fr.eni.projetyav.controller;
 import fr.eni.projetyav.bll.UtilisateurService;
 import fr.eni.projetyav.bo.Enchere;
 import fr.eni.projetyav.bo.Utilisateur;
+import fr.eni.projetyav.config.CustomUserDetails;
+import jakarta.validation.Valid;
 import jdk.jshell.execution.Util;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -26,28 +29,42 @@ public class UtilisateurController  {
 
 //inscription de l'utilisateur
     @GetMapping("/utilisateur/inscription")
-    public String newUser (Model model, Utilisateur user,RedirectAttributes redirectAttributes) {
-        model.addAttribute("user",user);
-        //pour s'assurer que dès la saisie le mdp est haché
-        String hashedPassword = userService.hashPassword(user.getMotDePasse());
-        redirectAttributes.addFlashAttribute("success", "Compte crée avec succès !");
+    public String newUser (Model model) {
+        model.addAttribute("user", new Utilisateur());
         return "signup_page";
     }
 
     @PostMapping("/utilisateur/register")
-    public String signUpUser (@ModelAttribute("utilisateur") Utilisateur user, BindingResult binding, Model model){
+    public String signUpUser (@Valid @ModelAttribute("utilisateur") Utilisateur user, BindingResult binding, Model model){
+        if(binding.hasErrors()){
+            return "signup_page";
+        }
+        if(userService.utilisateurExiste(user.getPseudo())){
+            model.addAttribute("errorPseudo", "ce pseudo est déjà utilisé");
+            return "signup_page";
+        }
+        if(userService.emailUtilisee(user.getEmail())) {
+            model.addAttribute("errorEmail", "cette adresse mail a déjà été utilisée");
+            return "signup_page";
+        }
+
         this.userService.insertionProfilDansBDD(user);
         return "redirect:/";
     }
 
 //visualisation de son propre profil, il faut être connecté.
     @GetMapping("/utilisateur/profil")
-    public String displayUser(@RequestParam("id") long id, Model model) {
-        Utilisateur user = userService.getUserById(id);
-        model.addAttribute("user",user);
-        return "view_user_profile";
 
+    public String profile(Authentication authentication, Model model) {
+        if (authentication != null) {
+            CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+            assert userDetails != null;
+            model.addAttribute("utilisateur", userDetails.getUtilisateur());
+            return "view_user_profile";
+        }
+        return "redirect:/login";
     }
+
 
 //modification de son propre profil, j'ai des pb avec la fonction
 
@@ -60,7 +77,7 @@ public class UtilisateurController  {
 
     @PostMapping("/utilisateur/update")
     public String updateUserProfile (@ModelAttribute ("utilisateur") Utilisateur user) {
-        String hashedPassword = userService.hashPassword(user.getMotDePasse());
+        String hashedPassword = userService.hashPassword(user.getPassword());
             this.userService.modificationProfil(user);
     return "redirect:/utilisateur/profil";
     }
@@ -74,7 +91,7 @@ public class UtilisateurController  {
     @GetMapping("/utilisateur/allUsers")
     public String viewAllUsers (Model model) {
         model.addAttribute("userList",userService.readAll());
-        return "view_all_users";
+        return "view_user_profile";
     }
     @GetMapping("/utilisateur/allUsers/profil")
     public String displayUserDetails (@RequestParam("id_utilisateur") long id_utilisateur, Model model) {
@@ -82,7 +99,12 @@ public class UtilisateurController  {
         model.addAttribute("user",user);
         return "view_user_profile";
     }
-
+    @GetMapping("/utilisateur/allUsers/deactivate")
+    public String deactivateUser(@RequestParam("id") long id, RedirectAttributes redirectAttributes ) {
+        redirectAttributes.addFlashAttribute("success", "Compte éliminé avec succès !");
+        this.userService.eliminationProfil(id);
+        return "redirect:/";
+    }
     @GetMapping("/utilisateur/allUsers/delete")
     public String deleteUserPermanent(@RequestParam(name="id_utilisateur")long id_utilisateur, Model model) {
     userService.permanentDeleteUser(id_utilisateur);

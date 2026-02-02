@@ -12,13 +12,16 @@ public interface UtilisateurService {
 
     boolean verifyHashedPassword(String rawPassword, String hashedPassword);
 
-    public Utilisateur utilisateurExiste(String pseudo, String mot_de_passe);
 
 
     public void insertionProfilDansBDD(Utilisateur utilisateur);
 
     // champs qu'on peut modifier: pseudo nom prenom email telephone rue code postal ville
     public void modificationProfil(Utilisateur utilisateur);
+
+    boolean emailUtilisee(String email);
+
+    boolean utilisateurExiste(String pseudo);
 
     public Utilisateur getUserById(long id);
     boolean verifierMotDePasse(String pseudo, String mdp);

@@ -7,27 +7,26 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 public class CustomUserDetails implements UserDetails {
 
     private final Utilisateur utilisateur;
+    private final List<GrantedAuthority> authorities;
 
-    public CustomUserDetails(Utilisateur utilisateur) {
+    public CustomUserDetails(Utilisateur utilisateur, List<GrantedAuthority> authorities) {
         this.utilisateur = utilisateur;
+        this.authorities = authorities;
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        // Si l'utilisateur est administrateur, on lui donne le rôle ADMIN
-        if (utilisateur.isAdministrateur()) {
-            return Collections.singletonList(new SimpleGrantedAuthority("ROLE_ADMIN"));
-        }
-        return Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER"));
+        return authorities;
     }
 
     @Override
     public String getPassword() {
-        return utilisateur.getMotDePasse(); // Le mot de passe doit être déjà hashé
+        return utilisateur.getPassword(); // En clair dans votre BDD
     }
 
     @Override
@@ -52,32 +51,7 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return utilisateur.isActif(); // Utilise le champ actif de votre utilisateur
-    }
-
-    // Méthodes utiles pour accéder aux informations supplémentaires de l'utilisateur
-    public Long getId() {
-        return utilisateur.getId_utilisateur();
-    }
-
-    public String getEmail() {
-        return utilisateur.getEmail();
-    }
-
-    public Long getTelephone(){return utilisateur.getTelephone();}
-
-    public String getRue(){return utilisateur.getRue();}
-
-    public Long getCodePostal(){return utilisateur.getCodePostal();}
-
-    public String getVille(){return utilisateur.getUtilisateur();}
-
-    public String getPrenom() {
-        return utilisateur.getPrenom();
-    }
-
-    public String getNom() {
-        return utilisateur.getNom();
+        return utilisateur.isActif();
     }
 
     public Utilisateur getUtilisateur() {

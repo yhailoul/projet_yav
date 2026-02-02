@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head th:replace="layout/layout:::: frag-layout
+<head th:replace="layout/layout:: frag-layout
 						(title= ~{:: title},
-						content= ~{::main} )}">
+						content= ~{::main} )">
     <meta charset="UTF-8">
 
   <link rel="stylesheet" th:href="@{/css/index.css}">
@@ -25,7 +25,7 @@
   <div>
     <h2>
 
-      Bienvenue, <span th:text="${currentUser.prenom}+' '+${currentUser.nom}">Utilisateur</span> !
+      Bienvenue, <span th:text="${utilisateur.prenom}+' '+${utilisateur.nom}">Utilisateur</span> !
 
     </h2>
   </div>
@@ -33,7 +33,7 @@
   <div class="carte-profil">
     <div class="entete-carte-profil">
       <h2>
-        Mon profil : <span th:text="${currentUser.pseudo}"></span>
+        Mon profil : <span th:text="${utilisateur.pseudo}"></span>
       </h2>
     </div>
     <div class="corps-carte-profil">
@@ -43,32 +43,32 @@
         </h3>
         <div>
           <h4>
-            pseudo: <span th:text="${currentUser.pseudo}"></span>
+            pseudo: <span th:text="${utilisateur.pseudo}"></span>
           </h4>
           </div>
         <div>
           <h4>
-            nom: <span th:text="${currentUser.nom}"></span>
+            nom: <span th:text="${utilisateur.nom}"></span>
           </h4>
           </div>
         <div>
           <h4>
-            prénom: <span th:text="${currentUser.prenom}"></span>
+            prénom: <span th:text="${utilisateur.prenom}"></span>
           </h4>
           </div>
         <div>
           <h4>
-            email: <span th:text="${currentUser.email}"></span>
+            email: <span th:text="${utilisateur.email}"></span>
           </h4>
           </div>
         <div>
           <h3>
-            téléphone: <span th:text="${currentUser.telephone}"></span>
+            téléphone: <span th:text="${utilisateur.telephone}"></span>
           </h3>
         </div>
         <div>
           <h4>
-            mot de passe: <span th:text="${currentUser.password}"></span>
+            mot de passe: <span th:text="${utilisateur.password}"></span>
           </h4>
           </div>
       </div>
@@ -79,17 +79,17 @@
         </h3>
           <div>
             <h4>
-              rue: <span th:text="${currentUser.rue}"></span>
+              rue: <span th:text="${utilisateur.rue}"></span>
             </h4>
             </div>
           <div>
             <h4>
-              code postal: <span th:text="${currentUser.codePostal}"></span>
+              code postal: <span th:text="${utilisateur.codePostal}"></span>
             </h4>
             </div>
           <div>
             <h4>
-              ville: <span th:text="${currentUser.ville}"></span>
+              ville: <span th:text="${utilisateur.ville}"></span>
             </h4>
             </div>
       </div>
@@ -99,7 +99,7 @@
           Information financières
         </h3>
         <div>
-          crédit: <span th:text="${currentUser.credit} + 'points'"></span>
+          crédit: <span th:text="${utilisateur.credit} + 'points'"></span>
         </div>
         <div>
           <button th:href="@{/recompenses/quotidienne/cliquer}"  id="btn-recompense" type="button">
@@ -143,9 +143,9 @@
       <tbody>
       <tr th:each="item:${userList}">
         <td th:text="${item.pseudo}"></td>
-        <td th:href="@{/utilisateur/allUsers/profil(id=${item.id})}"> détails</td>
-        <td th:href="@{/utilisateur/allUsers/deactivate(id=${item.id})}">Déactivation du compte</td>
-        <td th:href="@{/utilisateur/allUsers/delete(id=${item.id})}">Suppression DÉFINITIVE </td>
+        <td th:href="@{/utilisateur/allUsers/profil(id=${item.id_utilisateur})}"> détails</td>
+        <td th:href="@{/utilisateur/allUsers/deactivate(id=${item.id_utilisateur})}">Déactivation du compte</td>
+        <td th:href="@{/utilisateur/allUsers/delete(id=${item.id_utilisateur})}">Suppression DÉFINITIVE </td>
       </tr>
       </tbody>
     </table>
@@ -168,7 +168,7 @@
     document.getElementById('btn-recompense').disabled = true;
     document.getElementById('msg-credit').textContent = "Crédits ajoutés ! Revenez demain";
 
-    localStorage.setItem('derniereRecompense', Date.now());
+    localStorage.setItem('derniereRecompense', Date.now().toString());
 
     setTimeout(() => {
       document.getElementById('btn-recompense').disabled = false;
