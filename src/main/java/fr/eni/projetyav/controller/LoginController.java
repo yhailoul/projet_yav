@@ -15,21 +15,14 @@ public class LoginController {
     UtilisateurService userService;
 
     @GetMapping("/login")
-//    public String DisplayLogin(){
-//    // // JE METS EN COMMENTAIRE POUR TESTER
-    public String DisplayLogin(@RequestParam String password, @RequestParam String storedHashedPassword,RedirectAttributes redirectAttributes) {
-       boolean isMatch = userService.verifyHashedPassword(password,storedHashedPassword);
-       if(isMatch){
-           redirectAttributes.addFlashAttribute("success", "Connexion réussie !");
-       }else{redirectAttributes.addFlashAttribute("error", "Mot de passe incorrect, veuillez réessayer.");}
+        public String displayLogin () {
+            return "login";
+        }
 
-        return "login";
+        //déconnexion de la session automatique après 5 minutes
+        @GetMapping("/session-expiree")
+        public String sessionExpired (RedirectAttributes redirectAttributes){
+            redirectAttributes.addFlashAttribute("error", "Session Expirée, veuillez vous reconnecter. ");
+            return "redirect:/login";
+        }
     }
-
-    //déconnexion de la session automatique après 5 minutes
-    @GetMapping("/session-expiree")
-    public String sessionExpired (RedirectAttributes redirectAttributes) {
-        redirectAttributes.addFlashAttribute("error","Session Expirée, veuillez vous reconnecter. ");
-        return "redirect:/login";
-    }
-}

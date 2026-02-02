@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html data-th-fragment="frag-layout(title, content)">
+<html data-th-fragment="frag-layout(title, content)" lang="fr">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <title>Yav</title>
-    <link rel="stylesheet" th:href="@{/css/iscription.css}">
+    <link rel="stylesheet" th:href="@{/css/inscription.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/index.css}">
 
@@ -28,16 +28,11 @@
             <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
             ><a th:href="@{/acheter}">Acheter</a></li>
             <li><a th:href="@{/categorie}">Categories</a></li>
-
-<!--            JE MET EN COMMENTAIRE POUR TESTER-->
+            <li th:if="${#authorization.expression('isAuthenticated()')}">
+                <a th:href="@{/utilisateur/profil}"> Profil</a>
+            </li>
             <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"
             ><a th:href="@{/login}">Se connecter</a></li>
-
-<!--            A SECURISER-->
-<!--            <li th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}"-->
-<!--            ><a th:href="@{/utilisateur/allUsers/profil}">Mon profil</a></li>-->
-            <li><a th:href="@{/utilisateur/allUsers/profil}">Mon profil</a></li>
-            <li><a th:href="@{/article/add}">Vendre</a></li>
             <li><a th:href ="@{/utilisateur/inscription}">S'inscrire</a></li>
             <li th:if="${#authorization.expression('isAuthenticated()')}">
                 <form th:action="@{/logout}" method="post">

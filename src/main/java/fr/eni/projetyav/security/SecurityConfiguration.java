@@ -1,11 +1,15 @@
 package fr.eni.projetyav.security;
 
+import fr.eni.projetyav.bll.UtilisateurService;
+import fr.eni.projetyav.config.CustomUserDetailsService;
+import fr.eni.projetyav.dal.UtilisateurRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
@@ -20,33 +24,31 @@ import javax.sql.DataSource;
 @EnableWebSecurity
 public class SecurityConfiguration {
 
-    ////configuration de l'utilisation de la base de donnée pour se connecter
-    ////       JE METS EN PAUSE POUR TESTER VAN
-    ////Rien à changer
-    @Bean
-    UserDetailsManager userDetailsManager(DataSource dataSource) {
+    //configuration de l'utilisation de la base de donnée pour se connecter
 
-
-        JdbcUserDetailsManager jdbc = new JdbcUserDetailsManager(dataSource);
-
-        //détermine quelle information utiliser pour la connexion
-        //requête à utiliser pour l'utilisateur
-        jdbc.setUsersByUsernameQuery("select pseudo, password, actif from utilisateur where pseudo = ?");
-
-        //requête utiliser pour le role
-        jdbc.setAuthoritiesByUsernameQuery("select pseudo, role from roles where pseudo = ?");
-
-        return jdbc;
-    }
+    //Rien à changer
+//    @Bean
+//    UserDetailsManager userDetailsManager(DataSource dataSource) {
+//        JdbcUserDetailsManager jdbc = new JdbcUserDetailsManager(dataSource);
+//
+//        //détermine quelle information utiliser pour la connexion
+//        //requête à utiliser pour l'utilisateur
+//        jdbc.setUsersByUsernameQuery("select pseudo, password, actif from USERS where pseudo = ?");
+//
+//        //requête utiliser pour le role
+//        jdbc.setAuthoritiesByUsernameQuery("select pseudo, administrateur from ROLES where pseudo = ?");
+//
+//        return jdbc;
+//    }
 
     //mise en place de la gestion des droits en fonction des pages affichées
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http, CustomUserDetailsService customUserDetailsService) throws Exception {
         //c'est ici que l'on va autoriser les chemins en fonction des utilisateurs
-
         http.
+                csrf(csrf->csrf.disable())
                 //gestion des autorisations
-                        authorizeHttpRequests(auth -> {
+                .authorizeHttpRequests(auth -> {
                     //autoriser l'accès à la liste des glaces aux employés
                     //accès au chemin /icecream en Get pour les employés
                     auth
@@ -59,11 +61,9 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/profil").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/delete").hasRole("ADMIN")
-
-
                             //Catégorie
-                            // JE RETIRE LE TEMPS DE TESTER
                             .requestMatchers(HttpMethod.GET,"/categorie").hasRole("EMPLOYE")
+                            .requestMatchers(HttpMethod.GET,"/categorie/add").hasRole("ADMIN")
                             /*accès au chemin /icecream/add en Get pour les admins */
                             .requestMatchers(HttpMethod.GET, "/astronauts/add").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET, "/missions").hasRole("EMPLOYE")
@@ -78,19 +78,6 @@ public class SecurityConfiguration {
                             .requestMatchers("/*").permitAll()
                             .requestMatchers("/utilisateur/inscription").permitAll()
 
-
-                            //JE TESTE ICI POUR l'UPLOAD PHOTO
-                            .requestMatchers(HttpMethod.GET, "/article/add**").permitAll()
-                            .requestMatchers(HttpMethod.POST, "/article/add/**").permitAll()
-                            .requestMatchers(HttpMethod.GET, "/article/update/**").permitAll()
-                            .requestMatchers(HttpMethod.POST, "/article/update/**").permitAll()
-////POUR QUAND JE VEUX TESTER
-//                            .requestMatchers(HttpMethod.POST, "/categorie/**").permitAll()
-                            .requestMatchers(HttpMethod.GET, "/upload/**").permitAll()
-                            .requestMatchers(HttpMethod.POST, "/upload/**").permitAll()
-                            .requestMatchers(HttpMethod.GET, "/article/details").permitAll()
-                            .requestMatchers(HttpMethod.POST, "/article/details").permitAll()
-
                             .requestMatchers("/login").permitAll()
                             //donner accès au css
                             .requestMatchers("/css/*").permitAll()
@@ -99,9 +86,7 @@ public class SecurityConfiguration {
                             //Tout ce qui n'est pas spécifié n'est pas accessible
                             .anyRequest().denyAll();
                     //déconnexion de la session automatique après 5 minutes
-                }).sessionManagement(session-> session.invalidSessionUrl("/login?expired")).
-                //"se souvenir de moi"
-                rememberMe(Customizer.withDefaults());
+                }).sessionManagement(session-> session.invalidSessionUrl("/login?expired"));
 
         //gestion automatique du login
         http.formLogin( form -> {
@@ -124,11 +109,25 @@ public class SecurityConfiguration {
                     .logoutSuccessUrl("/")
                     .permitAll();
         });
+        // REMEMBER ME
+
+        http.rememberMe(remember -> {remember.
+                key("uniqueAndSecret").tokenValiditySeconds(1209600)
+                .userDetailsService(customUserDetailsService);
+        });
 
         return http.build();
+    }
+    @Bean
+    public PasswordEncoder passwordEncoder(){
+        return new BCryptPasswordEncoder();
     }
 
 
 
+//    @Bean
+//    public UserDetailsService userDetailsService(UtilisateurRepository user){
+//        return new CustomUserDetailsService(user);
+//    }
 }
 

@@ -28,14 +28,22 @@ public class UtilisateurServiceImpl implements UtilisateurService {
     }
 
 
+    @Override
+    public boolean emailUtilisee(String email){
+        int user = this.utilisateurRepository.notUniqueEmail(email);
+        if (user>0){
+            return true;
+        }
+        return false;
+    }
 
     @Override
-    public Utilisateur utilisateurExiste(String pseudo, String mot_de_passe) {
-        Utilisateur user = this.utilisateurRepository.seConnecter(pseudo, mot_de_passe);
-        if (user != null && user.getMotDePasse().equals(mot_de_passe)) {
-            return user;
+    public boolean utilisateurExiste(String pseudo) {
+        Utilisateur user = this.utilisateurRepository.findByPseudo(pseudo);
+        if (user != null) {
+            return true;
         }
-        return null;
+        return false;
     }
     @Override
     public Utilisateur getUserById(long id){
@@ -79,7 +87,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         if (utilisateur == null) {
             return false;
         }
-        return passwordEncoder.matches(mdp, utilisateur.getMotDePasse());
+        return passwordEncoder.matches(mdp, utilisateur.getPassword());
     }
 
     @Override
