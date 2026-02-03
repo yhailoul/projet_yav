@@ -133,3 +133,38 @@
     color: darkblue;
 
 }
+
+.mdpContainer {
+    position: relative;
+    width: 100%;
+}
+
+.mdpContainer input {
+    width: 100%;
+    padding-right: 50px;
+    box-sizing: border-box;
+}
+
+.mdp {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.oeil-afficher,
+.oeil-cacher{
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
