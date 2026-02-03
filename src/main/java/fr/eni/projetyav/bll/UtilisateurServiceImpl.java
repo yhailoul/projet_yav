@@ -91,6 +91,12 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         return utilisateurRepository.viewAllUsers();
 
     }
+    @Override
+    public Utilisateur trouverParPseudo(String pseudo) {
+        return utilisateurRepository.findByPseudo(pseudo);
+
+
+    }
 }
 
 

@@ -36,4 +36,6 @@ public interface UtilisateurService {
     void permanentDeleteUser(long id);
 
     List<Utilisateur> voirTousUtilisateurs();
+
+    Utilisateur trouverParPseudo(String pseudo);
 }
