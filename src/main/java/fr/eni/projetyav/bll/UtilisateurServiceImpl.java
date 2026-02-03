@@ -26,15 +26,15 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         return passwordEncoder.matches(rawPassword,hashedPassword);
     }
 
-    @Override
-    public boolean emailUtilisee(String email){
-        return this.utilisateurRepository.isEmailUnique(email);
-    }
-
-    @Override
-    public boolean utilisateurExiste(String pseudo) {
-        return this.utilisateurRepository.isPseudoUnique(pseudo);
-    }
+//    @Override
+//    public boolean emailUtilisee(String email){
+//        return utilisateurRepository.isEmailUnique(email);
+//    }
+//
+//    @Override
+//    public boolean utilisateurExiste(String pseudo) {
+//        return utilisateurRepository.isPseudoUnique(pseudo);
+//    }
     @Override
     public Utilisateur getUserById(long id){
         Utilisateur user = this.utilisateurRepository.findById(id);
@@ -46,8 +46,8 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
     @Override
     public void insertionProfilDansBDD(Utilisateur utilisateur){
-        if(utilisateurRepository.isPseudoUnique(utilisateur.getPseudo())){throw new IllegalArgumentException("ce pseudo existe déjà");}
-        if(utilisateurRepository.isEmailUnique(utilisateur.getEmail())){throw new IllegalArgumentException("cette mail est déjà utilisée");}
+//        if(utilisateurRepository.isPseudoUnique(utilisateur.getPseudo())){throw new IllegalArgumentException("ce pseudo existe déjà");}
+//        if(utilisateurRepository.isEmailUnique(utilisateur.getEmail())){throw new IllegalArgumentException("cette mail est déjà utilisée");}
            String hashPassword= passwordEncoder.encode(utilisateur.getPassword());
            utilisateur.setPassword(hashPassword);
            this.utilisateurRepository.creerCompte(utilisateur);
@@ -75,8 +75,9 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
     @Override
     public void modificationMdpOublie(Utilisateur user){
+        String hashPassword= passwordEncoder.encode(user.getPassword());
+        user.setPassword(hashPassword);
         utilisateurRepository.mdpOublie(user);
-
     }
     @Override
     public List<Utilisateur> readAll(){

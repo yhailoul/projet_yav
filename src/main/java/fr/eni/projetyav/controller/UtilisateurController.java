@@ -29,7 +29,7 @@ public class UtilisateurController {
 
         // Récupère le CustomUserDetails de Spring Security
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
-        // Retourne ton objet Utilisateur
+        // Retourne l'objet Utilisateur
         assert userDetails != null;
         return userDetails.getUtilisateur();
     }
@@ -45,43 +45,21 @@ public class UtilisateurController {
     public String signUpUser(@Valid @ModelAttribute("user") Utilisateur user,
                              BindingResult bindingResult,
                              Model model) {
-
         if (bindingResult.hasErrors()) {
             return "signup_page";
         }
-
-        try {
-            if (userService.utilisateurExiste(user.getPseudo())) {
-                model.addAttribute("errorPseudo", "Ce pseudo est déjà utilisé");
-                return "signup_page";
-            }
-            if (userService.emailUtilisee(user.getEmail())) {
-                model.addAttribute("errorEmail", "Cette adresse mail a déjà été utilisée");
-                return "signup_page";
-            }
-
+        model.addAttribute("utilisateur",user);
             this.userService.insertionProfilDansBDD(user);
 
-        } catch (IllegalArgumentException e) {
-            model.addAttribute("error", e.getMessage());
-            return "signup_page";
-        }
 
-        return "redirect:/login?registered=true"; // Redirige vers la page de login
+        return "redirect:/";
     }
 
-    // Vue du profil de l'utilisateur connecté
+
     @GetMapping("/profil")
-    public String profile(Authentication authentication, Model model) {
-        Utilisateur currentUser = getCurrentUser(authentication);
-
-        if (currentUser == null) {
-            return "redirect:/login";
-        }
-
-        // Recharge l'utilisateur depuis la BDD pour avoir les données à jour
-        Utilisateur userFromDb = userService.getUserById(currentUser.getId_utilisateur());
-        model.addAttribute("utilisateur", userFromDb);
+    public String profile(Utilisateur utilisateur, Model model) {
+        Utilisateur userFromDb = userService.getUserById(utilisateur.getId_utilisateur());
+        model.addAttribute("utilisateur", utilisateur);
 
         return "view_user_profile";
     }
@@ -117,30 +95,8 @@ public class UtilisateurController {
         if (currentUser == null || user.getId_utilisateur() != currentUser.getId_utilisateur()) {
             return "redirect:/login";
         }
-
-        try {
-            // Vérifier si le pseudo a changé et s'il est déjà pris
-            if (!user.getPseudo().equals(currentUser.getPseudo()) &&
-                    userService.utilisateurExiste(user.getPseudo())) {
-                model.addAttribute("errorPseudo", "Ce pseudo est déjà utilisé");
-                return "modification_profil";
-            }
-
-            // Vérifier si l'email a changé et s'il est déjà pris
-            if (!user.getEmail().equals(currentUser.getEmail()) &&
-                    userService.emailUtilisee(user.getEmail())) {
-                model.addAttribute("errorEmail", "Cette adresse mail est déjà utilisée");
-                return "modification_profil";
-            }
-
             this.userService.modificationProfil(user);
-
-        } catch (Exception e) {
-            model.addAttribute("error", "Erreur lors de la mise à jour: " + e.getMessage());
-            return "modification_profil";
-        }
-
-        return "redirect:/utilisateur/profil?updated=true";
+        return "redirect:/utilisateur/profil";
     }
 
     // Suppression de son propre compte
