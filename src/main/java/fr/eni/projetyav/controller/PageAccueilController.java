@@ -52,7 +52,7 @@ public class PageAccueilController {
 
     //POUR TESTER PARCE QUE D'ICI J'AI ACCES A PRESQUE TOUT
     @GetMapping("/article")
-    public String displayArticle(Model model){
+    public String displayArticle(@RequestParam(name="id_categorie", required=false) Integer id_categorie, @RequestParam(name="nomArticle" , required=false) String nomArticle, Model model){
         System.out.println("\nListe des Articles : ");
         System.out.println(this.articleVenduManager.voirArticleVendu());
         List<ArticleVendu> listeArticle= articleVenduManager.voirArticleVendu();
@@ -65,6 +65,11 @@ public class PageAccueilController {
             System.out.println("La liste est vide !");
         }
 
+        List<ArticleVendu> parCategorie= articleVenduManager.chercherArticleVenduCategorie(id_categorie);
+        model.addAttribute("parCategorie", parCategorie);
+        if(listeArticle.isEmpty()) {
+            System.out.println("La liste est vide !");
+        }
 
         return "index";
         //return "view_article";
