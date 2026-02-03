@@ -51,9 +51,7 @@ public class SecurityConfiguration {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http, CustomUserDetailsService customUserDetailsService) throws Exception {
         //c'est ici que l'on va autoriser les chemins en fonction des utilisateurs
-        http.
-                csrf(csrf->csrf.disable())
-                //gestion des autorisations
+        http
                 .authorizeHttpRequests(auth -> {
                     //autoriser l'accès à la liste des glaces aux employés
                     //accès au chemin /icecream en Get pour les employés
@@ -83,7 +81,6 @@ public class SecurityConfiguration {
                             //donne à tous la permission sur la page d'accueil
                             .requestMatchers("/*").permitAll()
                             .requestMatchers("/utilisateur/inscription").permitAll()
-
                             .requestMatchers("/login").permitAll()
                             //donner accès au css
                             .requestMatchers("/css/*").permitAll()
@@ -98,9 +95,7 @@ public class SecurityConfiguration {
         http.formLogin(form -> {
                     form.loginPage("/login")
                             .permitAll()
-                            .defaultSuccessUrl("/")
-                            .usernameParameter("username") // vérifiez le nom de votre paramètre
-                            .passwordParameter("password");
+                            .defaultSuccessUrl("/");
                 }
         );
 

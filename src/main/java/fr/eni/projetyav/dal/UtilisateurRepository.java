@@ -11,7 +11,8 @@ public interface UtilisateurRepository  {
 
     //sert à calculer combien de fois des pseudo ou des adresses mail sont apparues dans la table utilisateur
     int notUniquePseudo(String pseudo);
-
+    public boolean pseudoExists(String pseudo);
+    public boolean emailExists(String email);
     int notUniqueEmail(String email);
 
     public void creerCompte(Utilisateur utilisateur);
@@ -38,4 +39,9 @@ public interface UtilisateurRepository  {
     public void deleteUserAdminPERMANENT(long id_utilisateur);
 
     void mdpOublie(Utilisateur user);
+
+    // Version simplifiée si vous avez besoin de garder les anciennes méthodes
+    boolean isPseudoUnique(String pseudo);
+
+    boolean isEmailUnique(String email);
 }

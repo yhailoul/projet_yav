@@ -45,36 +45,21 @@ public class UtilisateurController  {
             model.addAttribute("errorEmail", "cette adresse mail a déjà été utilisée");
             return "signup_page";
         }
-
         this.userService.insertionProfilDansBDD(user);
-        return "redirect:/";
+        return "index";
     }
 
-//visualisation de son propre profil, il faut être connecté.
+
     @GetMapping("/utilisateur/profil")
-
-    public String profile(Authentication authentication, Model model) {
-        if (authentication != null && authentication.getPrincipal() instanceof  CustomUserDetails) {
-            CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
-            assert userDetails != null;
-            model.addAttribute("currentUser", userDetails.getUtilisateur());
-            //model.addAttribute("utilisateur", userService.utilisateurExiste(userDetails.getUsername()));
+    public String profile(Utilisateur user, Model model) {
+             model.addAttribute("utilisateur", user);
             return "view_user_profile";
-        }
-        return "redirect:/login";
-    }
-//    @GetMapping ("utilisateur/profil")
-//    public String profileView(Model model, Utilisateur user){
-//        model.addAttribute("utilisateur", user);
-//        return "view_user_profile";
-//    }
-
+            }
 //modification de son propre profil
 
     @GetMapping("/utilisateur/modificationProfil")
-    public String modificationProfil (Model model, Utilisateur utilisateur,RedirectAttributes redirectAttributes){
+    public String modificationProfil (Model model, Utilisateur utilisateur){
         model.addAttribute("utilisateur",utilisateur);
-        redirectAttributes.addFlashAttribute("success","Compte modifié avec succès !");
         return "modification_profil";
     }
 

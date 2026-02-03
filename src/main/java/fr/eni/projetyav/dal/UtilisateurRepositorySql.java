@@ -1,7 +1,5 @@
 package fr.eni.projetyav.dal;
 
-import fr.eni.projetyav.bo.Roles;
-import fr.eni.projetyav.bo.Users;
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dal.rowMapper.UtilisateurRowMapper;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -9,9 +7,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.BeanPropertySqlParameterSource;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
-import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Repository;
 
@@ -28,11 +24,11 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
     NamedParameterJdbcTemplate namedParameterJdbcTemplate;
     PasswordEncoder passwordEncoder;
 
-    public UtilisateurRepositorySql(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate, PasswordEncoder passwordEncoder) {
+    public UtilisateurRepositorySql(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate){
         super();
         this.jdbcTemplate = jdbcTemplate;
         this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
-        this.passwordEncoder = passwordEncoder;
+
     }
     @Override
     public String hashPassword(String rawPassword){
@@ -40,81 +36,109 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
     }
 
     @Override
-    // je compte le nombre de fois un pseudo apparait
-    public int notUniquePseudo(String pseudo){
-        String sql = "SELECT COUNT(*) AS nombre_pseudo FROM utilisateur WHERE pseudo = :pseudo";
+    public int notUniquePseudo(String pseudo) {
+        String sql = "SELECT COUNT(*) FROM utilisateur WHERE pseudo = :pseudo";
         MapSqlParameterSource map = new MapSqlParameterSource("pseudo", pseudo);
-        return namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
-
+        Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
+        if( count>0){return 1;}
+        else{return 0;}
     }
+
     @Override
-    // je compte le nombre de fois un mail apparait
-    public int notUniqueEmail(String email){
-        String sql = "SELECT COUNT(*) AS nombre_emails FROM utilisateur where email=:email";
+    public boolean pseudoExists(String pseudo) {
+        String sql = "SELECT COUNT(*) FROM utilisateur WHERE pseudo = :pseudo";
+        MapSqlParameterSource map = new MapSqlParameterSource("pseudo", pseudo);
+        Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
+        return count != null && count > 0;
+    }
+
+    @Override
+    public boolean emailExists(String email) {
+        String sql = "SELECT COUNT(*) FROM utilisateur WHERE email = :email";
         MapSqlParameterSource map = new MapSqlParameterSource("email", email);
-        return namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
+        Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
+        return count != null && count > 0;
     }
 
     @Override
-    public int notUniquePseudoAndEmail (String pseudo, String email){
-        // la je vérifie combien de fois le pseudo et l'email sont apparus,
-        int countPseudo = notUniquePseudo(pseudo);
-        int countEmail = notUniqueEmail(email);
-        //si j'ai plus d'une fois alors ça veut dire que je n'ai pas respecté la contrainte d'unicité dans ma BDD
-        if( countPseudo == 1 && countEmail ==1){
-            return 1; //true ==> contrainte unique respectée
-        }else{
-            return 0; //false ==> contrainte unique non respectée
+    public int notUniqueEmail(String email) {
+            String sql = "SELECT COUNT(*) FROM utilisateur WHERE email = :email";
+            MapSqlParameterSource map = new MapSqlParameterSource("email", email);
+            Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
+            if( count >0){return 1;}
+            else{return 0;}
+
+    }
+
+    @Override
+    public void creerCompte(Utilisateur utilisateur) {
+        // Vérifier si le pseudo ou l'email existe déjà
+        if (pseudoExists(utilisateur.getPseudo())) {
+            throw new IllegalArgumentException("Ce pseudo est déjà utilisé");
         }
-            }
+
+        if (emailExists(utilisateur.getEmail())) {
+            throw new IllegalArgumentException("Cet email est déjà utilisé");
+        }
+
+
+
+        // 1. Insertion dans la table utilisateur
+        String sqlUtilisateur = "INSERT INTO utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :password, :credit, :administrateur, :actif)";
+
+        GeneratedKeyHolder keyHolder = new GeneratedKeyHolder();
+
+        MapSqlParameterSource paramsUtilisateur = new MapSqlParameterSource()
+                .addValue("pseudo", utilisateur.getPseudo())
+                .addValue("nom", utilisateur.getNom())
+                .addValue("prenom", utilisateur.getPrenom())
+                .addValue("email", utilisateur.getEmail())
+                .addValue("telephone", utilisateur.getTelephone())
+                .addValue("rue", utilisateur.getRue())
+                .addValue("codePostal", utilisateur.getCodePostal())
+                .addValue("ville", utilisateur.getVille())
+                .addValue("motDePasse", utilisateur.getPassword())
+                .addValue("credit", utilisateur.getCredit())
+                .addValue("administrateur", utilisateur.getAdministrateur() != null ? utilisateur.getAdministrateur() : "ROLE_USER")
+                .addValue("actif", utilisateur.isActif());
+
+        namedParameterJdbcTemplate.update(sqlUtilisateur, paramsUtilisateur, keyHolder, new String[]{"id_utilisateur"});
+
+        // Récupérer l'ID généré
+        if (keyHolder.getKey() != null) {
+            utilisateur.setId_utilisateur(keyHolder.getKey().longValue());
+        }
+
+        // 2. Insertion dans la table USERS (pour Spring Security)
+        String sqlUsers = "INSERT INTO USERS (pseudo, password, actif) VALUES (:pseudo, :password, :actif)";
+
+        MapSqlParameterSource paramsUsers = new MapSqlParameterSource()
+                .addValue("pseudo", utilisateur.getPseudo())
+                .addValue("password", utilisateur.getPassword()) // Utiliser le même hash
+                .addValue("actif", utilisateur.isActif());
+
+        namedParameterJdbcTemplate.update(sqlUsers, paramsUsers);
+
+        // 3. Insertion dans la table ROLES
+        String sqlRoles = "INSERT INTO ROLES (pseudo, administrateur) VALUES (:pseudo, :role)";
+
+        MapSqlParameterSource paramsRoles = new MapSqlParameterSource()
+                .addValue("pseudo", utilisateur.getPseudo())
+                .addValue("role", "ROLE_EMPLOYE");
+
+        namedParameterJdbcTemplate.update(sqlRoles, paramsRoles);
+    }
 
     @Override
-    public void creerCompte(Utilisateur utilisateur)  {
-        //il y a une contrainte UNIQUE dans la BDD, du coup, si je l'ai bien respectée, je pourrais créer un compte.
-        if (notUniquePseudoAndEmail(utilisateur.getPseudo(),utilisateur.getEmail())==1) {
-            //creation d'un id
-            GeneratedKeyHolder key = new GeneratedKeyHolder();
-                /*mot_de_passe=:motDePasse (pour avoir le getter plus facilement
-                  même chose pour code_postal=:codePostal*/
-            String sqlUtilisateurs ="insert into utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :code_postal, :ville, :mot_de_passe, :credit, :administrateur, :actif);";
-
-            SqlParameterSource mapUtilisateurs = new MapSqlParameterSource()
-                    .addValue("pseudo", utilisateur.getPseudo())
-                    .addValue("nom", utilisateur.getNom())
-                    .addValue("prenom", utilisateur.getPrenom())
-                    .addValue("email", utilisateur.getEmail())
-                    .addValue("telephone", utilisateur.getTelephone())
-                    .addValue("rue", utilisateur.getRue())
-                    .addValue("codePostal", utilisateur.getCodePostal())
-                    .addValue("ville", utilisateur.getVille())
-                    .addValue("motDePasse", hashPassword(utilisateur.getPassword())) // Hash du mot de passe
-                    .addValue("credit", utilisateur.getCredit())
-                    .addValue("administrateur", utilisateur.getAdministrateur())
-                    .addValue("actif", utilisateur.isActif());
-            namedParameterJdbcTemplate.update(sqlUtilisateurs, mapUtilisateurs, key);
-
-            //si la key a une valeur, cette valeur sera ajoutée à la creation de l'utilisateur.
-            if (key.getKey() != null) {
-                utilisateur.setId_utilisateur(key.getKey().longValue());
-            }
-
-
-            String sqlUsers = "insert into USERS (pseudo, password, actif) values (:pseudo, :password, :actif);";
-            Users users = new Users();
-            users.setPseudo(utilisateur.getPseudo());
-            users.setMotDePasse(utilisateur.getPassword());
-            users.setActif(utilisateur.isActif());
-            BeanPropertySqlParameterSource mapUsers = new BeanPropertySqlParameterSource(users);
-            namedParameterJdbcTemplate.update(sqlUsers,mapUsers);
-
-            String sqlRoles = "insert into ROLES (pseudo, administrateur) values(:pseudo, 'ROLE_EMPLOYE');";
-            Roles role = new Roles();
-            role.setPseudo(utilisateur.getPseudo());
-            BeanPropertySqlParameterSource mapRoles = new BeanPropertySqlParameterSource(role);
-            namedParameterJdbcTemplate.update(sqlRoles, mapRoles);
-                 }
-
+    public boolean isPseudoUnique(String pseudo) {
+        return !pseudoExists(pseudo);
     }
+
+    @Override
+    public boolean isEmailUnique(String email) {
+        return !emailExists(email);
+    }
+
 
 
         @Override
@@ -163,6 +187,14 @@ public Utilisateur findById(long id_utilisateur) {
         return findById(result);
 
     }
+
+    @Override
+    public int notUniquePseudoAndEmail(String pseudo, String email) {
+        if(notUniqueEmail(email)==1 && notUniquePseudo(pseudo)==1)
+        {return 1;}
+        else{return 0;}
+    }
+
     @Override
     public void deleteCompte(long id_utilisateur) {
         String sql = "UPDATE utilisateur SET actif = :actif WHERE id_utilisateur = :id_utilisateur";
