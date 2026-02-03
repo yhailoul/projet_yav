@@ -101,8 +101,16 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
                 WHERE a.nom_article LIKE '%'
                 """;
 
-        return jdbcTemplate.query(sql, new ArticleVenduRowMapper());
+        List<ArticleVendu> parNom = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
 
+        // Debug : affiche dans la console
+//        venteEnCours.forEach(e -> {
+//            System.out.println("Vente en Cours: " + e.getId_enchere() +
+//                    " Article: " + (e.getArticleVendu() != null ? e.getArticleVendu().getNomArticle() : "null") +
+//                    " Utilisateur: " + (e.getUtilisateur() != null ? e.getUtilisateur().getPseudo() : "null"));
+//        });
+
+        return parNom;
 
 
     }
@@ -153,9 +161,9 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
         //création de l'élément qui permet de récupérer l'id
         GeneratedKeyHolder keyHolder = new GeneratedKeyHolder();
 
-        String sql = "insert into articlevendu(nom_article, description, date_debut_encheres, date_fin_enchere, mise_a_prix, categorie)"+
+        String sql = "insert into article_vendu(nom_article, description, date_debut_encheres, date_fin_enchere, mise_a_prix, id_categorie)"+
         "values(:nom_article, :description, :date_debut_encheres, :date_fin_enchere, :mise_a_prix, :categorie)";
-
+// IL FAUT QUE LA DATE DE DEBUT SOIT ANTERIEURE A LA DATE DE FIN
         //à utiliser lorsque les noms de la table et de la bo sont identiques
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(articleVendu);
 
@@ -174,7 +182,7 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
     public void modifArticleVendu(ArticleVendu articleVendu) {
     String sql =  """
 update article_vendu
-    set nom_article =:nom_article , description =:description, date_debut_encheres=:date_debut_encherez, mise_a_prix=:mise_a_prix, categorie=:categorie
+    set nom_article =:nom_article , description =:description, date_debut_encheres=:date_debut_encheres, , date_fin_enchere=:date_fin_enchere, mise_a_prix=:mise_a_prix, id_categorie=:id_categorie
 
    where id_article=:id_article
                 """;
