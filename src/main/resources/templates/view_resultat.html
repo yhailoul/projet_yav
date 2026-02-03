@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/layout :: frag-layout
+						(title= ~{:: title},
+						content= ~{::main} )}">
+<main>
+    <h3>Filtres:</h3>
+    <section>
+        <form th:action="@{/article}" method="get">
+            <label for="id_categorie">Catégorie</label>
+            <select id="id_categorie"  name="id_categorie" >
+                <option value="">Toutes</option>
+                <option th:each="item:${listeCategorie}"
+                        th:text="${item.libelle}"
+                        th:value="${item.id_categorie}">
+                </option>
+            </select>
+
+            <button type="submit" class="btn-search">Rechercher</button>
+        </form>
+        <button><a class="btn-reset" th:href="@{/article}">Réinitialiser</a></button>
+
+        <!--<ul>-->
+        <!--        <li th:each="article : ${parCategorie}">-->
+        <!--            <span th:text="${article.nomArticle}"></span>-->
+        <!--            <span th:text="${article.prixVente}"></span>-->
+        <!--            <span th:text="${article.categorie.libelle}"></span>-->
+        <!--            <span th:text="${article.utilisateur.pseudo}"></span>-->
+        <!--        </li>-->
+        <!--        </ul>-->
+        <section class="article">
+            <!--            <h3>Resultats</h3>-->
+            <article class="cartes" th:each="article : ${parCategorie}">
+
+                <div class="image">
+                    <img th:src="@{/image/placeholder.png}" alt="Image" onerror="this.style.display='none'">
+                    <span class="no-img-text">Image Article</span>
+                </div>
+
+                <div class="carte">
+                    <h3 th:text="${article.nomArticle}">Nom Article</h3>
+
+                    <!--                    POUR TESTER RENDU-->
+                    <h4 th:text="${article.description}">Description</h4>
+                    <h5 th:text="${article.categorie.libelle}">Nom Article</h5>
+
+
+                    <!--                    <p class="cate" th:text="${article.categorie.libelle}">Catégorie</p>-->
+
+                    <p>Fin le : <span th:text="${article.dateFinEnchere}">Date</span></p>
+
+                    <p>
+                        Prix actuel : <span th:text="${montantEnchere}">0</span> points
+                    </p>
+
+                    <p >
+                        Vendeur : <strong th:text="${article.utilisateur.pseudo}">Pseudo</strong>
+                    </p>
+
+                    <form th:action="@{/article/details}" method="get">
+                        <input type="hidden" name="id" th:value="${article.id_article}" />
+                        <button type="submit">Details de l'article</button>
+                    </form>
+                </div>
+            </article>
+            <section class="article">
+                <!--                    <h3>Resultats</h3>-->
+                <article class="cartes" th:each="article : ${parNom}">
+
+                    <div class="image">
+                        <img th:src="@{/image/placeholder.png}" alt="Image" onerror="this.style.display='none'">
+                        <span class="no-img-text">Image Article</span>
+                    </div>
+
+                    <div class="carte">
+                        <h3 th:text="${article.nomArticle}">Nom Article</h3>
+
+                        <!--                    <p class="cate" th:text="${article.categorie.libelle}">Catégorie</p>-->
+
+                        <p>Fin le : <span th:text="${article.dateFinEnchere}">Date</span></p>
+
+                        <p>
+                            Prix actuel : <span th:text="${montantEnchere}">0</span> points
+                        </p>
+
+                        <p >
+                            Vendeur : <strong th:text="${article.utilisateur.pseudo}">Pseudo</strong>
+                        </p>
+
+                        <form th:action="@{/article/details}" method="get">
+                            <input type="hidden" name="id" th:value="${article.id_article}" />
+                            <button type="submit">Details de l'article</button>
+                        </form>
+                    </div>
+                </article>
+
+            </section>
+
+            <!--CA NE FONCTIONNE PAS!!!POURTANT LE REQUETE SQL EST OK-->
+            </div>
+
+</main>

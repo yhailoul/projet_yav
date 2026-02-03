@@ -9,13 +9,15 @@ public interface ArticleVenduRepository {
     //    je sais pas si y'a besoin d'avoir une liste d'articles
     List<ArticleVendu> voirArticleVendu ();
 
+    //L'UTILISATEUR PEUT VOIR SES VENTE EN COURS/FUTURES ET PASSEE
+    public List<ArticleVendu> mesVentePassee(long id);
+    public List<ArticleVendu> mesArticlesVendusCours(long id);
+    public List<ArticleVendu> mesVenteFuture(long id);
+
     //l'utilisateur cherche pour annuler vente?
     ArticleVendu chercherArticleVendu(long id);
 
-    //je suis pas sûre si on doit chercher un article ou une enchère
-    ArticleVendu chercherArticleVenduNom(String nomArticle);
-
-    List<ArticleVendu> chercherArticleVenduNom();
+    List<ArticleVendu> chercherArticleVenduNom(String nomArticle);
 
 
     List<ArticleVendu> chercherArticleVenduCategorie(Integer id_categorie);

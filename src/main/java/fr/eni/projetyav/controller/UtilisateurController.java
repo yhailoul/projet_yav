@@ -1,6 +1,8 @@
 package fr.eni.projetyav.controller;
 
+import fr.eni.projetyav.bll.ArticleVenduManager;
 import fr.eni.projetyav.bll.UtilisateurService;
+import fr.eni.projetyav.bo.ArticleVendu;
 import fr.eni.projetyav.bo.Utilisateur;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
@@ -11,14 +13,18 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/utilisateur")
 public class UtilisateurController {
 
     private final UtilisateurService userService;
+    private final ArticleVenduManager articleVenduManager;
 
-    public UtilisateurController(UtilisateurService userService) {
+    public UtilisateurController(UtilisateurService userService, ArticleVenduManager articleVenduManager) {
         this.userService = userService;
+        this.articleVenduManager = articleVenduManager;
     }
 
     // Méthode utilitaire pour récupérer l'utilisateur connecté
@@ -165,4 +171,13 @@ public class UtilisateurController {
         redirectAttributes.addFlashAttribute("success", "Utilisateur supprimé définitivement !");
         return "redirect:/utilisateur/allUsers";
     }
+
+    @GetMapping("/mesVente")
+    public String voirMesVentes(@RequestParam("id") long id, Model model) {
+            List<ArticleVendu> mesVentesPassee = articleVenduManager.mesVentePassee(id);
+            model.addAttribute("mesVentesPassee", mesVentesPassee);
+
+            return "view_user_vente";
+        }
+
 }

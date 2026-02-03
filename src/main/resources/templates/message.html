@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Multilang Demo</title>
+</head>
+<body>
+
+<h1>Exemple d'internationalisation</h1>
+
+<p th:text="#{data.message}">Message par défaut</p>
+
+<p>
+    <a href="/message?lang=fr">FR</a> |
+    <a href="/message?lang=en">EN</a>
+</p>
+
+</body>
+</html>

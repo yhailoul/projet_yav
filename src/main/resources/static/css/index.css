@@ -50,3 +50,6 @@
     color: #ff2a2a;
     margin: 0;
 }
+.hidden{
+    display: none;
+}

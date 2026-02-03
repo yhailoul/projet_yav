@@ -15,9 +15,18 @@ public interface ArticleVenduManager {
     //l'utilisateur cherche pour annuler vente?
     ArticleVendu chercherArticleVendu(long id);
 
+    //L'UTILISATEUR PEUT VOIR SES VENTE PASSEES, EN COURS ET FUTURES
+    public List<ArticleVendu> mesVentePassee(long id);
+    public List<ArticleVendu> mesArticlesVendusCours(long id);
+    public List<ArticleVendu> mesVenteFuture(long id);
+
+
 //    //je suis pas sûre si on doit chercher un article ou une enchère
-    public List<ArticleVendu> chercherArticleVenduNom();
+    List <ArticleVendu> chercherArticleVenduNom(String nomArticle);
+
     public List<ArticleVendu> chercherArticleVenduCategorie(Integer id_categorie);
+
+
 
     public List<ArticleVendu> chercherVenteEnCours();
 
