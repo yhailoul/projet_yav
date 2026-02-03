@@ -1,7 +1,6 @@
 package fr.eni.projetyav.config;
 
 import fr.eni.projetyav.bo.Utilisateur;
-import fr.eni.projetyav.dal.UtilisateurRepository;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.GrantedAuthority;
@@ -9,10 +8,11 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -25,7 +25,6 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-
         try {
             // 1. Récupérer l'utilisateur depuis la table USERS
             String sqlUser = "SELECT pseudo, password, actif FROM USERS WHERE pseudo = ?";
@@ -44,20 +43,23 @@ public class CustomUserDetailsService implements UserDetailsService {
 
             for (Map<String, Object> roleMap : rolesResult) {
                 String role = (String) roleMap.get("administrateur");
-                // Assurez-vous que le rôle a le préfixe "ROLE_"
-                if (!role.startsWith("ROLE_")) {
-                    role = "ROLE_" + role;
+                // Vérifier et ajouter le préfixe ROLE_ si nécessaire
+                String roleName = role.toUpperCase();
+                if (!roleName.startsWith("ROLE_")) {
+                    roleName = "ROLE_" + roleName;
                 }
-                authorities.add(new SimpleGrantedAuthority(role));
+                authorities.add(new SimpleGrantedAuthority(roleName));
             }
 
-            // Si aucun rôle n'est trouvé, ajoutez ROLE_USER par défaut
+            // Si aucun rôle n'est trouvé, ROLE_USER par défaut
             if (authorities.isEmpty()) {
-                authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
+                // Logique pour attribuer automatiquement le rôle ADMIN
+                if (estUtilisateurAdmin(pseudo)) {
+                    authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
+                } else {
+                    authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
+                }
             }
-            //Si aucun rôle n'est trouvé, on donne automatiquement à vanina, almo et yamine le rôle d'admin
-
-            // 4. Créer l'objet Utilisateur pour CustomUserDetails
             Utilisateur utilisateur = new Utilisateur();
             utilisateur.setPseudo(pseudo);
             utilisateur.setPassword(password);
@@ -70,5 +72,11 @@ public class CustomUserDetailsService implements UserDetailsService {
         } catch (Exception e) {
             throw new UsernameNotFoundException("Erreur lors de la recherche de l'utilisateur: " + e.getMessage());
         }
+    }
+
+    private boolean estUtilisateurAdmin(String pseudo) {
+        // Liste des utilisateurs qui doivent avoir le rôle ADMIN par défaut
+        List<String> adminUsers = List.of("vanina", "almo", "yamine");
+        return adminUsers.contains(pseudo.toLowerCase());
     }
 }

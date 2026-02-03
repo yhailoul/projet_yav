@@ -37,12 +37,12 @@ public class SecurityConfiguration {
 //    UserDetailsManager userDetailsManager(DataSource dataSource) {
 //        JdbcUserDetailsManager jdbc = new JdbcUserDetailsManager(dataSource);
 //
-////        //détermine quelle information utiliser pour la connexion
-////        //requête à utiliser pour l'utilisateur
-////        jdbc.setUsersByUsernameQuery("select pseudo, password, actif from USERS where pseudo = ?");
-////
-////        //requête utiliser pour le role
-////        jdbc.setAuthoritiesByUsernameQuery("select pseudo, administrateur from ROLES where pseudo = ?");
+    ////        //détermine quelle information utiliser pour la connexion
+    ////        //requête à utiliser pour l'utilisateur
+    ////        jdbc.setUsersByUsernameQuery("select pseudo, password, actif from USERS where pseudo = ?");
+    ////
+    ////        //requête utiliser pour le role
+    ////        jdbc.setAuthoritiesByUsernameQuery("select pseudo, administrateur from ROLES where pseudo = ?");
 //
 //        return jdbc;
 //    }
@@ -59,7 +59,7 @@ public class SecurityConfiguration {
                             /* les changements sont ici le reste ne changent pas, car il n'y a pas de raison
                              *********************************************    */
                             //utilisateurs (ajouter l'élimination permanente des utilisateurs pour l'admin
-                    .requestMatchers(HttpMethod.GET, "/utilisateur/profil").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.GET, "/utilisateur/profil").hasAnyRole("USER","ADMIN")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/modificationProfil").hasAnyRole("USER","ADMIN")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/delete").hasRole("USER")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers").hasRole("ADMIN")
@@ -124,8 +124,4 @@ public class SecurityConfiguration {
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
-
-
-
 }
-

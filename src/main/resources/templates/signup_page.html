@@ -7,65 +7,85 @@
     <title>Creation de compte</title>
     <link rel="stylesheet" th:href="@{/css/inscription.css}">
 </head>
-
-
 <main>
-    <form th:action="@{/utilisateur/register}" method="post" th:object="${user}">
-        <div>
-            <label for="idPseudo">Pseudo :</label>
-            <input type="text" id="idPseudo" th:field="*{pseudo}" required autofocus>
-        </div>
+    <div>
+        <h1 style="text-align: center; margin-bottom: 1px; text-transform: uppercase">Inscription</h1>
+    </div>
+    <section class="section-signe_up">
+        <div class="container-sign-up">
+            <div class="row-signe-up">
+                <div class="col-md-8">
+                    <img src="/image/Auction-rafiki.png"
+                         class="img-fluid" alt="image_bootstrap">
+                </div>
+                <div class="col-md-7">
+                    <form class="form-inscription" th:action="@{/utilisateur/register}" method="post" th:object="${user}">
+                        <div>
+                            <label for="idNom">Nom</label>
+                            <input type="text" id="idNom" th:field="*{nom}" required autofocus>
+                        </div>
+                        <div>
+                            <label for="idPrenom">Prénom</label>
+                            <input type="text" id="idPrenom" th:field="*{prenom}" required>
+                        </div>
 
-        <div>
-            <label for="idNom">Nom :</label>
-            <input type="text" id="idNom" th:field="*{nom}" required>
-        </div>
+                        <div>
+                            <label for="idPseudo">Pseudo</label>
+                            <input type="text" id="idPseudo" th:field="*{pseudo}">
+                        </div>
 
-        <div>
-            <label for="idPrenom">Prénom :</label>
-            <input type="text" id="idPrenom" th:field="*{prenom}" required>
-        </div>
+                        <div>
+                            <label for="idEmail">Email</label>
+                            <input type="email" id="idEmail" th:field="*{email}" required>
+                        </div>
 
-        <div>
-            <label for="idEmail">Email :</label>
-            <input type="email" id="idEmail" th:field="*{email}" required>
-        </div>
 
-        <div>
-            <label for="idTel">Téléphone :</label>
-            <input type="text" id="idTel" th:field="*{telephone}" required>
-        </div>
+                        <div>
+                            <label for="idTel">Téléphone</label>
+                            <input type="text" id="idTel" th:field="*{telephone}" required>
+                        </div>
 
-        <div>
-            <label for="idRue">Rue :</label>
-            <input type="text" id="idRue" th:field="*{rue}" required>
-        </div>
+                        <div>
+                            <label for="idRue">Rue</label>
+                            <input type="text" id="idRue" th:field="*{rue}" required>
+                        </div>
 
-        <div>
-            <label for="idCP">Code Postal :</label>
-            <input type="number" id="idCP" th:field="*{codePostal}" required>
-        </div>
+                        <div>
+                            <label for="idCP">Code Postal</label>
+                            <input type="number" id="idCP" th:field="*{codePostal}" required>
+                        </div>
 
-        <div>
-            <label for="idVille">Ville :</label>
-            <input type="text" id="idVille" th:field="*{ville}" required>
-        </div>
+                        <div>
+                            <label for="idVille">Ville</label>
+                            <input type="text" id="idVille" th:field="*{ville}" required>
+                        </div>
 
-        <div>
-            <label for="idMdp">Mot de passe :</label>
-            <input type="password" id="idMdp" th:field="*{password}" required>
-        </div>
+                        <div>
+                            <label class="largeur" for="idMdp">Mot de passe</label>
+                            <input type="password" id="idMdp" required>
+                            <p>Au minimum un Lettre, un chiffre, un caractère </p>
+                        </div>
+<!--                        <div>-->
+<!--                            <span>Faible</span>-->
+<!--                            <span >Moyen</span>-->
+<!--                            <span>Fort</span>-->
+<!--                        </div>-->
 
-        <div>
-            <label for="idConfirme">Confirmer le mot de passe :</label>
-            <input type="password" id="idConfirme" required>
-        </div>
+                        <div>
+                            <label class="largeur" for="idConfirme">Confirmation</label>
+                            <input type="password" id="idConfirme" required>
+                        </div>
 
-        <div >
-            <button type="submit">Créer</button>
-            <button type="reset">Annuler</button>
+                        <div th:if="${#messages}" class="alert alert-success">
+                            <span th:text="${#messages}"></span>
+                            <button class="btn_inscription" type="submit">Créer</button>
+                            <a href="/login">Déjà inscrit ?</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-    </form>
+    </section>
 </main>
 
 </html>

@@ -19,9 +19,9 @@ public interface UtilisateurService {
     // champs qu'on peut modifier: pseudo nom prenom email telephone rue code postal ville
     public void modificationProfil(Utilisateur utilisateur);
 
-    boolean emailUtilisee(String email);
+//    boolean emailUtilisee(String email);
 
-    boolean utilisateurExiste(String pseudo);
+//    boolean utilisateurExiste(String pseudo);
 
     public Utilisateur getUserById(long id);
     boolean verifierMotDePasse(String pseudo, String mdp);
@@ -36,4 +36,6 @@ public interface UtilisateurService {
     void permanentDeleteUser(long id);
 
     List<Utilisateur> voirTousUtilisateurs();
+
+    Utilisateur trouverParPseudo(String pseudo);
 }
