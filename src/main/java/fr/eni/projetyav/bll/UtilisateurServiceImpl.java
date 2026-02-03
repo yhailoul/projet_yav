@@ -46,9 +46,10 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
     @Override
     public void insertionProfilDansBDD(Utilisateur utilisateur){
-        Utilisateur user = new Utilisateur();
+        if(utilisateurRepository.isPseudoUnique(utilisateur.getPseudo())){throw new IllegalArgumentException("ce pseudo existe déjà");}
+        if(utilisateurRepository.isEmailUnique(utilisateur.getEmail())){throw new IllegalArgumentException("cette mail est déjà utilisée");}
            String hashPassword= passwordEncoder.encode(utilisateur.getPassword());
-           user.setPassword(hashPassword);
+           utilisateur.setPassword(hashPassword);
            this.utilisateurRepository.creerCompte(utilisateur);
     }
 

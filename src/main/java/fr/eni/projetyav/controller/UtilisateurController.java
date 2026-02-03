@@ -37,15 +37,19 @@ public class UtilisateurController  {
     @PostMapping("/utilisateur/register")
     public String signUpUser (@ModelAttribute("utilisateur") Utilisateur user, Model model){
 
-        if(userService.utilisateurExiste(user.getPseudo())){
-            model.addAttribute("errorPseudo", "ce pseudo est déjà utilisé");
-            return "signup_page";
+        try {
+            if(userService.utilisateurExiste(user.getPseudo())){
+                model.addAttribute("errorPseudo", "ce pseudo est déjà utilisé");
+                return "signup_page";
+            }
+            if(userService.emailUtilisee(user.getEmail())) {
+                model.addAttribute("errorEmail", "cette adresse mail a déjà été utilisée");
+                return "signup_page";
+            }
+            this.userService.insertionProfilDansBDD(user);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
         }
-        if(userService.emailUtilisee(user.getEmail())) {
-            model.addAttribute("errorEmail", "cette adresse mail a déjà été utilisée");
-            return "signup_page";
-        }
-        this.userService.insertionProfilDansBDD(user);
         return "index";
     }
 
