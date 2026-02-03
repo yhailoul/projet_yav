@@ -20,7 +20,9 @@ class ProjetYavApplicationTests {
 
     @Test
     void testCreateUser () {
-        Utilisateur user = new Utilisateur("pseudo123","nom","prenom","email@email.fr",0707070707,"123, rue mdr",35000,"rennes","mdpMDPM1D2P3",0,"ROLE_EMPLOYE",false);
+        Utilisateur user = new Utilisateur("pseudo","nom","prenom",
+                "email3@email.fr",0707070707,"123, rue mdr",35000,
+                "rennes","123",0,"ROLE_USER",true);
         utilisateurService.insertionProfilDansBDD(user);
     }
     @Test

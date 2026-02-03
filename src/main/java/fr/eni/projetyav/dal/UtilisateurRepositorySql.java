@@ -47,7 +47,8 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
 //        }
 
         // Insertion dans la table utilisateur
-        String sqlUtilisateur = "INSERT INTO utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :password, :credit, :administrateur, :actif)";
+        String sqlUtilisateur = "INSERT INTO utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) " +
+                "VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :mot_de_passe, :credit, :administrateur, :actif)";
 
         GeneratedKeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -71,25 +72,6 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         if (keyHolder.getKey() != null) {
             utilisateur.setId_utilisateur(keyHolder.getKey().longValue());
         }
-
-        // 2. Insertion dans la table USERS (pour Spring Security)
-        String sqlUsers = "INSERT INTO USERS (pseudo, password, actif) VALUES (:pseudo, :password, :actif)";
-
-        MapSqlParameterSource paramsUsers = new MapSqlParameterSource()
-                .addValue("pseudo", utilisateur.getPseudo())
-                .addValue("password", utilisateur.getPassword()) // Utiliser le même hash
-                .addValue("actif", utilisateur.isActif());
-
-        namedParameterJdbcTemplate.update(sqlUsers, paramsUsers);
-
-        // 3. Insertion dans la table ROLES
-        String sqlRoles = "INSERT INTO ROLES (pseudo, administrateur) VALUES (:pseudo, :role)";
-
-        MapSqlParameterSource paramsRoles = new MapSqlParameterSource()
-                .addValue("pseudo", utilisateur.getPseudo())
-                .addValue("role", "ROLE_EMPLOYE");
-
-        namedParameterJdbcTemplate.update(sqlRoles, paramsRoles);
     }
 
 
@@ -136,7 +118,7 @@ public Utilisateur findById(long id_utilisateur) {
 
     @Override
     public Utilisateur miseAJourDuCompte(Utilisateur profilUtilisateur) {
-        String sql = "update utilisateur  set pseudo=:pseudo, nom=:nom,prenom=:prenom, email=:email, telephone=:telephone,rue=:rue, code_postal=:codePostal,ville=:ville, mot_de_passe=:password where id_utilisateur = :id_utilisateur";
+        String sql = "update utilisateur  set pseudo=:pseudo, nom=:nom,prenom=:prenom, email=:email, telephone=:telephone,rue=:rue, code_postal=:codePostal,ville=:ville where id_utilisateur = :id_utilisateur";
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(profilUtilisateur);
         int result = namedParameterJdbcTemplate.update(sql, map);
         return findById(result);

@@ -21,6 +21,10 @@
                 </div>
                 <div class="col-md-7">
                     <form th:action="@{/login}" method="post">
+                        <div th:if="${param.error}">
+                            Invalid username and password.</div>
+                        <div th:if="${param.logout}">
+                            You have been logged out.</div>
                         <!--  input identifiant -->
                         <div class="form-outline">
                             <input type="text" id="idIdentifiant" class="identifiant" name="username" />
@@ -42,7 +46,7 @@
                             </div>
                         </div>
                         <!-- button submit -->
-                        <button type="submit" class="btn_connexion"><a  th:href="@{/}" style="color: white">Connexion</a></button>
+                        <button type="submit" class="btn_connexion">Connexion</button>
                     </form>
                 </div>
             </div>

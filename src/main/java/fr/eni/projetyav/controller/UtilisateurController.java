@@ -2,9 +2,9 @@ package fr.eni.projetyav.controller;
 
 import fr.eni.projetyav.bll.UtilisateurService;
 import fr.eni.projetyav.bo.Utilisateur;
-import fr.eni.projetyav.config.CustomUserDetails;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -28,28 +28,43 @@ public class UtilisateurController {
         }
 
         // Récupère le CustomUserDetails de Spring Security
-        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         // Retourne l'objet Utilisateur
         assert userDetails != null;
-        return userDetails.getUtilisateur();
+
+        return null;
+                //TODO
+     //   return getUserByUserName userDetails.getUsername();
     }
 
     // Inscription de l'utilisateur
     @GetMapping("/inscription")
     public String newUser(Model model) {
-        model.addAttribute("user", new Utilisateur());
+
+        Utilisateur user = new Utilisateur();
+        user.setPseudo("pseu");
+        user.setEmail("test@test.com");
+        user.setTelephone(606060606);
+        user.setVille("rennes");
+        user.setRue("paris");
+        user.setCodePostal(56000);
+        user.setNom("nom");
+        user.setPrenom("prenom");
+
+
+        model.addAttribute("user", user);
         return "signup_page";
     }
 
     @PostMapping("/register")
-    public String signUpUser(@Valid @ModelAttribute("user") Utilisateur user,
-                             BindingResult bindingResult,
+    public String signUpUser(/*@Valid*/ @ModelAttribute("user") Utilisateur user,
+                             /*BindingResult bindingResult,*/
                              Model model) {
-        if (bindingResult.hasErrors()) {
+        /*if (bindingResult.hasErrors()) {
             return "signup_page";
-        }
-        model.addAttribute("utilisateur",user);
-            this.userService.insertionProfilDansBDD(user);
+        }*/
+
+        this.userService.insertionProfilDansBDD(user);
 
 
         return "redirect:/";
