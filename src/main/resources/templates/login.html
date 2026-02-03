@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
-						content= ~{::main} )}">
+						content= ~{::main} )}" lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Se connecter</title>
@@ -10,36 +10,44 @@
 <body>
 <main>
     <div>
-        <h1>Se connecter</h1>
-
-        <form th:action="@{/login}" method="post">
-
-            <div>
-                <label for="idIdentifiant">Identifiant</label>
-                <input type="text" id="idIdentifiant" placeholder="Entrez votre pseudo" required autofocus>
-            </div>
-
-            <div>
-                <label for="idMdp">Mot de passe*</label>
-                <input type="password" id="idMdp" placeholder="Entrez votre mot de passe" required>
-            </div>
-
-            <div>
-                <label for="idRappel">Se souvenir de moi</label> <input type="checkbox" id="idRappel" name="remember-me">
-            </div>
-
-            <div>
-               <button type="submit">Connexion</button>
-            </div>
-        </form>
-        <div>
-            <p>Pas encore de compte ? </p>
-            <button type="button">
-                <a th:href="@{/utilisateur/inscription}" >Créer un compte</a>
-            </button>
-
-        </div>
+        <h1 style="text-align: center">Se connecter</h1>
     </div>
+    <section class="vh-100">
+        <div class="container-login">
+            <div class="row">
+                <div class="col-md-8">
+                    <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.svg"
+                         class="img-fluid" alt="image_bootstrap">
+                </div>
+                <div class="col-md-7">
+                    <form th:action="@{/login}" method="post">
+                        <!--  input identifiant -->
+                        <div class="form-outline">
+                            <input type="email" id="idIdentifiant" class="identifiant" />
+                            <label class="form-label" for="idIdentifiant">Identifiant</label>
+                        </div>
+
+                        <!-- input mot de pass-->
+                        <div class="form-outline">
+                            <input type="password" id="idMdp" class="identifiant" />
+                            <label class="form-label" for="idMdp">Mot de passe</label>
+                        </div>
+
+                        <div class="mdp">
+                            <a href="#">Mot de passe oublié?</a>
+                            <!-- Checkbox -->
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="idRappel" checked />
+                                <label class="form-check-label" for="idRappel"> Se souvenir de moi </label>
+                            </div>
+                        </div>
+                        <!-- button submit -->
+                        <button type="submit" class="btn_connexion">Connexion</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 </body>
