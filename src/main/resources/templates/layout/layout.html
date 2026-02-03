@@ -46,14 +46,30 @@
 <main th:replace="${content}">
 
 </main>
-<footer class="footer-nav">
-    <ul>
-        <div>
-            <li><a href="#">Mentions légales</a></li>
-            <li><a href="#">Contact</a></li>
-            <li><a href="#" >À propos</a></li>
+    <footer class="footer">
+        <div class="footer-nav">
+            <h4>Accéss Rapide</h4>
+            <p><a th:href="@{/}">Accueil</a></p>
+            <p><a th:href="@{/article/add}">Vendre</a></p>
+            <p><a th:href="@{/acheter}">Acheter</a></p>
+            <p><a th:href="@{/categorie}">Categories</a></p>
         </div>
-    </ul>
-</footer>
+
+        <div class="footer-nav" >
+            <h4>Informations</h4>
+            <p><a href="#">Mentions légales</a></p>
+            <p><a href="#">Contact</a></p>
+            <p><a href="#">À propos</a></p>
+            <p><a href="#">Politique de confidentialité</a></p>
+            <p><a href="#">Conditions d'utilisation</a></p>
+        </div>
+
+        <div class="footer-contact">
+            <h4>Contact</h4>
+            <p><a href="mailto:contac@yav-encheres.fr">contact@yav-encheres.fr </a> </p>
+            <p>01 23 45 67 89</p>
+            <p>5 Rue des Enchères, 35000 Rennes</p>
+        </div>
+    </footer>
 </body>
 </html>
