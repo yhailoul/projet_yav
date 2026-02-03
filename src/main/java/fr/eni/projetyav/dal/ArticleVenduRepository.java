@@ -17,6 +17,9 @@ public interface ArticleVenduRepository {
 
     List<ArticleVendu> chercherArticleVenduNom();
 
+
+    List<ArticleVendu> chercherArticleVenduCategorie(Integer id_categorie);
+
     List<ArticleVendu> chercherVenteEnCours();
 
 

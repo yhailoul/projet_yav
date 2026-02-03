@@ -15,15 +15,28 @@
 
     <h3>Filtres:</h3>
     <section>
-        <form class="form">
+        <form th:action="@{/article}" method="get">
             <label for="id_categorie">Catégorie</label>
-            <select id="id_categorie" >
+            <select id="id_categorie"  name="id_categorie" >
                 <option value="">Toutes</option>
                 <option th:each="item:${listeCategorie}"
                         th:text="${item.libelle}"
                         th:value="${item.id_categorie}">
                 </option>
             </select>
+
+            <button type="submit" class="btn-search">Rechercher</button>
+        </form>
+        <h3>Resultats</h3>
+
+        <ul>
+            <li th:each="article : ${parCategorie}">
+                <span th:text="${article.nomArticle}"></span>
+                <span th:text="${article.prixVente}"></span>
+                <span th:text="${article.categorie.libelle}"></span>
+                <span th:text="${article.utilisateur.pseudo}"></span>
+            </li>
+        </ul>
             <div>
             <form th:action="@{/article}" method="get">
 
@@ -34,7 +47,7 @@
             <button type="submit" class="btn-search">Rechercher</button>
         </form>
             <h3>Resultats</h3>
-        <p>Nombre d'articles : <span th:text="${parNom != null} ? ${#lists.size(articleParNom)} : 0"></span></p>
+
         <ul>
             <li th:each="article : ${parNom}">
                 <span th:text="${article.nomArticle}"></span>

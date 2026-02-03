@@ -35,9 +35,16 @@ public class ArticleVenduManagerImpl implements ArticleVenduManager{
 
     @Override
     public List <ArticleVendu> chercherArticleVenduNom() {
-        List<ArticleVendu> articleParNom=
+        List<ArticleVendu> parNom=
                 articleVenduRepository.chercherArticleVenduNom();
-        return articleParNom;
+        return parNom;
+    }
+
+    @Override
+    public List<ArticleVendu> chercherArticleVenduCategorie(Integer id_categorie) {
+        List<ArticleVendu> parCategorie=
+                articleVenduRepository.chercherArticleVenduNom();
+        return parCategorie;
     }
 
 

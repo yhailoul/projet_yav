@@ -12,7 +12,9 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Repository
 
@@ -115,6 +117,41 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
 
     }
 
+    @Override
+    public List<ArticleVendu> chercherArticleVenduCategorie(Integer id_categorie) {
+        String sql = """
+                  SELECT
+                             a.id_article,
+                         e.id_enchere,
+                         a.nom_article,
+                         a.description,
+                         a.date_debut_encheres,
+                         a.date_fin_enchere,
+                         u.id_utilisateur,
+                         u.pseudo,
+                         c.id_categorie,
+                         c.libelle,
+                         a.mise_a_prix,
+                         a.prix_vente,
+                         a.etat_vente
+                             FROM article_vendu a
+                             LEFT JOIN enchere e ON e.id_article =
+                a.id_article
+             LEFT JOIN utilisateur u ON a.
+                id_utilisateur = u.id_utilisateur
+             JOIN
+                categorie c ON a.id_categorie = c.id_categorie
+             WHERE a.id_categorie =:id_categorie;
+                """;
+
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("id_categorie", id_categorie);
+
+        return namedParameterJdbcTemplate.query(sql, params, new ArticleVenduRowMapper());
+
+
+    }
     public ArticleVendu chercherArticleVenduParUtilisateur(long id){
 //        String sql =select * from article_vendu WHERE id_utilisateur
     return null;
