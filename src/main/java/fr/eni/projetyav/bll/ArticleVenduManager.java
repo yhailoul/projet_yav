@@ -17,6 +17,7 @@ public interface ArticleVenduManager {
 
 //    //je suis pas sûre si on doit chercher un article ou une enchère
     public List<ArticleVendu> chercherArticleVenduNom();
+    public List<ArticleVendu> chercherArticleVenduCategorie(Integer id_categorie);
 
     public List<ArticleVendu> chercherVenteEnCours();
 
