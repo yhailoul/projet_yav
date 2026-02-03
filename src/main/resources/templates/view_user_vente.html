@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/layout :: frag-layout
+						(title= ~{:: title},
+						content= ~{::main} )}">
+<ul>
+        <li th:each="article : ${mesVentesPassee}">
+            <span th:text="${nomArticle}"></span>
+            <span th:text="${prixVente}"></span>
+            <span th:text="${categorie.libelle}"></span>
+        </li>
+        </ul>
