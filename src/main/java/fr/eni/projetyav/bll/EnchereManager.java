@@ -9,7 +9,7 @@ public interface EnchereManager {
 
 //    //JE LAISSE TOUT EN COMMENTAIRE, JE COMMENCE FINALLY PAR LA DAL
 ////    //l'utilisateur connecté ou pas y a accès
-    List<Enchere>  voirToutesLesEncheres();
+//    List<Enchere>  voirToutesLesEncheres();
 
     void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere);
 
@@ -24,6 +24,6 @@ public interface EnchereManager {
     //ou annulerVente? le nom du diagramme etat vente
     void supprimerEnchere(long id);
 
-
-    List<Enchere> listeEncheresEnCours();
+//
+//    List<Enchere> listeEncheresEnCours();
 }

@@ -15,6 +15,10 @@ public interface ArticleVenduRepository {
     //je suis pas sûre si on doit chercher un article ou une enchère
     ArticleVendu chercherArticleVenduNom(String nomArticle);
 
+    List<ArticleVendu> chercherArticleVenduNom();
+
+    List<ArticleVendu> chercherVenteEnCours();
+
 
     //la date ne doit pas être antérieure à la date du jour
     //je ne sais pas si on doit ajouter un article + une enchere
