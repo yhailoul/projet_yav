@@ -9,6 +9,11 @@ public interface ArticleVenduRepository {
     //    je sais pas si y'a besoin d'avoir une liste d'articles
     List<ArticleVendu> voirArticleVendu ();
 
+    //L'UTILISATEUR PEUT VOIR SES VENTE EN COURS/FUTURES ET PASSEE
+    public List<ArticleVendu> mesVentePassee(long id);
+    public List<ArticleVendu> mesArticlesVendusCours(long id);
+    public List<ArticleVendu> mesVenteFuture(long id);
+
     //l'utilisateur cherche pour annuler vente?
     ArticleVendu chercherArticleVendu(long id);
 

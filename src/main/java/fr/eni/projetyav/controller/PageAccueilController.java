@@ -59,7 +59,7 @@ public class PageAccueilController {
         // Filtre par nom
         List<ArticleVendu> parNom = new ArrayList<>();
         if(nomArticle != null && !nomArticle.isEmpty()) {
-            parNom = articleVenduManager.chercherArticleVenduNom(nomArticle); // ✅ passer le param
+            parNom = articleVenduManager.chercherArticleVenduNom(nomArticle);
         }
         model.addAttribute("parNom", parNom);
 
