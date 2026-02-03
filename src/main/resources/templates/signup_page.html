@@ -59,23 +59,37 @@
                             <label for="idVille">Ville</label>
                             <input type="text" id="idVille" th:field="*{ville}" required>
                         </div>
-
                         <div>
-                            <label class="largeur" for="idMdp">Mot de passe</label>
-                            <input type="password" id="idMdp" required>
+                            <div class="mdpContainer">
+                                <label class="largeur" for="idMdp">Mot de passe</label>
+                                <input type="password" id="idMdp" required>
+<!--                                <div class="password-icon">-->
+<!--                                    <i data-feather="eye"></i>-->
+<!--                                    <i data-feather="eye-off"></i>-->
+<!--                                </div>-->
+                                <button type="button" class="mdp" onclick="motDePass('idMdp', this)">
+                                    <img src="/image/cacher.png" alt="oeil-ouvert" class="oeil-cacher">
+                                    <img src="/image/afficher.png" alt="oeil_fermé" class="oeil-afficher">
+                                </button>
+                            </div>
                             <p>Au minimum un Lettre, un chiffre, un caractère </p>
                         </div>
-<!--                        <div>-->
-<!--                            <span>Faible</span>-->
-<!--                            <span >Moyen</span>-->
-<!--                            <span>Fort</span>-->
-<!--                        </div>-->
 
                         <div>
-                            <label class="largeur" for="idConfirme">Confirmation</label>
-                            <input type="password" id="idConfirme" required>
-                        </div>
+                            <div>
+                                <label class="largeur" for="idConfirme">Confirmation</label>
+                                <input type="password" id="idConfirme" required>
+<!--                                <div class="password-icon">-->
+<!--                                    <i data-feather="eye"></i>-->
+<!--                                    <i data-feather="eye-off"></i>-->
+<!--                                </div>-->
+                                <button type="button" class="mdp" onclick="motDePass('idConfirme', this)">
+                                    <img src="/image/cacher.png" alt="oeil-ouvert" class="oeil-cacher">
+                                    <img src="/image/afficher.png" alt="oeil-fermé" class="oeil-afficher">
 
+                                </button>
+                            </div>
+                        </div>
                         <div th:if="${#messages}" class="alert alert-success">
                             <span th:text="${#messages}"></span>
                             <button class="btn_inscription" type="submit">Créer</button>
