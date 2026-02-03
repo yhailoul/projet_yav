@@ -4,6 +4,7 @@ import fr.eni.projetyav.bo.ArticleVendu;
 import fr.eni.projetyav.dal.ArticleVenduRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -56,5 +57,15 @@ public class ArticleVenduManagerImpl implements ArticleVenduManager{
     public void supprimerArticleVendu(long id) {
         this.articleVenduRepository.supprimerArticleVendu(id);
 
+    }
+
+    @Override
+    public void verifierDates(LocalDateTime debut, LocalDateTime fin){
+        if(fin.isBefore(debut) || fin.isEqual(debut)){
+            throw new IllegalArgumentException(
+                    "La date de fin doit être ultérieure à la date de début"
+            );
+
+        }
     }
 }

@@ -2,6 +2,7 @@ package fr.eni.projetyav.bll;
 
 import fr.eni.projetyav.bo.ArticleVendu;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface ArticleVenduManager {
@@ -28,5 +29,5 @@ public interface ArticleVenduManager {
     void supprimerArticleVendu(long id);
 
 
-
+    void verifierDates(LocalDateTime debut, LocalDateTime fin);
 }

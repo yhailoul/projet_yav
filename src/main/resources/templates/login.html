@@ -23,7 +23,7 @@
                     <form th:action="@{/login}" method="post">
                         <!--  input identifiant -->
                         <div class="form-outline">
-                            <input type="email" id="idIdentifiant" class="identifiant" />
+                            <input type="text" id="idIdentifiant" class="identifiant" />
                             <label class="form-label" for="idIdentifiant">Identifiant</label>
                         </div>
 
@@ -42,7 +42,7 @@
                             </div>
                         </div>
                         <!-- button submit -->
-                        <button type="submit" class="btn_connexion">Connexion</button>
+                        <button type="submit" class="btn_connexion"><a  th:href="@{/}" style="color: white">Connexion</a></button>
                     </form>
                 </div>
             </div>

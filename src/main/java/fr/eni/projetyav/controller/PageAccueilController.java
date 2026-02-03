@@ -59,8 +59,8 @@ public class PageAccueilController {
         System.out.println(listeArticle);
         model.addAttribute("listeArticle", listeArticle);
 
-        List<ArticleVendu> articleParNom= articleVenduManager.chercherArticleVenduNom();
-        model.addAttribute("articleParNom", articleParNom);
+        List<ArticleVendu> parNom= articleVenduManager.chercherArticleVenduNom();
+        model.addAttribute("parNom", parNom);
         if(listeArticle.isEmpty()) {
             System.out.println("La liste est vide !");
         }
