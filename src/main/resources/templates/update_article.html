@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/layout :: frag-layout
+						(title= ~{:: title},
+						content= ~{::main} )}">
+<title>Details de l'article</title>
+<main>
+    <!--  <section class="article-details">-->
+    <!--    <h1 th:text="${article.nomArticle}"></h1>-->
+
+    <!--    <div class="article-meta">-->
+    <!--      <p> Catégories : <span th:text="${article.categorie.libelle}">Cetegorie</p>-->
+    <!--      <p>Prix actuel: <span th:text="${montantEnchere}">0</span> points </p>-->
+    <!--      <p>Fin de l'enchère : <strong th:text="${article.utilisateur.pseudo}">Pseudo</strong></p>-->
+    <!--    </div>-->
+    <!--  </section>-->
+    <form th:action="@{/article/update}"
+          method="post"
+          th:object="${article}">
+        <ul class="flex-outer">
+            <input type="text" th:field="*{id_article}" hidden/>
+            <li>
+                <label for="idName">Nom</label>
+                <input id="idName" type="text" th:field="*{nomArticle}" />
+            </li>
+            <li>
+                <label for="idDescription">FirstName</label>
+                <input id="idDescription" type="text" data-th-field="*{description}" >
+            </li>
+            <li>
+                <label for="idDateDebut">Date début des enchères</label>
+                <input id="idDateDebut" type="text" data-th-field="*{dateDebutEnchere}" >
+            </li>
+            <li>
+                <label for="idDateFin">Date début des enchères</label>
+                <input id="idDateFin" type="date" data-th-field="*{dateFinEnchere}">
+            </li>
+            <li>
+                <!--      <td><a th:href="@{/barbie/update(id=${barbie.id})}">Mettre à jour</a></td>-->
+                <label for="idCategorie">Categories</label>
+                <select id="idCategorie" th:field="*{id_categorie}">
+                    <option th:each="item : ${listeCategorie}"
+                            th:text="${item?.libelle}"
+                            th:value="${item.id_categorie}"
+                            th:selected="${item.id_categorie == selectedTypeId}">
+                    </option>
+                </select>
+            </li>
+<!--                  <li>-->
+<!--                    <label for="idMontant">Nom</label>-->
+<!--                    <input id="idMontant" type="text" th:field="*{enchere.montantEnchere}" />-->
+<!--                  </li>-->
+
+           <li>
+
+            <button type="submit">Mise à jour</button>
+            </li>
+        </ul>
+    </form>
+</main>

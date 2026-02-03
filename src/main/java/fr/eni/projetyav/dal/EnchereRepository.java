@@ -10,9 +10,9 @@ import java.util.List;
 public interface EnchereRepository {
 
     //    //l'utilisateur connecté ou pas y a accès
-    List<Enchere> voirToutesLesEncheres();
+//    List<Enchere> voirToutesLesEncheres();
 
-    public List<Enchere> listeEncheresEnCours();
+//    public List<Enchere> listeEncheresEnCours();
 
     void proposerEnchere(long id_enchere, Utilisateur utilisateur, long montantEnchere);
 

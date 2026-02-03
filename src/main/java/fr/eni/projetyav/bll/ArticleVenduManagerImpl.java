@@ -22,13 +22,22 @@ public class ArticleVenduManagerImpl implements ArticleVenduManager{
 
     @Override
     public ArticleVendu chercherArticleVendu(long id) {
-        return this.chercherArticleVendu(id);
+        return  this.articleVenduRepository.chercherArticleVendu(id);
     }
 
-//    @Override
-//    public ArticleVendu chercherArticleVenduNom(String nomArticle) {
-//        return null;
-//    }
+    @Override
+    public List<ArticleVendu> chercherVenteEnCours() {
+        List<ArticleVendu> venteEnCours =
+                articleVenduRepository.chercherVenteEnCours();
+        return venteEnCours;
+    }
+
+    @Override
+    public List <ArticleVendu> chercherArticleVenduNom() {
+        List<ArticleVendu> articleParNom=
+                articleVenduRepository.chercherArticleVenduNom();
+        return articleParNom;
+    }
 
 
     @Override

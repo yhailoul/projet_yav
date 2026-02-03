@@ -24,13 +24,13 @@ public class EnchereController {
 
 
 
-
-    @GetMapping("/enchere")
-    public String displayEncheres(Model model){
-        List<Enchere> enchereList = enchereManager.listeEncheresEnCours();
-
-        model.addAttribute("enchereList", enchereList);
-        return "view_enchere";
-    }
+//
+//    @GetMapping("/enchere")
+//    public String displayEncheres(Model model){
+//        List<Enchere> enchereList = enchereManager.listeEncheresEnCours();
+//
+//        model.addAttribute("enchereList", enchereList);
+//        return "view_enchere";
+//    }
 
 }
