@@ -12,14 +12,14 @@
 <main>
 
     <nav>
-      <ol>
+      <ul>
         <li>
           <a th:href="@{/}"> Accueil</a>
         </li>
         <li>
           <a th:href="@{/utilisateur/profil}"> Mon profil</a>
         </li>
-      </ol>
+      </ul>
     </nav>
 
   <div>
@@ -66,11 +66,7 @@
             téléphone: <span th:text="${utilisateur.telephone}"></span>
           </h3>
         </div>
-        <div>
-          <h4>
-            mot de passe: <span th:text="${utilisateur.password}"></span>
-          </h4>
-          </div>
+
       </div>
 
       <div>
@@ -134,10 +130,10 @@
     <table>
       <thead>
         <tr>
-          <td> pseudo</td>
-          <td> détails</td>
-          <td> désactivation du compte</td>
-          <td> suppression définitive du compte</td>
+          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> pseudo</td>
+          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> détails</td>
+          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> désactivation du compte</td>
+          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> suppression définitive du compte</td>
         </tr>
       </thead>
       <tbody>

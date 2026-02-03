@@ -35,10 +35,8 @@ public class UtilisateurController  {
     }
 
     @PostMapping("/utilisateur/register")
-    public String signUpUser (@Valid @ModelAttribute("utilisateur") Utilisateur user, BindingResult binding, Model model){
-        if(binding.hasErrors()){
-            return "signup_page";
-        }
+    public String signUpUser (@ModelAttribute("utilisateur") Utilisateur user, Model model){
+
         if(userService.utilisateurExiste(user.getPseudo())){
             model.addAttribute("errorPseudo", "ce pseudo est déjà utilisé");
             return "signup_page";
@@ -47,31 +45,21 @@ public class UtilisateurController  {
             model.addAttribute("errorEmail", "cette adresse mail a déjà été utilisée");
             return "signup_page";
         }
-
         this.userService.insertionProfilDansBDD(user);
-        return "redirect:/";
+        return "index";
     }
 
-//visualisation de son propre profil, il faut être connecté.
+
     @GetMapping("/utilisateur/profil")
-
-    public String profile(Authentication authentication, Model model) {
-        if (authentication != null) {
-            CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
-            assert userDetails != null;
-            model.addAttribute("utilisateur", userDetails.getUtilisateur());
+    public String profile(Utilisateur user, Model model) {
+             model.addAttribute("utilisateur", user);
             return "view_user_profile";
-        }
-        return "redirect:/login";
-    }
-
-
-//modification de son propre profil, j'ai des pb avec la fonction
+            }
+//modification de son propre profil
 
     @GetMapping("/utilisateur/modificationProfil")
-    public String modificationProfil (Model model, Utilisateur utilisateur,RedirectAttributes redirectAttributes){
+    public String modificationProfil (Model model, Utilisateur utilisateur){
         model.addAttribute("utilisateur",utilisateur);
-        redirectAttributes.addFlashAttribute("success","Compte modifié avec succès !");
         return "modification_profil";
     }
 

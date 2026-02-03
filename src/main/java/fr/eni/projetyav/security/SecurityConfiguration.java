@@ -6,6 +6,7 @@ import fr.eni.projetyav.dal.UtilisateurRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -25,18 +26,23 @@ import javax.sql.DataSource;
 public class SecurityConfiguration {
 
     //configuration de l'utilisation de la base de donnée pour se connecter
+    @Bean
+    public JdbcTemplate jdbcTemplate(DataSource dataSource) {
+        return new JdbcTemplate(dataSource);
+    }
+
 
     //Rien à changer
 //    @Bean
 //    UserDetailsManager userDetailsManager(DataSource dataSource) {
 //        JdbcUserDetailsManager jdbc = new JdbcUserDetailsManager(dataSource);
 //
-//        //détermine quelle information utiliser pour la connexion
-//        //requête à utiliser pour l'utilisateur
-//        jdbc.setUsersByUsernameQuery("select pseudo, password, actif from USERS where pseudo = ?");
-//
-//        //requête utiliser pour le role
-//        jdbc.setAuthoritiesByUsernameQuery("select pseudo, administrateur from ROLES where pseudo = ?");
+////        //détermine quelle information utiliser pour la connexion
+////        //requête à utiliser pour l'utilisateur
+////        jdbc.setUsersByUsernameQuery("select pseudo, password, actif from USERS where pseudo = ?");
+////
+////        //requête utiliser pour le role
+////        jdbc.setAuthoritiesByUsernameQuery("select pseudo, administrateur from ROLES where pseudo = ?");
 //
 //        return jdbc;
 //    }
@@ -45,9 +51,7 @@ public class SecurityConfiguration {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http, CustomUserDetailsService customUserDetailsService) throws Exception {
         //c'est ici que l'on va autoriser les chemins en fonction des utilisateurs
-        http.
-                csrf(csrf->csrf.disable())
-                //gestion des autorisations
+        http
                 .authorizeHttpRequests(auth -> {
                     //autoriser l'accès à la liste des glaces aux employés
                     //accès au chemin /icecream en Get pour les employés
@@ -55,21 +59,21 @@ public class SecurityConfiguration {
                             /* les changements sont ici le reste ne changent pas, car il n'y a pas de raison
                              *********************************************    */
                             //utilisateurs (ajouter l'élimination permanente des utilisateurs pour l'admin
-                    .requestMatchers(HttpMethod.GET, "/utilisateur/profil").hasRole("EMPLOYE")
-                            .requestMatchers(HttpMethod.GET,"/utilisateur/modificationProfil").hasRole("EMPLOYE")
-                            .requestMatchers(HttpMethod.GET,"/utilisateur/delete").hasRole("EMPLOYE")
+                    .requestMatchers(HttpMethod.GET, "/utilisateur/profil").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/modificationProfil").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/delete").hasRole("USER")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/profil").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/delete").hasRole("ADMIN")
                             //Catégorie
-                            .requestMatchers(HttpMethod.GET,"/categorie").hasRole("EMPLOYE")
-                            .requestMatchers(HttpMethod.GET,"/categorie/add").hasRole("ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/categorie").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/categorie/add").hasAnyRole("USER","ADMIN")
                             /*accès au chemin /icecream/add en Get pour les admins */
                             .requestMatchers(HttpMethod.GET, "/astronauts/add").hasRole("ADMIN")
-                            .requestMatchers(HttpMethod.GET, "/missions").hasRole("EMPLOYE")
+                            .requestMatchers(HttpMethod.GET, "/missions").hasRole("USER")
                             /*accès au chemin /icecream/add en Get pour les admins */
                             .requestMatchers(HttpMethod.GET, "/missions/add").hasRole("ADMIN")
-                            .requestMatchers("/utilisateur/profil").hasRole("EMPLOYE")
+
 
                             /* *********************************************
                              jusqu'à là */
@@ -77,7 +81,6 @@ public class SecurityConfiguration {
                             //donne à tous la permission sur la page d'accueil
                             .requestMatchers("/*").permitAll()
                             .requestMatchers("/utilisateur/inscription").permitAll()
-
                             .requestMatchers("/login").permitAll()
                             //donner accès au css
                             .requestMatchers("/css/*").permitAll()
@@ -89,11 +92,10 @@ public class SecurityConfiguration {
                 }).sessionManagement(session-> session.invalidSessionUrl("/login?expired"));
 
         //gestion automatique du login
-        http.formLogin( form -> {
-                    //donne l'accès à la page de login à tous
-                    form.loginPage("/login").permitAll();
-                    //redirige après le login sur la page d'accueil
-                    form.defaultSuccessUrl("/");
+        http.formLogin(form -> {
+                    form.loginPage("/login")
+                            .permitAll()
+                            .defaultSuccessUrl("/");
                 }
         );
 
@@ -125,9 +127,5 @@ public class SecurityConfiguration {
 
 
 
-//    @Bean
-//    public UserDetailsService userDetailsService(UtilisateurRepository user){
-//        return new CustomUserDetailsService(user);
-//    }
 }
 

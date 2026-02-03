@@ -10,6 +10,10 @@ import java.util.List;
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService {
 
+    public UtilisateurServiceImpl(UtilisateurRepository utilisateurRepository) {
+        this.utilisateurRepository = utilisateurRepository;
+    }
+
     UtilisateurRepository utilisateurRepository;
 
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
@@ -22,28 +26,14 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         return passwordEncoder.matches(rawPassword,hashedPassword);
     }
 
-    public UtilisateurServiceImpl(UtilisateurRepository utilisateurRepository) {
-        super();
-        this.utilisateurRepository = utilisateurRepository;
-    }
-
-
     @Override
     public boolean emailUtilisee(String email){
-        int user = this.utilisateurRepository.notUniqueEmail(email);
-        if (user>0){
-            return true;
-        }
-        return false;
+        return this.utilisateurRepository.isEmailUnique(email);
     }
 
     @Override
     public boolean utilisateurExiste(String pseudo) {
-        Utilisateur user = this.utilisateurRepository.findByPseudo(pseudo);
-        if (user != null) {
-            return true;
-        }
-        return false;
+        return this.utilisateurRepository.isPseudoUnique(pseudo);
     }
     @Override
     public Utilisateur getUserById(long id){
@@ -56,24 +46,10 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
     @Override
     public void insertionProfilDansBDD(Utilisateur utilisateur){
-        //test de validité de l'utilisateur créé.
-        String pseudoRegEx = "^[a-zA-Z0-9]+$"; //regex alphanumérique
-        //String nomEtPrenomRegEx="^[a-zA-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ]+$"; //regex pour alphabet français
-        String mailRegEX = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
-       // String rueRegEx = "^[a-zA-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ,]+$"; //regex pour alphabet français prenant en considération les virgules
-       // String villeRegEx ="^[a-zA-ZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ-]+$"; //regex pour alphabet français qui prend en considération les tirets.
-        if(
-        (utilisateur.getPseudo().matches(pseudoRegEx)&&
-        //utilisateur.getNom().matches(nomEtPrenomRegEx))&&
-        (//utilisateur.getPrenom().matches(nomEtPrenomRegEx)&&
-        utilisateur.getEmail().matches(mailRegEX))//&&
-//        (utilisateur.getRue().matches(rueRegEx)&&
-//        utilisateur.getVille().matches(villeRegEx))
-         )){
-            //insertion de l'utilisateur que si ce qu'il a été saisi respectent les différentes regex
-            this.utilisateurRepository.creerCompte(utilisateur);
-        }
-
+        Utilisateur user = new Utilisateur();
+           String hashPassword= passwordEncoder.encode(utilisateur.getPassword());
+           user.setPassword(hashPassword);
+           this.utilisateurRepository.creerCompte(utilisateur);
     }
 
     @Override
