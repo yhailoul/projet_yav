@@ -12,10 +12,7 @@ public interface ArticleVenduRepository {
     //l'utilisateur cherche pour annuler vente?
     ArticleVendu chercherArticleVendu(long id);
 
-    //je suis pas sûre si on doit chercher un article ou une enchère
-    ArticleVendu chercherArticleVenduNom(String nomArticle);
-
-    List<ArticleVendu> chercherArticleVenduNom();
+    List<ArticleVendu> chercherArticleVenduNom(String nomArticle);
 
 
     List<ArticleVendu> chercherArticleVenduCategorie(Integer id_categorie);

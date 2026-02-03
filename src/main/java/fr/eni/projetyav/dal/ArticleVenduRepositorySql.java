@@ -74,45 +74,37 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
         }
     }
 
-    @Override
-    public ArticleVendu chercherArticleVenduNom(String nomArticle) {
-        return null;
-    }
+
 
     @Override
-    public List<ArticleVendu> chercherArticleVenduNom() {
+    public List<ArticleVendu> chercherArticleVenduNom(String nomArticle) {
         String sql = """
-                         SELECT
-                e.id_article,
-                e.id_enchere,
-                        a.nom_article,
-                        a.description,
-                        a.date_debut_encheres,
-                        a.date_fin_enchere,
-                        u.id_utilisateur,
-                        u.pseudo,
-                        c.id_categorie,
-                        c.libelle,
-                        a.mise_a_prix,
-                        a.prix_vente,
-                a.etat_vente
-                FROM article_vendu a
-                LEFT JOIN enchere e ON e.id_article = a.id_article
-                LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
-                JOIN categorie c ON a.id_categorie = c.id_categorie
-                WHERE a.nom_article LIKE '%'
-                """;
+    SELECT
+        e.id_article,
+        e.id_enchere,
+        a.nom_article,
+        a.description,
+        a.date_debut_encheres,
+        a.date_fin_enchere,
+        u.id_utilisateur,
+        u.pseudo,
+        c.id_categorie,
+        c.libelle,
+        a.mise_a_prix,
+        a.prix_vente,
+        a.etat_vente
+    FROM article_vendu a
+    LEFT JOIN enchere e ON e.id_article = a.id_article
+    LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
+    JOIN categorie c ON a.id_categorie = c.id_categorie
+    WHERE a.nom_article LIKE :nomArticle
+    AND a.date_fin_enchere > GETDATE() 
+""";
 
-        List<ArticleVendu> parNom = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
+        Map<String, Object> params = new HashMap<>();
+        params.put("nomArticle", "%" + nomArticle + "%"); // <-- important, % autour de la valeur
 
-        // Debug : affiche dans la console
-//        venteEnCours.forEach(e -> {
-//            System.out.println("Vente en Cours: " + e.getId_enchere() +
-//                    " Article: " + (e.getArticleVendu() != null ? e.getArticleVendu().getNomArticle() : "null") +
-//                    " Utilisateur: " + (e.getUtilisateur() != null ? e.getUtilisateur().getPseudo() : "null"));
-//        });
-
-        return parNom;
+        return namedParameterJdbcTemplate.query(sql, params, new ArticleVenduRowMapper());
 
 
     }
@@ -141,7 +133,8 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
                 id_utilisateur = u.id_utilisateur
              JOIN
                 categorie c ON a.id_categorie = c.id_categorie
-             WHERE a.id_categorie =:id_categorie;
+             WHERE a.id_categorie =:id_categorie
+                  AND a.date_fin_enchere > GETDATE()  
                 """;
 
 

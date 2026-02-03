@@ -8,37 +8,39 @@ import jakarta.validation.constraints.Size;
 
 //beans nécessaires pour se conformer à la BDD
 public class Utilisateur {
+
     private long id_utilisateur;
-    @NotNull
+    @NotNull(message="il faut remplir ce champs")
     @Size(min=3, max=255, message = "la taille doit être entre 3 et 255 caractères alphanumériques")
     private String pseudo;
-    @NotNull
+    @NotNull (message="il faut remplir ce champs")
     @Size(min=3, max=255, message = "la taille doit être entre 3 et 255 caractères.")
     private String nom;
-    @NotNull
+    @NotNull (message="il faut remplir ce champs")
     @Size(min=3, max=255, message = "la taille doit être entre 3 et 255 caractères.")
     private String prenom;
+    @NotNull(message="il faut remplir ce champs")
     @Email
     private String email;
-    @NotNull
+    @NotNull (message="il faut remplir ce champs")
     @Size(min = 10, max = 10,  message="il faut 10 chiffres")
     private long telephone;
-    @NotNull
+    @NotNull (message="il faut remplir ce champs")
     @Size(min = 10, max = 255)
     private String rue;
-    @NotNull
+    @NotNull (message="il faut remplir ce champs")
     @Size(min = 5, max = 5)
     private long codePostal;
-    @NotNull
+    @NotNull (message="il faut remplir ce champs")
     @Size(min = 3, max = 255)
     private String ville;
     //par souci de simplicité, on utilisera String plutôt que char même si c'est moins sécurisé
-    @NotNull
+    @NotNull (message="il faut remplir ce champs")
     @Size(min = 8, max = 255, message = "il faut minimum 8 caractères pour le mot de passe")
     private String password;
     @NotNull
     private long credit = 0;
-    private String administrateur = "ROLE_EMPLOYE";
+    private String administrateur = "ROLE_USER";
     private boolean actif = true;
 
     public Utilisateur() {

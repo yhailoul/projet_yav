@@ -22,7 +22,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
 
     JdbcTemplate jdbcTemplate;
     NamedParameterJdbcTemplate namedParameterJdbcTemplate;
-    PasswordEncoder passwordEncoder;
+
 
     public UtilisateurRepositorySql(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedParameterJdbcTemplate){
         super();
@@ -30,60 +30,23 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
 
     }
-    @Override
-    public String hashPassword(String rawPassword){
-        return passwordEncoder.encode(rawPassword);
-    }
 
-    @Override
-    public int notUniquePseudo(String pseudo) {
-        String sql = "SELECT COUNT(*) FROM utilisateur WHERE pseudo = :pseudo";
-        MapSqlParameterSource map = new MapSqlParameterSource("pseudo", pseudo);
-        Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
-        if( count>0){return 1;}
-        else{return 0;}
-    }
 
-    @Override
-    public boolean pseudoExists(String pseudo) {
-        String sql = "SELECT COUNT(*) FROM utilisateur WHERE pseudo = :pseudo";
-        MapSqlParameterSource map = new MapSqlParameterSource("pseudo", pseudo);
-        Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
-        return count != null && count > 0;
-    }
-
-    @Override
-    public boolean emailExists(String email) {
-        String sql = "SELECT COUNT(*) FROM utilisateur WHERE email = :email";
-        MapSqlParameterSource map = new MapSqlParameterSource("email", email);
-        Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
-        return count != null && count > 0;
-    }
-
-    @Override
-    public int notUniqueEmail(String email) {
-            String sql = "SELECT COUNT(*) FROM utilisateur WHERE email = :email";
-            MapSqlParameterSource map = new MapSqlParameterSource("email", email);
-            Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
-            if( count >0){return 1;}
-            else{return 0;}
-
-    }
-
+//                                 ----- CREATION D'UN COMPTE -----
     @Override
     public void creerCompte(Utilisateur utilisateur) {
-        // Vérifier si le pseudo ou l'email existe déjà
-        if (pseudoExists(utilisateur.getPseudo())) {
-            throw new IllegalArgumentException("Ce pseudo est déjà utilisé");
-        }
+        //verification manuelle des contraintes d'unicité
 
-        if (emailExists(utilisateur.getEmail())) {
-            throw new IllegalArgumentException("Cet email est déjà utilisé");
-        }
+//        // Vérifier si le pseudo ou l'email existe déjà
+//        if (pseudoExists(utilisateur.getPseudo())) {
+//            throw new IllegalArgumentException("Ce pseudo est déjà utilisé");
+//        }
+//
+//        if (emailExists(utilisateur.getEmail())) {
+//            throw new IllegalArgumentException("Cet email est déjà utilisé");
+//        }
 
-
-
-        // 1. Insertion dans la table utilisateur
+        // Insertion dans la table utilisateur
         String sqlUtilisateur = "INSERT INTO utilisateur (pseudo, nom, prenom, email, telephone, rue, code_postal, ville, mot_de_passe, credit, administrateur, actif) VALUES (:pseudo, :nom, :prenom, :email, :telephone, :rue, :codePostal, :ville, :password, :credit, :administrateur, :actif)";
 
         GeneratedKeyHolder keyHolder = new GeneratedKeyHolder();
@@ -97,7 +60,7 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
                 .addValue("rue", utilisateur.getRue())
                 .addValue("codePostal", utilisateur.getCodePostal())
                 .addValue("ville", utilisateur.getVille())
-                .addValue("motDePasse", utilisateur.getPassword())
+                .addValue("mot_de_passe", utilisateur.getPassword())
                 .addValue("credit", utilisateur.getCredit())
                 .addValue("administrateur", utilisateur.getAdministrateur() != null ? utilisateur.getAdministrateur() : "ROLE_USER")
                 .addValue("actif", utilisateur.isActif());
@@ -129,18 +92,10 @@ public class UtilisateurRepositorySql implements UtilisateurRepository {
         namedParameterJdbcTemplate.update(sqlRoles, paramsRoles);
     }
 
-    @Override
-    public boolean isPseudoUnique(String pseudo) {
-        return !pseudoExists(pseudo);
-    }
-
-    @Override
-    public boolean isEmailUnique(String email) {
-        return !emailExists(email);
-    }
 
 
 
+//methode un peu inutile, spring security s'occupe de ça tout seul
         @Override
         //fait la même chose que dans getbyId()
     public  Utilisateur seConnecter(String pseudo, String mot_de_passe) {
@@ -188,12 +143,12 @@ public Utilisateur findById(long id_utilisateur) {
 
     }
 
-    @Override
-    public int notUniquePseudoAndEmail(String pseudo, String email) {
-        if(notUniqueEmail(email)==1 && notUniquePseudo(pseudo)==1)
-        {return 1;}
-        else{return 0;}
-    }
+//    @Override
+//    public int notUniquePseudoAndEmail(String pseudo, String email) {
+//        if(notUniqueEmail(email)==1 && notUniquePseudo(pseudo)==1)
+//        {return 1;}
+//        else{return 0;}
+//    }
 
     @Override
     public void deleteCompte(long id_utilisateur) {
@@ -207,6 +162,10 @@ public Utilisateur findById(long id_utilisateur) {
         // Exécution de la requête avec les paramètres.
         namedParameterJdbcTemplate.update(sql, params);
     }
+
+
+
+//                 ------------             SECTION ADMIN               ------------
     //fonction pour l'administrateur
     @Override
     public List<Utilisateur> viewAllUsers(){
@@ -224,10 +183,55 @@ public Utilisateur findById(long id_utilisateur) {
     }
     @Override
     public void mdpOublie(Utilisateur user){
-        //hashage du mot de passe
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
         String sql = "update utilisateur set mot_de_passe=:password where id_utilisateur=:id_utilisateur";
         BeanPropertySqlParameterSource map =  new BeanPropertySqlParameterSource(user);
         namedParameterJdbcTemplate.update(sql, map );
     }
+
+//              ----  CONTROLES MANUELS POUR VERIFICATION DE LA CONTRAINTE D'UNICITE  ----
+//                                            (INUTILE)
+//    @Override
+//    public int notUniquePseudo(String pseudo) {
+//        String sql = "SELECT COUNT(*) FROM utilisateur WHERE pseudo = :pseudo";
+//        MapSqlParameterSource map = new MapSqlParameterSource("pseudo", pseudo);
+//        Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
+//        if( count>0){return 1;}
+//        else{return 0;}
+//    }
+//
+//    @Override
+//    public boolean pseudoExists(String pseudo) {
+//        String sql = "SELECT COUNT(*) FROM utilisateur WHERE pseudo = :pseudo";
+//        MapSqlParameterSource map = new MapSqlParameterSource("pseudo", pseudo);
+//        Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
+//        return count != null && count > 0;
+//    }
+//
+//    @Override
+//    public boolean emailExists(String email) {
+//        String sql = "SELECT COUNT(*) FROM utilisateur WHERE email = :email";
+//        MapSqlParameterSource map = new MapSqlParameterSource("email", email);
+//        Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
+//        return count != null && count > 0;
+//    }
+//
+//    @Override
+//    public int notUniqueEmail(String email) {
+//            String sql = "SELECT COUNT(*) FROM utilisateur WHERE email = :email";
+//            MapSqlParameterSource map = new MapSqlParameterSource("email", email);
+//            Integer count = namedParameterJdbcTemplate.queryForObject(sql, map, Integer.class);
+//            if( count >0){return 1;}
+//            else{return 0;}
+//
+//    }
+//    @Override
+//    public boolean isPseudoUnique(String pseudo) {
+//        return !pseudoExists(pseudo);
+//    }
+//
+//    @Override
+//    public boolean isEmailUnique(String email) {
+//        return !emailExists(email);
+//    }
 }
