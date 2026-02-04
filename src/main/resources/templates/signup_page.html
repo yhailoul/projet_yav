@@ -63,7 +63,10 @@
                         <div>
                             <div class="mdpContainer">
                                 <label class="largeur" for="idMdp">Mot de passe</label>
-                                <input type="password" id="idMdp" required>
+                                <input type="password" id="idMdp" th:field="*{password}" required>
+                                <p>Au minimum un Lettre, un chiffre, un caractère </p>
+<!--                                <label class="largeur" for="idMdp">Mot de passe</label>-->
+<!--                                <input type="password" id="idMdp" required>-->
 <!--                                <div class="password-icon">-->
 <!--                                    <i data-feather="eye"></i>-->
 <!--                                    <i data-feather="eye-off"></i>-->
@@ -73,9 +76,7 @@
                                     <img src="/image/afficher.png" alt="oeil_fermé" class="oeil-afficher">
                                 </button>
                             </div>
-                            <label class="largeur" for="idMdp">Mot de passe</label>
-                            <input type="password" id="idMdp" th:field="*{password}" required>
-                            <p>Au minimum un Lettre, un chiffre, un caractère </p>
+
                         </div>
 <!--                        <div>-->
 <!--                            <span>Faible</span>-->
