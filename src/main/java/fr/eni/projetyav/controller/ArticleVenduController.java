@@ -62,17 +62,17 @@ public class ArticleVenduController {
 
 
     @GetMapping("/article/add")
-    public String addArticle(Model model, ArticleVendu articleVendu){
+    public String addArticle(Model model, ArticleVendu articleVendu, Categorie categorie){
         model.addAttribute("article", new ArticleVendu());
         model.addAttribute("listeCategorie", categorieManager.voirLesCategories());
         return"add_article";
     }
 
-    @PostMapping("/article/create")
-    public String createArticle(@ModelAttribute("article") ArticleVendu articleVendu){
-        this.articleVenduManager.ajouterArticleVendu(articleVendu);
-        return"redirect:/view_articles";
-    }
+//    @PostMapping("/article/create")
+//    public String createArticle(@ModelAttribute("article") ArticleVendu articleVendu){
+//        this.articleVenduManager.ajouterArticleVendu(articleVendu);
+//        return"redirect:/view_articles";
+//    }
 
 
 

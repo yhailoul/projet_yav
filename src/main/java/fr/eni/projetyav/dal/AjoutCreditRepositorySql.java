@@ -2,6 +2,7 @@ package fr.eni.projetyav.dal;
 
 import fr.eni.projetyav.bo.AjoutCredit;
 import jakarta.transaction.Transactional;
+import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+
 
 @Repository
 public class AjoutCreditRepositorySql implements AjoutCreditRepository{

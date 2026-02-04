@@ -24,7 +24,10 @@ public class AjoutCreditServiceImpl implements AjoutCreditService {
     private static final int POINTS_MAX = 50;
     private static final int BONUS_CONSECUTIF = 5; // Bonus par jour consécutif
 
-
+    public AjoutCreditServiceImpl(AjoutCreditRepository ajoutCreditRepository, UtilisateurRepository utilisateurRepository) {
+        this.ajoutCreditRepository = ajoutCreditRepository;
+        this.utilisateurRepository = utilisateurRepository;
+    }
 
     @Override
     @Transactional

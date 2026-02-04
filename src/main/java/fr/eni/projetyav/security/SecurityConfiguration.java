@@ -54,6 +54,11 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.GET,"/categorie").hasAnyRole("USER","ADMIN")
                             .requestMatchers(HttpMethod.GET,"/categorie/add").hasAnyRole("USER","ADMIN")
                             .requestMatchers(HttpMethod.POST,"/utilisateur/register").permitAll()
+//ARTICLE
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/add").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/add").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/create").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/create").hasAnyRole("USER","ADMIN")
 
 
                             /* *********************************************
@@ -67,6 +72,10 @@ public class SecurityConfiguration {
                             .requestMatchers("/css/*").permitAll()
                             //donner accès aux images
                             .requestMatchers("/image/*").permitAll()
+                            .requestMatchers("/images/**").permitAll()
+                            // accès aux fichiers pour téléchargement
+                            .requestMatchers("/file/**").permitAll()
+                            // tout le reste
                             //Tout ce qui n'est pas spécifié n'est pas accessible
                             .anyRequest().denyAll();
                     //déconnexion de la session automatique après 5 minutes
@@ -98,6 +107,7 @@ public class SecurityConfiguration {
                 key("uniqueAndSecret").tokenValiditySeconds(1209600)
                 .userDetailsService(userDetailsManager);
         });
+
 
         return http.build();
     }
