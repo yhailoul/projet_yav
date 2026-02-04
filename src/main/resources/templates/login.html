@@ -25,6 +25,7 @@
                             Invalid username and password.</div>
                         <div th:if="${param.logout}">
                             You have been logged out.</div>
+                        <br>
                         <!--  input identifiant -->
                         <div class="form-outline">
                             <input type="text" id="idIdentifiant" class="identifiant" name="username" />
@@ -35,6 +36,10 @@
                         <div class="form-outline">
                             <input type="password" id="idMdp" class="identifiant" name="password" />
                             <label class="form-label" for="idMdp">Mot de passe</label>
+                            <button type="button" class="mdp" onclick="motDePass('idMdp', this)">
+                                <img src="/image/cacher.png" alt="oeil-ouvert" class="oeil-cacher">
+                                <img src="/image/afficher.png" alt="oeil_fermé" class="oeil-afficher">
+                            </button>
                         </div>
 
                         <div class="mdplogin">
@@ -52,6 +57,18 @@
             </div>
         </div>
     </section>
+    <script>
+        function motDePass(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                button.classList.add("active");
+            } else {
+                input.type = "password";
+                button.classList.remove("active");
+            }
+        }
+    </script>
 </main>
 
 </body>

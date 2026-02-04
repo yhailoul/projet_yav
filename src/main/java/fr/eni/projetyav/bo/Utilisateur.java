@@ -47,19 +47,20 @@ public class Utilisateur {
     private String nom;
     private String prenom;
     private String email;
-    private long telephone;
+    private String telephone;
     private String rue;
     private long codePostal;
     private String ville;
     private String password;
-    private long credit = 0;
+    private long credit = 500;
     private String administrateur = "ROLE_USER";
     private boolean actif = true;
 
     public Utilisateur() {
     }
 
-    public Utilisateur(String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String password, long credit, String administrateur, boolean actif) {
+    public Utilisateur(long id_utilisateur, String pseudo, String nom, String prenom, String email, String telephone, String rue, long codePostal, String ville, String password, long credit, String administrateur, boolean actif) {
+        this.id_utilisateur = id_utilisateur;
         this.pseudo = pseudo;
         this.nom = nom;
         this.prenom = prenom;
@@ -74,8 +75,7 @@ public class Utilisateur {
         this.actif = actif;
     }
 
-    public Utilisateur(long id_utilisateur, String pseudo, String nom, String prenom, String email, long telephone, String rue, long codePostal, String ville, String password, long credit, String administrateur, boolean actif) {
-        this.id_utilisateur = id_utilisateur;
+    public Utilisateur(String pseudo, String nom, String prenom, String email, String telephone, String rue, long codePostal, String ville, String password, long credit, String administrateur, boolean actif) {
         this.pseudo = pseudo;
         this.nom = nom;
         this.prenom = prenom;
@@ -130,11 +130,11 @@ public class Utilisateur {
         this.email = email;
     }
 
-    public long getTelephone() {
+    public String getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(long telephone) {
+    public void setTelephone(String telephone) {
         this.telephone = telephone;
     }
 

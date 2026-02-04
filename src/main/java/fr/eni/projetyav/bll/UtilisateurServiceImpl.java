@@ -3,6 +3,7 @@ package fr.eni.projetyav.bll;
 import fr.eni.projetyav.bo.Utilisateur;
 import fr.eni.projetyav.dal.UtilisateurRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,23 +11,15 @@ import java.util.List;
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService {
 
-    public UtilisateurServiceImpl(UtilisateurRepository utilisateurRepository) {
+    PasswordEncoder passwordEncoder;
+    UtilisateurRepository utilisateurRepository;
+
+    public UtilisateurServiceImpl(PasswordEncoder passwordEncoder, UtilisateurRepository utilisateurRepository) {
+        this.passwordEncoder = passwordEncoder;
         this.utilisateurRepository = utilisateurRepository;
     }
 
-    UtilisateurRepository utilisateurRepository;
-
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-    @Override
-    public String hashPassword(String rawPassword){
-        return passwordEncoder.encode(rawPassword);
-    }
-    @Override
-    public boolean verifyHashedPassword(String rawPassword, String hashedPassword){
-        return passwordEncoder.matches(rawPassword,hashedPassword);
-    }
-
-//    @Override
+    //    @Override
 //    public boolean emailUtilisee(String email){
 //        return utilisateurRepository.isEmailUnique(email);
 //    }

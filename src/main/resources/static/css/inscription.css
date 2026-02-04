@@ -82,11 +82,11 @@
 }
 
 
-.form-inscription p {
-    margin-top: 1px;
-    font-size: 11px;
-    color: #666;
-}
+/*.form-inscription p {*/
+/*    margin-top: 5px;*/
+/*    font-size: 11px;*/
+/*    color: #666;*/
+/*}*/
 .alert-success{
     margin-top: 5px;
     font-size: 11px;
@@ -133,7 +133,6 @@
     color: darkblue;
 
 }
-
 .mdpContainer {
     position: relative;
     width: 100%;
@@ -160,11 +159,15 @@
     align-items: center;
     justify-content: center;
 }
-
 .oeil-afficher,
-.oeil-cacher{
+.oeil-cacher {
     position: absolute;
     width: 24px;
     height: 24px;
     object-fit: contain;
 }
+
+.oeil-afficher { display: none; }
+
+.mdp.active .oeil-cacher { display: none; }
+.mdp.active .oeil-afficher { display: block; }
