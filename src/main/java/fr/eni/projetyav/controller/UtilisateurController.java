@@ -1,8 +1,10 @@
 package fr.eni.projetyav.controller;
 
 import fr.eni.projetyav.bll.ArticleVenduManager;
+import fr.eni.projetyav.bll.CategorieManager;
 import fr.eni.projetyav.bll.UtilisateurService;
 import fr.eni.projetyav.bo.ArticleVendu;
+import fr.eni.projetyav.bo.Categorie;
 import fr.eni.projetyav.bo.Utilisateur;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
@@ -21,11 +23,13 @@ public class UtilisateurController {
 
     private final UtilisateurService userService;
     private final ArticleVenduManager articleVenduManager;
+    private final CategorieManager categorieManager;
 
 
-    public UtilisateurController(UtilisateurService userService, ArticleVenduManager articleVenduManager, UtilisateurService utilisateurService) {
+    public UtilisateurController(UtilisateurService userService, ArticleVenduManager articleVenduManager, UtilisateurService utilisateurService, CategorieManager categorieManager) {
         this.userService = userService;
         this.articleVenduManager = articleVenduManager;
+        this.categorieManager = categorieManager;
 
     }
 
@@ -182,11 +186,85 @@ public class UtilisateurController {
     }
 
     @GetMapping("/mesVente")
-    public String voirMesVentes(@RequestParam("id") long id, Model model) {
-            List<ArticleVendu> mesVentesPassee = articleVenduManager.mesVentePassee(id);
-            model.addAttribute("mesVentesPassee", mesVentesPassee);
+    public String voirMesVentes(Authentication authentication, Model model){
+        Utilisateur currentUser = getCurrentUser(authentication);
 
-            return "view_user_vente";
+        if(currentUser == null){
+            return "redirect:/login";
         }
+
+        long userId = currentUser.getId_utilisateur();
+
+        System.out.println("=== AFFICHAGE MES VENTES ===");
+        System.out.println("User ID: " + userId);
+
+        List<ArticleVendu> mesVentePassee = articleVenduManager.mesVentePassee(userId);
+        System.out.println("Ventes passées: " + mesVentePassee.size());
+
+        List<ArticleVendu> mesVenteEnCours = articleVenduManager.mesVenteEnCours(userId);
+        System.out.println("Ventes en cours: " + mesVenteEnCours.size());
+
+        List<ArticleVendu> mesVenteFuture = articleVenduManager.mesVenteFuture(userId);
+        System.out.println("Ventes futures: " + mesVenteFuture.size());
+        System.out.println("============================");
+
+        model.addAttribute("mesVentePassee", mesVentePassee);
+        model.addAttribute("mesVenteEnCours", mesVenteEnCours);
+        model.addAttribute("mesVenteFuture", mesVenteFuture);
+        model.addAttribute("currentUser", currentUser);
+
+        return "view_user_vente";
+    }
+
+
+    @GetMapping("/article/add")
+    public String addArticle(Model model, ArticleVendu articleVendu, Categorie categorie){
+        model.addAttribute("article", new ArticleVendu());
+        model.addAttribute("listeCategorie", categorieManager.voirLesCategories());
+        return"add_article";
+    }
+
+    @PostMapping("/article/create")
+    public String createArticle(@ModelAttribute("article") ArticleVendu articleVendu,
+                                @RequestParam("id_categorie") Long id_categorie,
+                                Authentication authentication,
+                                Model model){
+
+        Utilisateur currentUser = getCurrentUser(authentication);
+
+        if(currentUser == null){
+            return "redirect:/login";
+        }
+
+        // LOG POUR DEBUG
+        System.out.println("=== CRÉATION ARTICLE ===");
+        System.out.println("Utilisateur ID: " + currentUser.getId_utilisateur());
+        System.out.println("Nom article: " + articleVendu.getNomArticle());
+        System.out.println("Date début: " + articleVendu.getDateDebutEnchere());
+        System.out.println("Date fin: " + articleVendu.getDateFinEnchere());
+        System.out.println("Catégorie ID: " + id_categorie);
+
+        // Validation de la date
+        if(articleVendu.getDateFinEnchere().isBefore(articleVendu.getDateDebutEnchere())){
+            model.addAttribute("error", "La date de fin doit être après la date de début");
+            model.addAttribute("listeCategorie", categorieManager.voirLesCategories());
+            return "add_article";
+        }
+
+        articleVendu.setId_utilisateur(currentUser.getId_utilisateur());
+
+        Categorie categorie = categorieManager.trouverCategorieParId(id_categorie);
+        articleVendu.setCategorie(categorie);
+
+        articleVenduManager.ajouterArticleVendu(articleVendu);
+
+        System.out.println("Article créé avec ID: " + articleVendu.getId_article());
+        System.out.println("========================");
+
+        return "redirect:/utilisateur/mesVente";
+
+
+    }
+
 
 }

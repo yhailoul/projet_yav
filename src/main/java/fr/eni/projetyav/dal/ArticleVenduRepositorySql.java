@@ -16,6 +16,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
+
 @Repository
 
 public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
@@ -182,36 +184,34 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
 
     //VUE SELON UTILISATEUR CONNECTE
     //SEUL L'UTILISATEUR PEUT AVOIR ACCES A SES VENTES EN COURS DEPUIS SON COMPTE
-    public List<ArticleVendu> mesVentePassee(long id){
-        String sql= """ 
-        SELECT
-            a.id_article,
-            e.id_enchere,
-            a.nom_article,
-            a.description,
-            a.date_debut_encheres,
-            a.date_fin_enchere,
-            u.id_utilisateur,
-            u.pseudo,
-            c.id_categorie,
-            c.libelle,
-            a.mise_a_prix,
-            a.prix_vente,
-            a.etat_vente
-        FROM article_vendu a
-                 LEFT JOIN enchere e ON e.id_article = a.id_article
-                 LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
-                 LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
-        WHERE a.id_utilisateur =:id_utilisateur
-        AND a.date_fin_enchere < GETDATE()    
-         """;
-        // Exécute la requête correctement avec le RowMapper
-        List<ArticleVendu> ventePassee = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
+    public List<ArticleVendu> mesVentePassee(long id_utilisateur){
+        String sql = """ 
+    SELECT
+        a.id_article,
+        e.id_enchere,
+        a.nom_article,
+        a.description,
+        a.date_debut_encheres,
+        a.date_fin_enchere,
+        u.id_utilisateur,
+        u.pseudo,
+        c.id_categorie,
+        c.libelle,
+        a.mise_a_prix,
+        a.prix_vente,
+        a.etat_vente
+    FROM article_vendu a
+    LEFT JOIN enchere e ON e.id_article = a.id_article
+    LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
+    LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
+    WHERE a.id_utilisateur = ?
+      AND a.date_fin_enchere < GETDATE()    
+    """;
 
-        return ventePassee;
+        return jdbcTemplate.query(sql, new ArticleVenduRowMapper(), id_utilisateur);
     }
 
-    public List<ArticleVendu> mesArticlesVendusCours(long id_utilisateur){
+    public List<ArticleVendu> mesVenteEnCours(long id_utilisateur){
         
                String sql = """
         SELECT
@@ -237,19 +237,44 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
         AND a.date_fin_enchere >= GETDATE();
         """;
 
-        return jdbcTemplate.query(
-            sql,
-            new ArticleVenduRowMapper(),
-            id_utilisateur
-        );
+        List<ArticleVendu> mesVenteEnCours = jdbcTemplate.query(sql, new Object[]{id}, new ArticleVenduRowMapper());
+
+        return mesVenteEnCours;
 
     }
 
 
-    public List<ArticleVendu> mesVenteFuture(long id){
+    public List<ArticleVendu> mesVenteFuture(long id_utilisateur){
+        String sql = """ 
+    SELECT
+        a.id_article,
+        e.id_enchere,
+        a.nom_article,
+        a.description,
+        a.date_debut_encheres,
+        a.date_fin_enchere,
+        u.id_utilisateur,
+        u.pseudo,
+        c.id_categorie,
+        c.libelle,
+        a.mise_a_prix,
+        a.prix_vente,
+        a.etat_vente
+    FROM article_vendu a
+    LEFT JOIN enchere e ON e.id_article = a.id_article
+    LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
+    LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
+    WHERE a.id_utilisateur = ?
+      AND a.date_debut_encheres > GETDATE()  
+    """;
+
+        return jdbcTemplate.query(sql, new ArticleVenduRowMapper(), id_utilisateur);
+
+    }
+
+    public List<ArticleVendu> toutesMesVentes (long id){
         String sql= """ 
-        
-                SELECT
+        SELECT
             a.id_article,
             e.id_enchere,
             a.nom_article,
@@ -268,21 +293,12 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
                  LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
                  LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
         WHERE a.id_utilisateur =:id_utilisateur
-        AND a.date_debut_encheres > GETDATE()  
          """;
         // Exécute la requête correctement avec le RowMapper
-        List<ArticleVendu> venteFuture = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
+        List<ArticleVendu> toutesMesVentes = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
 
-        // Debug : affiche dans la console
-//        venteEnCours.forEach(e -> {
-//            System.out.println("Vente en Cours: " + e.getId_enchere() +
-//                    " Article: " + (e.getArticleVendu() != null ? e.getArticleVendu().getNomArticle() : "null") +
-//                    " Utilisateur: " + (e.getUtilisateur() != null ? e.getUtilisateur().getPseudo() : "null"));
-//        });
-
-        return venteFuture;
+        return toutesMesVentes;
     }
-
 
 
 
@@ -293,8 +309,8 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
         //création de l'élément qui permet de récupérer l'id
         GeneratedKeyHolder keyHolder = new GeneratedKeyHolder();
 
-        String sql = "insert into article_vendu(nom_article, description, date_debut_encheres, date_fin_enchere, mise_a_prix, id_categorie)"+
-        "values(:nomArticle, :description, :dateDebutEnchere, :dateFinEnchere, :miseAPrix, :id_categorie)";
+        String sql = "insert into article_vendu(nom_article, description, date_debut_encheres, date_fin_enchere, mise_a_prix, id_categorie, id_utilisateur)"+
+        "values(:nomArticle, :description, :dateDebutEnchere, :dateFinEnchere, :miseAPrix, :id_categorie, :id_utilisateur)";
 // IL FAUT QUE LA DATE DE DEBUT SOIT ANTERIEURE A LA DATE DE FIN
         //à utiliser lorsque les noms de la table et de la bo sont identiques
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(articleVendu);

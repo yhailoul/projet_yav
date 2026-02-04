@@ -53,6 +53,16 @@ public class SecurityConfiguration {
                             //Catégorie
                             .requestMatchers(HttpMethod.GET,"/categorie").hasAnyRole("USER","ADMIN")
                             .requestMatchers(HttpMethod.GET,"/categorie/add").hasAnyRole("USER","ADMIN")
+                            //Article
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/add").hasAnyRole("USER")
+                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/add").hasAnyRole("USER")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/create").hasAnyRole("USER")
+                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/create").hasAnyRole("USER")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/mesVente").hasAnyRole("USER")
+
+
+
+
                             .requestMatchers(HttpMethod.POST,"/utilisateur/register").permitAll()
                             .requestMatchers(HttpMethod.POST,"/utilisateur/update").hasAnyRole("USER","ADMIN")
 
