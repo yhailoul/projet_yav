@@ -54,6 +54,7 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.GET,"/categorie").hasAnyRole("USER","ADMIN")
                             .requestMatchers(HttpMethod.GET,"/categorie/add").hasAnyRole("USER","ADMIN")
                             .requestMatchers(HttpMethod.POST,"/utilisateur/register").permitAll()
+                            .requestMatchers(HttpMethod.POST,"/utilisateur/update").hasAnyRole("USER","ADMIN")
 
 
                             /* *********************************************

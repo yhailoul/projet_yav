@@ -63,9 +63,8 @@ public class UtilisateurController {
     }
 
     @PostMapping("/register")
-    public String signUpUser(/*@Valid*/ @ModelAttribute("user") Utilisateur user,
-                             /*BindingResult bindingResult,*/
-                             Model model) {
+    public String signUpUser(/*@Valid*/ @ModelAttribute("user") Utilisateur user/*,
+                             BindingResult bindingResult,*/ ){
         /*if (bindingResult.hasErrors()) {
             return "signup_page";
         }*/
@@ -95,38 +94,38 @@ public class UtilisateurController {
         if (currentUser == null) {
             return "redirect:/login";
         }
-        Utilisateur user = new Utilisateur();
-        user.setNom(getCurrentUser(authentication).getNom());
-        user.setPrenom(getCurrentUser(authentication).getPrenom());
-        user.setPseudo(getCurrentUser(authentication).getPseudo());
-        user.setEmail(getCurrentUser(authentication).getEmail());
-        user.setTelephone(getCurrentUser(authentication).getTelephone());
-        user.setRue(getCurrentUser(authentication).getRue());
-        user.setCodePostal(getCurrentUser(authentication).getCodePostal());
-        user.setVille(getCurrentUser(authentication).getVille());
 
-        model.addAttribute("utilisateur", user);
+
+
+        model.addAttribute("utilisateur", currentUser);
 
         return "modification_profil";
     }
 
     @PostMapping("/update")
-    public String updateUserProfile(/*@Valid*/ @ModelAttribute("utilisateur") Utilisateur user,
+    public String updateUserProfile(/*@Valid*/ @ModelAttribute("utilisateur") Utilisateur utilisateur,
                                     /*BindingResult bindingResult,*/
-                                    Authentication authentication,
-                                    Model model) {
+                                    Authentication authentication) {
 
 //        if (bindingResult.hasErrors()) {
 //            return "modification_profil";
 //        }
-
         Utilisateur currentUser = getCurrentUser(authentication);
 
-        // Vérifier que l'utilisateur modifie bien SON profil
-        if (currentUser == null || user.getId_utilisateur() != currentUser.getId_utilisateur()) {
+        if (currentUser == null) {
             return "redirect:/login";
         }
-            this.userService.modificationProfil(user);
+        currentUser.setNom(utilisateur.getNom());
+        currentUser.setPrenom(utilisateur.getPrenom());
+        currentUser.setPseudo(utilisateur.getPseudo());
+        currentUser.setEmail(utilisateur.getEmail());
+        currentUser.setTelephone(utilisateur.getTelephone());
+        currentUser.setRue(utilisateur.getRue());
+        currentUser.setCodePostal(utilisateur.getCodePostal());
+        currentUser.setVille(utilisateur.getVille());
+        currentUser.setPassword(utilisateur.getPassword());
+
+        this.userService.modificationProfil(currentUser);
         return "redirect:/utilisateur/profil";
     }
 

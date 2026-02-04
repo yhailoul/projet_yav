@@ -19,7 +19,7 @@
                class="img-fluid" alt="image_bootstrap">
         </div>
         <div class="col-md-7">
-          <form class="form-inscription" th:action="@{/utilisateur/register}" method="post" th:object="${utilisateur}">
+          <form class="form-inscription" th:action="@{/utilisateur/update}" method="post" th:object="${utilisateur}">
             <div>
               <label for="idNom">Nom</label>
               <input type="text" id="idNom" th:field="*{nom}" required autofocus>
@@ -29,15 +29,15 @@
               <input type="text" id="idPrenom" th:field="*{prenom}" required>
             </div>
 
-<!--            <div>-->
-<!--              <label for="idPseudo">Pseudo</label>-->
-<!--              <input type="text" id="idPseudo" th:field="*{pseudo}">-->
-<!--            </div>-->
+            <div>
+              <label for="idPseudo">Pseudo</label>
+              <input type="text" id="idPseudo" th:field="*{pseudo}">
+            </div>
 
-<!--            <div>-->
-<!--              <label for="idEmail">Email</label>-->
-<!--              <input type="email" id="idEmail" th:field="*{email}" required>-->
-<!--            </div>-->
+            <div>
+              <label for="idEmail">Email</label>
+              <input type="email" id="idEmail" th:field="*{email}" required>
+            </div>
 
 
             <div>
@@ -60,12 +60,6 @@
               <input type="text" id="idVille" th:field="*{ville}" required>
             </div>
 
-
-            <!--                        <div>-->
-            <!--                            <span>Faible</span>-->
-            <!--                            <span >Moyen</span>-->
-            <!--                            <span>Fort</span>-->
-            <!--                        </div>-->
 
             <div>
               <button class="btn_inscription" type="submit">modifier</button>
