@@ -21,10 +21,12 @@ public class UtilisateurController {
 
     private final UtilisateurService userService;
     private final ArticleVenduManager articleVenduManager;
+    private final UtilisateurService utilisateurService;
 
-    public UtilisateurController(UtilisateurService userService, ArticleVenduManager articleVenduManager) {
+    public UtilisateurController(UtilisateurService userService, ArticleVenduManager articleVenduManager, UtilisateurService utilisateurService) {
         this.userService = userService;
         this.articleVenduManager = articleVenduManager;
+        this.utilisateurService = utilisateurService;
     }
 
     // Méthode utilitaire pour récupérer l'utilisateur connecté
@@ -38,9 +40,8 @@ public class UtilisateurController {
         // Retourne l'objet Utilisateur
         assert userDetails != null;
 
-        return null;
-                //TODO
-     //   return getUserByUserName userDetails.getUsername();
+        String getUserByUserName = userDetails.getUsername();
+        return userService.trouverParPseudo(getUserByUserName);
     }
 
     // Inscription de l'utilisateur
@@ -78,8 +79,10 @@ public class UtilisateurController {
 
 
     @GetMapping("/profil")
-    public String profile(Utilisateur utilisateur, Model model) {
-        Utilisateur userFromDb = userService.getUserById(utilisateur.getId_utilisateur());
+    public String profile(Utilisateur user, Model model, Authentication authentication) {
+
+        long user1 = getCurrentUser(authentication).getId_utilisateur();
+        Utilisateur utilisateur = userService.getUserById(user1);
         model.addAttribute("utilisateur", utilisateur);
 
         return "view_user_profile";
