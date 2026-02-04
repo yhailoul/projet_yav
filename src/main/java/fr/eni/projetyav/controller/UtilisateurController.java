@@ -21,12 +21,12 @@ public class UtilisateurController {
 
     private final UtilisateurService userService;
     private final ArticleVenduManager articleVenduManager;
-    private final UtilisateurService utilisateurService;
+
 
     public UtilisateurController(UtilisateurService userService, ArticleVenduManager articleVenduManager, UtilisateurService utilisateurService) {
         this.userService = userService;
         this.articleVenduManager = articleVenduManager;
-        this.utilisateurService = utilisateurService;
+
     }
 
     // Méthode utilitaire pour récupérer l'utilisateur connecté
