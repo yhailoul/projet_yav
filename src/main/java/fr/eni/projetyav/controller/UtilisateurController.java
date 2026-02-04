@@ -50,7 +50,7 @@ public class UtilisateurController {
         Utilisateur user = new Utilisateur();
         user.setPseudo("pseudo123");
         user.setEmail("test@test.com");
-        user.setTelephone(606060606);
+        user.setTelephone("606060606");
         user.setVille("rennes");
         user.setRue("1, rue de paris");
         user.setCodePostal(35000);
