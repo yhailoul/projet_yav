@@ -27,64 +27,79 @@
                             <label for="idPrenom">Prénom</label>
                             <input type="text" id="idPrenom" th:field="*{prenom}" required>
                         </div>
+
                         <div>
                             <label for="idPseudo">Pseudo</label>
                             <input type="text" id="idPseudo" th:field="*{pseudo}">
                         </div>
+
                         <div>
                             <label for="idEmail">Email</label>
                             <input type="email" id="idEmail" th:field="*{email}" required>
                         </div>
+
+
                         <div>
                             <label for="idTel">Téléphone</label>
                             <input type="text" id="idTel" th:field="*{telephone}" required>
                         </div>
+
                         <div>
                             <label for="idRue">Rue</label>
                             <input type="text" id="idRue" th:field="*{rue}" required>
                         </div>
+
                         <div>
                             <label for="idCP">Code Postal</label>
                             <input type="number" id="idCP" th:field="*{codePostal}" required>
                         </div>
+
                         <div>
                             <label for="idVille">Ville</label>
                             <input type="text" id="idVille" th:field="*{ville}" required>
                         </div>
+
                         <div>
                             <div class="mdpContainer">
                                 <label class="largeur" for="idMdp">Mot de passe</label>
-                                <input type="password" id="idMdp" th:field="*{password}" required><!--
-<div class="password-icon">--><!--
-<i data-feather="eye"></i>--><!--
-<i data-feather="eye-off"></i>--><!--
-</div>-->
+                                <input type="password" id="idMdp" th:field="*{password}"  required>
+<!--                                <label class="largeur" for="idMdp">Mot de passe</label>-->
+<!--                                <input type="password" id="idMdp" th:field="*{password}" required>-->
+<!--                                <p>Au minimum un Lettre, un chiffre, un caractère </p>-->
+
+<!--                                <div class="password-icon">-->
+<!--                                    <i data-feather="eye"></i>-->
+<!--                                    <i data-feather="eye-off"></i>-->
+<!--                                </div>-->
                                 <button type="button" class="mdp" onclick="motDePass('idMdp', this)">
                                     <img src="/image/cacher.png" alt="oeil-ouvert" class="oeil-cacher">
                                     <img src="/image/afficher.png" alt="oeil_fermé" class="oeil-afficher">
                                 </button>
                             </div>
-                            <p>Au minimum 8 caractères:  un Lettre, un chiffre, un caractère spécial </p>
-                        </div><!--
-<div>--><!--
-<span>Faible</span>--><!--
-<span >Moyen</span>--><!--
-<span>Fort</span>--><!--
-</div>-->
+
+                        </div>
+<!--                        <div>-->
+<!--                            <span>Faible</span>-->
+<!--                            <span >Moyen</span>-->
+<!--                            <span>Fort</span>-->
+<!--                        </div>-->
+
                         <div>
-                            <div>
+                            <div class="mdpContainer">
                                 <label class="largeur" for="idConfirme">Confirmation</label>
-                                <input type="password" id="idConfirme" required><!--
-<div class="password-icon">--><!--
-<i data-feather="eye"></i>--><!--
-<i data-feather="eye-off"></i>--><!--
-</div>-->
+                                <input type="password" id="idConfirme" th:field="*{password}" required>
+<!--                                <div class="password-icon">-->
+<!--                                    <i data-feather="eye"></i>-->
+<!--                                    <i data-feather="eye-off"></i>-->
+<!--                                </div>-->
                                 <button type="button" class="mdp" onclick="motDePass('idConfirme', this)">
                                     <img src="/image/cacher.png" alt="oeil-ouvert" class="oeil-cacher">
                                     <img src="/image/afficher.png" alt="oeil-fermé" class="oeil-afficher">
+
                                 </button>
                             </div>
                         </div>
+
                         <div th:if="${#messages}" class="alert alert-success">
                             <span th:text="${#messages}"></span>
                             <button class="btn_inscription" type="submit">Créer</button>
@@ -95,6 +110,18 @@
             </div>
         </div>
     </section>
+    <script>
+        function motDePass(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                button.classList.add("active");
+            } else {
+                input.type = "password";
+                button.classList.remove("active");
+            }
+        }
+    </script>
 </main>
 
 </html>
