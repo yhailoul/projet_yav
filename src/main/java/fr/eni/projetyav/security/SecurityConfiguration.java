@@ -65,6 +65,8 @@ public class SecurityConfiguration {
                             .requestMatchers("/login").permitAll()
                             //donner accès au css
                             .requestMatchers("/css/*").permitAll()
+                            //donner accès au js
+                            .requestMatchers("/js/*").permitAll()
                             //donner accès aux images
                             .requestMatchers("/image/*").permitAll()
                             //Tout ce qui n'est pas spécifié n'est pas accessible
