@@ -21,7 +21,7 @@ class ProjetYavApplicationTests {
     @Test
     void testCreateUser () {
         Utilisateur user = new Utilisateur("pseudo","nom","prenom",
-                "email3@email.fr",0707070707,"123, rue mdr",35000,
+                "email3@email.fr","0707070707","123, rue mdr",35000,
                 "rennes","123",0,"ROLE_USER",true);
         utilisateurService.insertionProfilDansBDD(user);
     }
@@ -41,7 +41,7 @@ class ProjetYavApplicationTests {
         user.setNom("Capoferri");
         user.setPrenom("Erica");
         user.setEmail("eri@capof.it");
-        user.setTelephone(119304647);
+        user.setTelephone("119304647");
         user.setRue("27, rue XX septembre");
         user.setCodePostal(44000);
         user.setVille("Nantes");
@@ -51,7 +51,7 @@ class ProjetYavApplicationTests {
 
     @Test
     void TestModificationPassword(){
-        Utilisateur user = new Utilisateur("pseudo123","nom","prenom","email@email.fr",0707070707,"123, rue mdr",35000,"rennes","mdpMDPM1D2P3",0,"ROLE_EMPLOYE",false);
+        Utilisateur user = new Utilisateur("pseudo123","nom","prenom","email@email.fr","0707070707","123, rue mdr",35000,"rennes","mdpMDPM1D2P3",0,"ROLE_EMPLOYE",false);
         utilisateurService.modificationMdpOublie(user);
     }
     @Test
