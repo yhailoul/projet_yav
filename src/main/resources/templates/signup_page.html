@@ -63,10 +63,11 @@
                         <div>
                             <div class="mdpContainer">
                                 <label class="largeur" for="idMdp">Mot de passe</label>
-                                <input type="password" id="idMdp" th:field="*{password}" required>
-                                <p>Au minimum un Lettre, un chiffre, un caractère </p>
+                                <input type="password" id="idMdp" th:field="*{password}"  required>
 <!--                                <label class="largeur" for="idMdp">Mot de passe</label>-->
-<!--                                <input type="password" id="idMdp" required>-->
+<!--                                <input type="password" id="idMdp" th:field="*{password}" required>-->
+<!--                                <p>Au minimum un Lettre, un chiffre, un caractère </p>-->
+
 <!--                                <div class="password-icon">-->
 <!--                                    <i data-feather="eye"></i>-->
 <!--                                    <i data-feather="eye-off"></i>-->
@@ -87,7 +88,7 @@
                         <div>
                             <div>
                                 <label class="largeur" for="idConfirme">Confirmation</label>
-                                <input type="password" id="idConfirme" required>
+                                <input type="password" id="idConfirme" th:field="*{password}" required>
 <!--                                <div class="password-icon">-->
 <!--                                    <i data-feather="eye"></i>-->
 <!--                                    <i data-feather="eye-off"></i>-->
