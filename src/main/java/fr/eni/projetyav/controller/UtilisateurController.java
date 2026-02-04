@@ -22,9 +22,11 @@ public class UtilisateurController {
     private final UtilisateurService userService;
     private final ArticleVenduManager articleVenduManager;
 
-    public UtilisateurController(UtilisateurService userService, ArticleVenduManager articleVenduManager) {
+
+    public UtilisateurController(UtilisateurService userService, ArticleVenduManager articleVenduManager, UtilisateurService utilisateurService) {
         this.userService = userService;
         this.articleVenduManager = articleVenduManager;
+
     }
 
     // Méthode utilitaire pour récupérer l'utilisateur connecté
@@ -32,15 +34,13 @@ public class UtilisateurController {
         if (authentication == null || !authentication.isAuthenticated()) {
             return null;
         }
-
         // Récupère le CustomUserDetails de Spring Security
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         // Retourne l'objet Utilisateur
         assert userDetails != null;
 
-        return null;
-                //TODO
-     //   return getUserByUserName userDetails.getUsername();
+        String getUserByUserName = userDetails.getUsername();
+        return userService.trouverParPseudo(getUserByUserName);
     }
 
     // Inscription de l'utilisateur
@@ -48,12 +48,12 @@ public class UtilisateurController {
     public String newUser(Model model) {
 
         Utilisateur user = new Utilisateur();
-        user.setPseudo("pseu");
+        user.setPseudo("pseudo123");
         user.setEmail("test@test.com");
-        user.setTelephone(606060606);
+        user.setTelephone("606060606");
         user.setVille("rennes");
-        user.setRue("paris");
-        user.setCodePostal(56000);
+        user.setRue("1, rue de paris");
+        user.setCodePostal(35000);
         user.setNom("nom");
         user.setPrenom("prenom");
 
@@ -76,10 +76,12 @@ public class UtilisateurController {
         return "redirect:/";
     }
 
-
+//pour voir son propre profil
     @GetMapping("/profil")
-    public String profile(Utilisateur utilisateur, Model model) {
-        Utilisateur userFromDb = userService.getUserById(utilisateur.getId_utilisateur());
+    public String profile(Utilisateur user, Model model, Authentication authentication) {
+
+        long user1 = getCurrentUser(authentication).getId_utilisateur();
+        Utilisateur utilisateur = userService.getUserById(user1);
         model.addAttribute("utilisateur", utilisateur);
 
         return "view_user_profile";
@@ -93,22 +95,30 @@ public class UtilisateurController {
         if (currentUser == null) {
             return "redirect:/login";
         }
+        Utilisateur user = new Utilisateur();
+        user.setNom(getCurrentUser(authentication).getNom());
+        user.setPrenom(getCurrentUser(authentication).getPrenom());
+        user.setPseudo(getCurrentUser(authentication).getPseudo());
+        user.setEmail(getCurrentUser(authentication).getEmail());
+        user.setTelephone(getCurrentUser(authentication).getTelephone());
+        user.setRue(getCurrentUser(authentication).getRue());
+        user.setCodePostal(getCurrentUser(authentication).getCodePostal());
+        user.setVille(getCurrentUser(authentication).getVille());
 
-        Utilisateur userFromDb = userService.getUserById(currentUser.getId_utilisateur());
-        model.addAttribute("utilisateur", userFromDb);
+        model.addAttribute("utilisateur", user);
 
         return "modification_profil";
     }
 
     @PostMapping("/update")
-    public String updateUserProfile(@Valid @ModelAttribute("utilisateur") Utilisateur user,
-                                    BindingResult bindingResult,
+    public String updateUserProfile(/*@Valid*/ @ModelAttribute("utilisateur") Utilisateur user,
+                                    /*BindingResult bindingResult,*/
                                     Authentication authentication,
                                     Model model) {
 
-        if (bindingResult.hasErrors()) {
-            return "modification_profil";
-        }
+//        if (bindingResult.hasErrors()) {
+//            return "modification_profil";
+//        }
 
         Utilisateur currentUser = getCurrentUser(authentication);
 
