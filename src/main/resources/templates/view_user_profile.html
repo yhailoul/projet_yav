@@ -26,11 +26,19 @@
     </nav>
 
   <div>
-    <h2>
-
-      Bienvenue, <span th:text="${utilisateur.prenom}+' '+${utilisateur.nom}">Utilisateur</span> !
+    <h2>   Bienvenue, <span th:text="${utilisateur.prenom}+' '+${utilisateur.nom}">Utilisateur</span> !
 
     </h2>
+      <div class="image-profil">
+        <th:block th:switch="${utilisateur.pseudo}">
+          <img th:case="'Fonfondu76'" th:src="@{/image/fonfondu76.jpg}" alt="Fonfondu76">
+          <img th:case="'berniedu35'" th:src="@{/image/berniedu35.jpg}" alt="Berniedu35">
+          <img th:case="'vehicule'" th:src="@{/image/vehicule.jpg}" alt="vehicule">
+          <img th:case="'Sport&Loisirs'" th:src="@{/image/sport.jpg}" alt="Sport">
+          <img th:case="*" th:src="@{/image/placeholder.png}" alt="Image par défaut">
+        </th:block>
+      </div>
+
   </div>
 
   <div class="carte-profil">
