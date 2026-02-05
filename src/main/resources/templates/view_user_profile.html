@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
-<head th:replace="layout/layout:: frag-layout
+<html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
-						content= ~{::main} )">
-    <meta charset="UTF-8">
-
+						content= ~{::main} )}" lang="fr">
+<head>
   <link rel="stylesheet" th:href="@{/css/index.css}">
   <title>Mon profil - YAV Enchères </title>
 </head>
 
 <main>
 
-    <nav>
+
+
+  <div >
+    <aside>
+    <nav  style="list-style: none">
       <ul>
         <li>
           <a th:href="@{/}"> Accueil</a>
@@ -24,21 +26,20 @@
         </li>
       </ul>
     </nav>
+  </aside>
 
-  <div>
-    <h2>   Bienvenue, <span th:text="${utilisateur.prenom}+' '+${utilisateur.nom}">Utilisateur</span> !
-
-    </h2>
       <div class="image-profil">
         <th:block th:switch="${utilisateur.pseudo}">
-          <img th:case="'Fonfondu76'" th:src="@{/image/fonfondu76.jpg}" alt="Fonfondu76">
+          <img th:case="'Almo1212'" th:src="@{/image/fonfondu76.jpg}" alt="Fonfondu76">
           <img th:case="'berniedu35'" th:src="@{/image/berniedu35.jpg}" alt="Berniedu35">
           <img th:case="'vehicule'" th:src="@{/image/vehicule.jpg}" alt="vehicule">
           <img th:case="'Sport&Loisirs'" th:src="@{/image/sport.jpg}" alt="Sport">
           <img th:case="*" th:src="@{/image/placeholder.png}" alt="Image par défaut">
         </th:block>
       </div>
+    <h2 style="text-align: center">   Bienvenue, <span th:text="${utilisateur.prenom}+' '+${utilisateur.nom}">Utilisateur</span> !
 
+    </h2>
   </div>
 
   <div class="carte-profil">
@@ -73,48 +74,45 @@
           </h4>
           </div>
         <div>
-          <h3>
+          <h4>
             téléphone: <span th:text="${utilisateur.telephone}"></span>
-          </h3>
+          </h4>
+        </div>
+        <div>
+          <h4>
+            rue: <span th:text="${utilisateur.rue}"></span>
+          </h4>
+        </div>
+        <div>
+          <h4>
+            code postal: <span th:text="${utilisateur.codePostal}"></span>
+          </h4>
+        </div>
+        <div>
+          <h4>
+            ville: <span th:text="${utilisateur.ville}"></span>
+          </h4>
         </div>
 
       </div>
 
-      <div>
-        <h3>
-          Adresse
-        </h3>
-          <div>
-            <h4>
-              rue: <span th:text="${utilisateur.rue}"></span>
-            </h4>
-            </div>
-          <div>
-            <h4>
-              code postal: <span th:text="${utilisateur.codePostal}"></span>
-            </h4>
-            </div>
-          <div>
-            <h4>
-              ville: <span th:text="${utilisateur.ville}"></span>
-            </h4>
-            </div>
-      </div>
-      <!--MDR C'EST POUR FAIRE GENRE, CA NE FONCTIONNE PAS-->
-      <div>
-        <form method="POST" enctype="multipart/form-data" action="/">
-          <table>
-            <tr><td>Téléchargez une photo de profil: </td><td><input type="file" name="file" /></td></tr>
-            <tr><td></td><td><input type="submit" value="Upload" /></td></tr>
-          </table>
-        </form>
-      </div>
 
-      <button><a th:href="@{/utilisateur/article/add}">Ajouter un article</a></button>
-      <div>
-        <h3>
-          Information financières
-        </h3>
+      <!--MDR C'EST POUR FAIRE GENRE, CA NE FONCTIONNE PAS-->
+      <div class="profil-from">
+        <div>
+          <form method="POST" enctype="multipart/form-data" action="/">
+            <table>
+              <tr><td>Téléchargez une photo de profil: </td><td><input type="file" name="file" /></td></tr>
+              <tr><td></td><td><input type="submit" value="Upload" /></td></tr>
+            </table>
+          </form>
+        </div>
+
+        <button><a th:href="@{/utilisateur/article/add}">Ajouter un article</a></button>
+        <div>
+          <h3>
+            Information financières
+          </h3>
         <div>
           crédit: <span th:text="${utilisateur.credit} + 'points'"></span>
         </div>
@@ -125,21 +123,22 @@
           <span id="msg-credit"> </span>
         </div> <!--faut que je prévois une logique pour acheter des points: mais en tout cas je devrais aller dans une autre page -->
       </div>
+      <div class="btn-profil" >
+        <div>
+          <button type="button">
+            <a th:href="@{/utilisateur/modificationProfil}">
+              Modifier le profil
+            </a>
+          </button>
 
-      <div>
-        <button type="button">
-          <a th:href="@{/utilisateur/modificationProfil}">
-            Modifier le profil
-          </a>
-        </button>
-
-      </div>
-      <div>
-        <button type="button">
-          <a th:href="@{/utilisateur/delete}">
-            Supprimer le compte
-          </a>
-        </button>
+        </div>
+        <div>
+          <button type="button">
+            <a th:href="@{/utilisateur/delete}">
+              Supprimer le compte
+            </a>
+          </button>
+        </div>
       </div>
 
 

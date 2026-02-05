@@ -57,20 +57,63 @@
     color: #ff2a2a;
     margin: 0;
 }
-.hidden{
-    display: none;
+
+.section-filtre {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid #E2E8F0;
 }
-/*.btn-search {*/
-/*    background-color: white;*/
-/*    width: 30%;*/
-/*    text-align: end;*/
-/*    font-weight: 600;*/
-/*    height: auto;*/
-/*    !*border: darkblue;*!*/
-/*    border-radius: 3px;*/
-/*    color: darkblue;*/
-/*}*/
-.btn-delete {
+
+
+.section-filtre form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+.section-filtre label {
+    font-weight: 600;
+    color: black;
+}
+.section-filtre select,
+input {
+    padding: 10px 15px;
+    border: 2px solid whitesmoke;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: "Amiri", serif;
+}
+
+.section-filtre select {
+    width: 200px;
+}
+
+.section-filtre button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor:pointer;
+    text-decoration: none;
+    font-family: "Amiri", serif;
+}
+
+.btn-search {
+    background: darkblue;
+    color: white;
+}
+
+.btn-search:hover {
+    background: #4038f1;
+    transform: translateY(-2px);
+}
+
+
+.btn-reset {
     display: inline-block;
     padding: 8px 16px;
     background-color: #dc3545;
@@ -80,6 +123,7 @@
     cursor: pointer;
 }
 
-.btn-delete:hover {
+.btn-reset:hover {
     background-color: #c82333;
+    transform: translateY(-2px);
 }
