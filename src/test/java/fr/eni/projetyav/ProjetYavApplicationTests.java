@@ -59,5 +59,9 @@ class ProjetYavApplicationTests {
         long id_utilisateur=1;
         utilisateurService.eliminationProfil(id_utilisateur);
     }
+    @Test
+    void testVoirTousLesUtilisateurs (){
+        utilisateurService.readAll();
+    }
 
 }

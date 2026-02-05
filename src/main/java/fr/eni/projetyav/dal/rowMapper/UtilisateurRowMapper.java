@@ -17,9 +17,9 @@ public class UtilisateurRowMapper implements RowMapper<Utilisateur> {
         user.setEmail(rs.getString("email"));
         user.setTelephone(rs.getString("telephone"));
         user.setRue(rs.getString("rue"));
-        user.setCodePostal(rs.getLong("codePostal"));
+        user.setCodePostal(rs.getLong("code_postal"));
         user.setVille(rs.getString("ville"));
-        user.setPassword(rs.getString("password"));
+        user.setPassword(rs.getString("mot_de_passe"));
         user.setCredit(rs.getLong("credit"));
         user.setAdministrateur(rs.getString("administrateur"));
         user.setActif(rs.getBoolean("actif"));

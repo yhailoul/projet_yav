@@ -16,6 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -68,11 +69,11 @@ public class ArticleVenduController {
         return"add_article";
     }
 
-//    @PostMapping("/article/create")
-//    public String createArticle(@ModelAttribute("article") ArticleVendu articleVendu){
-//        this.articleVenduManager.ajouterArticleVendu(articleVendu);
-//        return"redirect:/view_articles";
-//    }
+    @PostMapping("/article/create")
+    public String createArticle(@ModelAttribute("article") ArticleVendu articleVendu){
+        this.articleVenduManager.ajouterArticleVendu(articleVendu);
+        return"redirect:/view_articles";
+    }
 
 
 
@@ -97,47 +98,76 @@ public class ArticleVenduController {
         return"redirect:/article";
     }
 
+    @GetMapping("/article/view")
+    public String displayArticle(
+            @RequestParam(name="id_categorie", required=false) Integer id_categorie,
+            @RequestParam(name="nomArticle", required=false) String nomArticle,
+            Model model) {
+
+        model.addAttribute("listeCategorie", categorieManager.voirLesCategories());
+        // Liste complète
+        List<ArticleVendu> listeArticle = articleVenduManager.voirArticleVendu();
+        model.addAttribute("listeArticle", listeArticle);
+
+        // Filtre par nom
+        List<ArticleVendu> parNom = new ArrayList<>();
+        if(nomArticle != null && !nomArticle.isEmpty()) {
+            parNom = articleVenduManager.chercherArticleVenduNom(nomArticle); // ✅ passer le param
+        }
+        model.addAttribute("parNom", parNom);
+
+        // Filtre par catégorie
+        List<ArticleVendu> parCategorie = new ArrayList<>();
+        if(id_categorie != null) {
+            parCategorie = articleVenduManager.chercherArticleVenduCategorie(id_categorie);
+        }
+        model.addAttribute("parCategorie", parCategorie);
 
 
-    @GetMapping("/upload")
-    public String listUploadedFiles(Model model) {
-        model.addAttribute("files", storageManager.loadAll().map(
-                        path -> MvcUriComponentsBuilder.fromMethodName(ArticleVenduController.class,
-                                "serveFile", path.getFileName().toString()).build().toUri().toString())
-                .collect(Collectors.toList()));
 
-        return "uploadForm";
+        return "view_article";
     }
 
-    @GetMapping("/file/jesaispas")
-    @ResponseBody
-    public ResponseEntity<Resource> serveFile(@PathVariable String filename){
-
-        Resource file = (Resource) storageManager.loadAsResource(filename);
-
-        if(file == null)
-            return  ResponseEntity.notFound().build();
-
-        return  ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION,
-                "attachment; filename=\""+ file.getFilename() + "\"").body(file);
-    }
-
-    @PostMapping("/upload")
-    public String handleFileUpload (@RequestParam("file") MultipartFile file,
-                                    RedirectAttributes redirectAttributes){
-        storageManager.store(file);
-        redirectAttributes.addFlashAttribute("message",
-                "Votre fichier a été téléchargé avec succès" + file.getOriginalFilename() + "!");
-
-        return "redirect:/vendre";
-    }
-
-    @ExceptionHandler(StorageFileNotFoundException.class)
-    public ResponseEntity<?>
-    handleStorageFileNotFound(StorageFileNotFoundException exc) {
-        return ResponseEntity.notFound().build();
-    }
-
-
+//
+//    @GetMapping("/upload")
+//    public String listUploadedFiles(Model model) {
+//        model.addAttribute("files", storageManager.loadAll().map(
+//                        path -> MvcUriComponentsBuilder.fromMethodName(ArticleVenduController.class,
+//                                "serveFile", path.getFileName().toString()).build().toUri().toString())
+//                .collect(Collectors.toList()));
+//
+//        return "uploadForm";
+//    }
+//
+//    @GetMapping("/file/jesaispas")
+//    @ResponseBody
+//    public ResponseEntity<Resource> serveFile(@PathVariable String filename){
+//
+//        Resource file = (Resource) storageManager.loadAsResource(filename);
+//
+//        if(file == null)
+//            return  ResponseEntity.notFound().build();
+//
+//        return  ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION,
+//                "attachment; filename=\""+ file.getFilename() + "\"").body(file);
+//    }
+//
+//    @PostMapping("/upload")
+//    public String handleFileUpload (@RequestParam("file") MultipartFile file,
+//                                    RedirectAttributes redirectAttributes){
+//        storageManager.store(file);
+//        redirectAttributes.addFlashAttribute("message",
+//                "Votre fichier a été téléchargé avec succès" + file.getOriginalFilename() + "!");
+//
+//        return "redirect:/vendre";
+//    }
+//
+//    @ExceptionHandler(StorageFileNotFoundException.class)
+//    public ResponseEntity<?>
+//    handleStorageFileNotFound(StorageFileNotFoundException exc) {
+//        return ResponseEntity.notFound().build();
+//    }
+//
+//
 
 }

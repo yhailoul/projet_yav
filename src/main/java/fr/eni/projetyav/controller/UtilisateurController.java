@@ -184,15 +184,15 @@ public class UtilisateurController {
     @GetMapping("/allUsers")
     public String viewAllUsers(Model model) {
         model.addAttribute("userList", userService.readAll());
-        return "view_user_profile"; // Changé le chemin du template
+        return "view_all"; // Changé le chemin du template
     }
 
     // Voir le profil d'un utilisateur spécifique (ADMIN)
     @GetMapping("/allUsers/profil")
     public String displayUserDetails(@RequestParam("id") long id, Model model) {
         Utilisateur user = userService.getUserById(id);
-        model.addAttribute("user", user);
-        return "view_user_profile"; // Changé le chemin du template
+        model.addAttribute("utilisateur", user);
+        return "view_all_details"; // Changé le chemin du template
     }
 
     // Désactiver un utilisateur (ADMIN)

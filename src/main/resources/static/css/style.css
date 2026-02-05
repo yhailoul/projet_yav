@@ -29,6 +29,11 @@ body {
     object-fit: cover;
     border-radius: 50%;
 }
+.image_details img{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
 
 header nav a {
     text-decoration: none;

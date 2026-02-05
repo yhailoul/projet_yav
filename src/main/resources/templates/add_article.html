@@ -3,6 +3,8 @@
 						(title= ~{:: title},
 						content= ~{::main} )}">
 <main>
+    <h1>VENDEZ N'IMPORTE QUOI
+        MAIS NE DEVENEZ PAS N'IMPORTE QUI</h1>
     <form th:action="@{/utilisateur/article/create}"
           method="post"
           data-th-object="${article}">
@@ -23,7 +25,7 @@
             </li>
             <li>
                 <label for="description">Description</label>
-                <input id="description" type="text" name="description">
+                <textarea id="description" type="text" name="description"></textarea>
             </li>
             <li>
                 <label for="dateDebutEnchere">Début de début des enchères</label>
@@ -54,7 +56,9 @@
                 </ul>
             </div>
             <li>
-                <button type="submit">Et hop!</button>
+
+                <button type="submit"
+                onclick="confirm('Votre article trop kawai a été ajouté avec succès! ')">Et hop!</button>
             </li>
         </ul>
     </form>

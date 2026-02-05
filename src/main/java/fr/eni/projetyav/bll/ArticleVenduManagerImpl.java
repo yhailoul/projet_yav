@@ -22,7 +22,8 @@ public class ArticleVenduManagerImpl implements ArticleVenduManager{
     }
 
     @Override
-    public ArticleVendu chercherArticleVendu(long id) {
+    public ArticleVendu chercherArticleVendu(long id)
+    {
         return  this.articleVenduRepository.chercherArticleVendu(id);
     }
 

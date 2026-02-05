@@ -130,18 +130,32 @@ public class PageAccueilController {
 
 //    }
 
-
+//
+//    @GetMapping("/article/details")
+//    public String displayArticleDetails(@RequestParam(name="id") long id, Model model){
+//        ArticleVendu articleVendu= articleVenduManager.chercherArticleVendu(id);
+//        List<Categorie>listeCategorie = categorieManager.voirLesCategories();
+//        System.out.println("article : "+ articleVendu);
+//        model.addAttribute("getId_categorie", articleVendu.getCategorie().getId_categorie());
+//        model.addAttribute("article", articleVendu);
+//        model.addAttribute("listeCategorie",listeCategorie);
+//        return "view_article_details";
+//    }
     @GetMapping("/article/details")
-    public String displayArticleDetails(@RequestParam(name="id") long id, Model model){
-        ArticleVendu articleVendu= articleVenduManager.chercherArticleVendu(id);
-        List<Categorie>listeCategorie = categorieManager.voirLesCategories();
-        System.out.println("article : "+ articleVendu);
-        model.addAttribute("selectedTypeId", articleVendu.getId_categorie());
+    public String displayArticleDetails(@RequestParam(name="id") long id, Model model) {
+        // On cherche l'article, sans filtrer par utilisateur
+        ArticleVendu articleVendu = articleVenduManager.chercherArticleVendu(id);
+
+
+        List<Categorie> listeCategorie = categorieManager.voirLesCategories();
+
+        model.addAttribute("selectedTypeId",
+                articleVendu.getCategorie() != null ? articleVendu.getCategorie().getId_categorie() : null);
         model.addAttribute("article", articleVendu);
-        model.addAttribute("listeCategorie",listeCategorie);
+        model.addAttribute("listeCategorie", listeCategorie);
+
         return "view_article_details";
     }
-
     // POUR TESTER JE METS çA LA ET APRES JE METTRAI çA DANS UTILISATEUR CONTROLLER
 //    @PostMapping("/article/create")
 //    public String createArticle(@ModelAttribute("article") ArticleVendu articleVendu){
