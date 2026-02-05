@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 //beans nécessaires pour se conformer à la BDD
-public class Utilisateur {
+public class Utilisateur extends ArticleVendu {
 //    private long id_utilisateur;
 //    @NotNull(message="il faut remplir ce champs")
 //    @Size(min=3, max=255, message = "la taille doit être entre 3 et 255 caractères alphanumériques")
