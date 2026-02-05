@@ -123,8 +123,6 @@ public class UtilisateurController {
             return "redirect:/login";
         }
 
-
-
         model.addAttribute("utilisateur", currentUser);
 
         return "modification_profil";
@@ -185,7 +183,7 @@ public class UtilisateurController {
     @GetMapping("/allUsers")
     public String viewAllUsers(Model model) {
         model.addAttribute("userList", userService.readAll());
-        return "admin/user_list"; // Changé le chemin du template
+        return "view_user_profile"; // Changé le chemin du template
     }
 
     // Voir le profil d'un utilisateur spécifique (ADMIN)
@@ -193,7 +191,7 @@ public class UtilisateurController {
     public String displayUserDetails(@RequestParam("id") long id, Model model) {
         Utilisateur user = userService.getUserById(id);
         model.addAttribute("user", user);
-        return "admin/view_user_profile"; // Changé le chemin du template
+        return "view_user_profile"; // Changé le chemin du template
     }
 
     // Désactiver un utilisateur (ADMIN)

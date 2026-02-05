@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="layout/layout:: frag-layout
+						(title= ~{:: title},
+						content= ~{::main} )">
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <title>Error 400 - Bad Request </title>
+</head>
+
+<main>
+    <h1>Error - Bad Request</h1>
+    <h3> La requête envoyée au serveur est mal formée ou invalide</h3>
+    <h4>(syntaxe, paramètres, headers incorrects).</h4>
+    <img th:src="@{/image/error400}">
+    crée une image d'un robot qui ne comprends pas qu'est qu'il lit dans une feuille. Utilise un style stylisé et une palette de couleur sur les tons bleus
+</main>
+</html>
