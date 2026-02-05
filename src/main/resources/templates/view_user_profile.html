@@ -9,21 +9,22 @@
   <title>Mon profil - YAV Enchères </title>
 </head>
 
-<main>
+<main class="Profil-container">
 
-    <nav>
-      <ul>
-        <li>
-          <a th:href="@{/}"> Accueil</a>
-        </li>
-        <li>
-          <a th:href="@{/utilisateur/profil}"> Mon profil</a>
-        </li>
-      </ul>
-    </nav>
+<!--    <nav>-->
+<!--      <ul>-->
+<!--        <li>-->
+<!--          <a th:href="@{/}"> Accueil</a>-->
+<!--        </li>-->
+<!--        <li>-->
+<!--          <a th:href="@{/utilisateur/profil}"> Mon profil</a>-->
+<!--        </li>-->
+<!--      </ul>-->
+<!--    </nav>-->
+  <h1>Mon Profil</h1>
 
   <div>
-    <h2>
+    <h2 class="Bienvenu">
 
       Bienvenue, <span th:text="${utilisateur.prenom}+' '+${utilisateur.nom}">Utilisateur</span> !
 
@@ -45,51 +46,50 @@
           <h4>
             pseudo: <span th:text="${utilisateur.pseudo}"></span>
           </h4>
-          </div>
+        </div>
         <div>
           <h4>
             nom: <span th:text="${utilisateur.nom}"></span>
           </h4>
-          </div>
+        </div>
         <div>
           <h4>
             prénom: <span th:text="${utilisateur.prenom}"></span>
           </h4>
-          </div>
+        </div>
         <div>
           <h4>
             email: <span th:text="${utilisateur.email}"></span>
           </h4>
-          </div>
-        <div>
-          <h3>
-            téléphone: <span th:text="${utilisateur.telephone}"></span>
-          </h3>
         </div>
-
-      </div>
-
-      <div>
-        <h3>
-          Adresse
-        </h3>
-          <div>
+        <div>
+          <h4>
+            téléphone: <span th:text="${utilisateur.telephone}"></span>
+          </h4>
+        </div>
+        <div>
+        <div>
             <h4>
               rue: <span th:text="${utilisateur.rue}"></span>
             </h4>
-            </div>
-          <div>
+        </div>
+        <div>
             <h4>
               code postal: <span th:text="${utilisateur.codePostal}"></span>
             </h4>
-            </div>
-          <div>
+        </div>
+        <div>
             <h4>
               ville: <span th:text="${utilisateur.ville}"></span>
             </h4>
-            </div>
+        </div>
       </div>
+    </div>
+  </div>
+
+
       <!--MDR C'EST POUR FAIRE GENRE, CA NE FONCTIONNE PAS-->
+  <div class="corps-carte-profil2">
       <div>
         <form method="POST" enctype="multipart/form-data" action="/">
           <table>
@@ -108,10 +108,10 @@
           crédit: <span th:text="${utilisateur.credit} + 'points'"></span>
         </div>
         <div>
-          <button th:href="@{/recompenses/quotidienne/cliquer}"  id="btn-recompense" type="button">
+          <button style="padding: 10px 15px; background: darkblue; color: white; border-radius: 5px" th:href="@{/recompenses/quotidienne/cliquer}"  id="btn-recompense" type="button">
             Ajouter des crédits
           </button>
-          <span id="msg-credit"> </span>
+          <span style="font-family: 'Amiri', serif; color: green" id="msg-credit"> </span>
         </div> <!--faut que je prévois une logique pour acheter des points: mais en tout cas je devrais aller dans une autre page -->
       </div>
 
@@ -130,14 +130,11 @@
           </a>
         </button>
       </div>
-
-
-
     </div>
   </div>
 
   <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
-    <table>
+    <table class="-profil-table">
       <thead>
         <tr>
           <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> pseudo</td>
