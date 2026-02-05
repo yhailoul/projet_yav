@@ -22,8 +22,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.io.IOException;
@@ -82,13 +80,13 @@ public class UtilisateurController {
     }
 
     @PostMapping("/register")
-    public String signUpUser(/*@Valid*/ @ModelAttribute("user") Utilisateur user/*,
+    public String signUpUser(@ModelAttribute("user") Utilisateur user,/*
                              BindingResult bindingResult,*/ @RequestParam("confirmation") String confirmation){
         /*if (bindingResult.hasErrors()) {
             return "signup_page";
         }*/
 
-        if(confirmation.equals(user.getPassword())){
+        if(!confirmation.equals(user.getPassword())){
             return "signup_page";
         }
         this.userService.insertionProfilDansBDD(user);
@@ -107,8 +105,16 @@ public class UtilisateurController {
 
         return "view_user_profile";
     }
+//pour voir le profil des autres
+    @GetMapping("/profilDetails")
+    public String viewOthersProfile (Utilisateur user, Model model){
+        long id = user.getId_utilisateur();
+        Utilisateur utilisateur = userService.getUserById(id);
+        model.addAttribute("utilisateur",utilisateur);
+        return"view_other_users_profile";
+    }
 
-    // Modification du profil
+// Modification de son propre profil
     @GetMapping("/modificationProfil")
     public String modificationProfil(Authentication authentication, Model model) {
         Utilisateur currentUser = getCurrentUser(authentication);
