@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
-<head th:replace="layout/layout:: frag-layout
+<html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
-						content= ~{::main} )">
+						content= ~{::main} )}" lang="fr">
+<head>
     <meta charset="UTF-8">
-
-    <link rel="stylesheet" th:href="@{/css/index.css}">
-    <title>Error 404 - Not Found </title>
+    <title>modification profil</title>
 </head>
-
+<body>
 <main>
     <h1>Error - Not Found</h1>
-    <h3>La ressouce demandée n'existe plus oou pas.</h3>
-    <img th:src="@{/image/error404}" alt="image d'un robot avec une loupe qui ne trouve pas ce qu'il cherche">
+    <h3>La ressouce demandée n'existe plus ou pas.</h3>
+    <img th:src="@{/image/error404.png}" alt="image d'un robot avec une loupe qui ne trouve pas ce qu'il cherche">
 </main>
+</body>
 </html>
