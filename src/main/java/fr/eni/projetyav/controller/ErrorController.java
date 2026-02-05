@@ -1,4 +1,4 @@
-/*package fr.eni.projetyav.controller;
+package fr.eni.projetyav.controller;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.http.HttpServletRequest;
@@ -55,4 +55,4 @@ public class ErrorController implements org.springframework.boot.webmvc.error.Er
         return "Error500";
     }
 
-}*/
+}
