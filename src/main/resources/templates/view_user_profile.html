@@ -89,7 +89,17 @@
             </h4>
             </div>
       </div>
+      <!--MDR C'EST POUR FAIRE GENRE, CA NE FONCTIONNE PAS-->
+      <div>
+        <form method="POST" enctype="multipart/form-data" action="/">
+          <table>
+            <tr><td>Téléchargez une photo de profil: </td><td><input type="file" name="file" /></td></tr>
+            <tr><td></td><td><input type="submit" value="Upload" /></td></tr>
+          </table>
+        </form>
+      </div>
 
+      <button><a th:href="@{/utilisateur/article/add}">Ajouter un article</a></button>
       <div>
         <h3>
           Information financières

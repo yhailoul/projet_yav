@@ -16,8 +16,9 @@ public interface ArticleVenduManager {
     ArticleVendu chercherArticleVendu(long id);
 
     //L'UTILISATEUR PEUT VOIR SES VENTE PASSEES, EN COURS ET FUTURES
+    public List<ArticleVendu> toutesMesVentes(long id);
     public List<ArticleVendu> mesVentePassee(long id);
-    public List<ArticleVendu> mesArticlesVendusCours(long id);
+    public List<ArticleVendu> mesVenteEnCours(long id);
     public List<ArticleVendu> mesVenteFuture(long id);
 
 

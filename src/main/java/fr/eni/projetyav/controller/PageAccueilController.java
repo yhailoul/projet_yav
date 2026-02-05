@@ -10,6 +10,8 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.ArrayList;
@@ -100,6 +102,7 @@ public class PageAccueilController {
         model.addAttribute("parCategorie", parCategorie);
 
 
+
         return "index";
     }
 
@@ -128,15 +131,22 @@ public class PageAccueilController {
 //    }
 
 
-//    @GetMapping("/article/details")
-//    public String displayBarbieDetails(@RequestParam(name="id") long id, Model model){
-//        ArticleVendu articleVendu= articleVenduManager.chercherArticleVendu(id);
-//        List<Categorie>listeCategorie = categorieManager.voirLesCategories();
-//        System.out.println("article : "+ articleVendu);
-//        model.addAttribute("selectedTypeId", articleVendu.getId_categorie());
-//        model.addAttribute("article", articleVendu);
-//        model.addAttribute("listeCategorie",listeCategorie);
-//        return "view_article_details";
+    @GetMapping("/article/details")
+    public String displayArticleDetails(@RequestParam(name="id") long id, Model model){
+        ArticleVendu articleVendu= articleVenduManager.chercherArticleVendu(id);
+        List<Categorie>listeCategorie = categorieManager.voirLesCategories();
+        System.out.println("article : "+ articleVendu);
+        model.addAttribute("selectedTypeId", articleVendu.getId_categorie());
+        model.addAttribute("article", articleVendu);
+        model.addAttribute("listeCategorie",listeCategorie);
+        return "view_article_details";
+    }
+
+    // POUR TESTER JE METS çA LA ET APRES JE METTRAI çA DANS UTILISATEUR CONTROLLER
+//    @PostMapping("/article/create")
+//    public String createArticle(@ModelAttribute("article") ArticleVendu articleVendu){
+//        this.articleVenduManager.ajouterArticleVendu(articleVendu);
+//        return"redirect:/view_articles";
 //    }
 
 }

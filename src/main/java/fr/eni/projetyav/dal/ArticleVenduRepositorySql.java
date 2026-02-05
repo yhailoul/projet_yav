@@ -16,6 +16,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
+
 @Repository
 
 public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
@@ -28,6 +30,8 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
         this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
     }
 
+    //VOIR LES ARTICLES EN TANT QUE NON CONNECTE
+    //VOIR TOUTES VENTES EN COURS PEU IMPORTE LA DATE
     @Override
     public List<ArticleVendu> voirArticleVendu() {
         String sql = "select * from article_vendu";
@@ -37,6 +41,7 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(ArticleVendu.class));
     }
 
+    //TROUVER UN ARTICLE PRECIS SELON SON ID
     @Override
     public ArticleVendu chercherArticleVendu(long id) {
 
@@ -74,8 +79,37 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
         }
     }
 
+    //TOUTES VENTES EN COURS
+    public List<ArticleVendu> chercherVenteEnCours(){
+        String sql= """
+        SELECT
+        e.id_article,
+        e.id_enchere,
+                a.nom_article,
+                a.description,
+                a.date_debut_encheres,
+                a.date_fin_enchere,
+                u.id_utilisateur,
+                u.pseudo,
+                c.id_categorie,
+                c.libelle,
+                a.mise_a_prix,
+                a.prix_vente,
+        a.etat_vente
+        FROM article_vendu a
+        LEFT JOIN enchere e ON e.id_article = a.id_article
+        LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
+        JOIN categorie c ON a.id_categorie = c.id_categorie
+        WHERE a.date_debut_encheres <= GETDATE()
+            AND a.date_fin_enchere > GETDATE()  
+         """;
+        // Exécute la requête correctement avec le RowMapper
+        List<ArticleVendu> venteEnCours = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
 
+        return venteEnCours;
+    }
 
+    // TROUVER UN ARTICLE SELON SON NOM
     @Override
     public List<ArticleVendu> chercherArticleVenduNom(String nomArticle) {
         String sql = """
@@ -98,7 +132,8 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
     LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
     JOIN categorie c ON a.id_categorie = c.id_categorie
     WHERE a.nom_article LIKE :nomArticle
-    AND a.date_fin_enchere > GETDATE() 
+      AND a.date_debut_encheres <= GETDATE()
+    AND a.date_fin_enchere >= GETDATE() 
 """;
 
         Map<String, Object> params = new HashMap<>();
@@ -146,48 +181,42 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
 
 
     }
-    public List<ArticleVendu> mesArticlesVendusCours(long id){
-        String sql= """
-        
-                SELECT
-            a.id_article,
-            e.id_enchere,
-            a.nom_article,
-            a.description,
-            a.date_debut_encheres,
-            a.date_fin_enchere,
-            u.id_utilisateur,
-            u.pseudo,
-            c.id_categorie,
-            c.libelle,
-            a.mise_a_prix,
-            a.prix_vente,
-            a.etat_vente
-        FROM article_vendu a
-                 LEFT JOIN enchere e ON e.id_article = a.id_article
-                 LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
-                 LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
-        WHERE a.id_utilisateur =:id_utilisateur
-        AND a.date_debut_encheres <= GETDATE()    AND a.date_fin_enchere >= GETDATE();
-        """;
-        List<ArticleVendu> mesVentesEnCours = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
 
-        // Debug : affiche dans la console
-//        venteEnCours.forEach(e -> {
-//            System.out.println("Vente en Cours: " + e.getId_enchere() +
-//                    " Article: " + (e.getArticleVendu() != null ? e.getArticleVendu().getNomArticle() : "null") +
-//                    " Utilisateur: " + (e.getUtilisateur() != null ? e.getUtilisateur().getPseudo() : "null"));
-//        });
-
-        return mesVentesEnCours;
-}
-
-
-public List<ArticleVendu> chercherVenteEnCours(){
-String sql= """
-        SELECT
-        e.id_article,
+    //VUE SELON UTILISATEUR CONNECTE
+    //SEUL L'UTILISATEUR PEUT AVOIR ACCES A SES VENTES EN COURS DEPUIS SON COMPTE
+    public List<ArticleVendu> mesVentePassee(long id_utilisateur){
+        String sql = """ 
+    SELECT
+        a.id_article,
         e.id_enchere,
+        a.nom_article,
+        a.description,
+        a.date_debut_encheres,
+        a.date_fin_enchere,
+        u.id_utilisateur,
+        u.pseudo,
+        c.id_categorie,
+        c.libelle,
+        a.mise_a_prix,
+        a.prix_vente,
+        a.etat_vente
+    FROM article_vendu a
+    LEFT JOIN enchere e ON e.id_article = a.id_article
+    LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
+    LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
+    WHERE a.id_utilisateur = ?
+      AND a.date_fin_enchere < GETDATE()    
+    """;
+
+        return jdbcTemplate.query(sql, new ArticleVenduRowMapper(), id_utilisateur);
+    }
+
+    public List<ArticleVendu> mesVenteEnCours(long id_utilisateur){
+        
+               String sql = """
+        SELECT
+        a.id_article,
+                e.id_enchere,
                 a.nom_article,
                 a.description,
                 a.date_debut_encheres,
@@ -198,65 +227,52 @@ String sql= """
                 c.libelle,
                 a.mise_a_prix,
                 a.prix_vente,
-        a.etat_vente
+                a.etat_vente
         FROM article_vendu a
         LEFT JOIN enchere e ON e.id_article = a.id_article
+        LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
         LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
-        JOIN categorie c ON a.id_categorie = c.id_categorie
-        WHERE a.date_debut_encheres <= GETDATE()
-            AND a.date_fin_enchere > GETDATE()  
-         """;
-        // Exécute la requête correctement avec le RowMapper
-        List<ArticleVendu> venteEnCours = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
+        WHERE a.id_utilisateur = ?
+                AND a.date_debut_encheres <= GETDATE()
+        AND a.date_fin_enchere >= GETDATE();
+        """;
 
-        // Debug : affiche dans la console
-//        venteEnCours.forEach(e -> {
-//            System.out.println("Vente en Cours: " + e.getId_enchere() +
-//                    " Article: " + (e.getArticleVendu() != null ? e.getArticleVendu().getNomArticle() : "null") +
-//                    " Utilisateur: " + (e.getUtilisateur() != null ? e.getUtilisateur().getPseudo() : "null"));
-//        });
+        List<ArticleVendu> mesVenteEnCours = jdbcTemplate.query(sql, new Object[]{id}, new ArticleVenduRowMapper());
 
-        return venteEnCours;
+        return mesVenteEnCours;
+
     }
 
-    public List<ArticleVendu> mesVenteFuture(long id){
-        String sql= """ 
-        
-                SELECT
-            a.id_article,
-            e.id_enchere,
-            a.nom_article,
-            a.description,
-            a.date_debut_encheres,
-            a.date_fin_enchere,
-            u.id_utilisateur,
-            u.pseudo,
-            c.id_categorie,
-            c.libelle,
-            a.mise_a_prix,
-            a.prix_vente,
-            a.etat_vente
-        FROM article_vendu a
-                 LEFT JOIN enchere e ON e.id_article = a.id_article
-                 LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
-                 LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
-        WHERE a.id_utilisateur =:id_utilisateur
-        AND a.date_debut_encheres > GETDATE()  
-         """;
-        // Exécute la requête correctement avec le RowMapper
-        List<ArticleVendu> venteFuture = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
 
-        // Debug : affiche dans la console
-//        venteEnCours.forEach(e -> {
-//            System.out.println("Vente en Cours: " + e.getId_enchere() +
-//                    " Article: " + (e.getArticleVendu() != null ? e.getArticleVendu().getNomArticle() : "null") +
-//                    " Utilisateur: " + (e.getUtilisateur() != null ? e.getUtilisateur().getPseudo() : "null"));
-//        });
+    public List<ArticleVendu> mesVenteFuture(long id_utilisateur){
+        String sql = """ 
+    SELECT
+        a.id_article,
+        e.id_enchere,
+        a.nom_article,
+        a.description,
+        a.date_debut_encheres,
+        a.date_fin_enchere,
+        u.id_utilisateur,
+        u.pseudo,
+        c.id_categorie,
+        c.libelle,
+        a.mise_a_prix,
+        a.prix_vente,
+        a.etat_vente
+    FROM article_vendu a
+    LEFT JOIN enchere e ON e.id_article = a.id_article
+    LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
+    LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
+    WHERE a.id_utilisateur = ?
+      AND a.date_debut_encheres > GETDATE()  
+    """;
 
-        return venteFuture;
+        return jdbcTemplate.query(sql, new ArticleVenduRowMapper(), id_utilisateur);
+
     }
 
-    public List<ArticleVendu> mesVentePassee(long id){
+    public List<ArticleVendu> toutesMesVentes (long id){
         String sql= """ 
         SELECT
             a.id_article,
@@ -277,30 +293,24 @@ String sql= """
                  LEFT JOIN categorie c ON a.id_categorie = c.id_categorie
                  LEFT JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur
         WHERE a.id_utilisateur =:id_utilisateur
-        AND a.date_fin_enchere < GETDATE()    
          """;
         // Exécute la requête correctement avec le RowMapper
-        List<ArticleVendu> ventePassee = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
+        List<ArticleVendu> toutesMesVentes = jdbcTemplate.query(sql, new ArticleVenduRowMapper());
 
-        // Debug : affiche dans la console
-//        venteEnCours.forEach(e -> {
-//            System.out.println("Vente en Cours: " + e.getId_enchere() +
-//                    " Article: " + (e.getArticleVendu() != null ? e.getArticleVendu().getNomArticle() : "null") +
-//                    " Utilisateur: " + (e.getUtilisateur() != null ? e.getUtilisateur().getPseudo() : "null"));
-//        });
-
-        return ventePassee;
+        return toutesMesVentes;
     }
 
 
 
+//CRUD SANS LE R CAR ILS SONT DEJA AU DESSUS - CREATE / UPDATE/ DELETE
+    //CREATE
     @Override
     public void ajouterArticleVendu(ArticleVendu articleVendu) {
         //création de l'élément qui permet de récupérer l'id
         GeneratedKeyHolder keyHolder = new GeneratedKeyHolder();
 
-        String sql = "insert into article_vendu(nom_article, description, date_debut_encheres, date_fin_enchere, mise_a_prix, id_categorie)"+
-        "values(:nom_article, :description, :date_debut_encheres, :date_fin_enchere, :mise_a_prix, :categorie)";
+        String sql = "insert into article_vendu(nom_article, description, date_debut_encheres, date_fin_enchere, mise_a_prix, id_categorie, id_utilisateur)"+
+        "values(:nomArticle, :description, :dateDebutEnchere, :dateFinEnchere, :miseAPrix, :id_categorie, :id_utilisateur)";
 // IL FAUT QUE LA DATE DE DEBUT SOIT ANTERIEURE A LA DATE DE FIN
         //à utiliser lorsque les noms de la table et de la bo sont identiques
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(articleVendu);
@@ -320,7 +330,7 @@ String sql= """
     public void modifArticleVendu(ArticleVendu articleVendu) {
     String sql =  """
 update article_vendu
-    set nom_article =:nom_article , description =:description, date_debut_encheres=:date_debut_encheres, , date_fin_enchere=:date_fin_enchere, mise_a_prix=:mise_a_prix, id_categorie=:id_categorie
+    set nom_article =:nomArticle , description =:description, date_debut_encheres=:dateDebutEnchere , date_fin_enchere=:dateFinEnchere, mise_a_prix=:miseAPrix, id_categorie=:id_categorie
 
    where id_article=:id_article
                 """;

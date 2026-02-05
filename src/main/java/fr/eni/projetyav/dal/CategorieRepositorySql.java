@@ -58,7 +58,7 @@ public class CategorieRepositorySql implements CategorieRepository {
         String sql ="delete from categorie where id=:id;";
 
         MapSqlParameterSource map = new MapSqlParameterSource();
-        map.addValue("id", id);
+        map.addValue("id_categorie", id);
 
         namedParameterJdbcTemplate.update(sql, map);
     }
@@ -66,10 +66,10 @@ public class CategorieRepositorySql implements CategorieRepository {
     @Override
     public Categorie trouverCategorieParId(long id) {
 
-        String sql = "select * from categorie where id =:id;";
+        String sql = "select * from categorie where id_categorie =:id_categorie";
 
         MapSqlParameterSource map = new MapSqlParameterSource();
-        map.addValue("id", id);
+        map.addValue("id_categorie", id);
 
         try {
             return namedParameterJdbcTemplate.queryForObject(sql, map,

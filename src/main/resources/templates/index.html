@@ -163,19 +163,58 @@
 
         </section>
 
+<!--    POUR TESTER JE METS çA LA ET APRES çA IRA DANS LE ADD_ARTICLE-->
 
-<!--        <p>Nombre d'enchères : <span th:text="${#lists.size(encheres)}"></span></p>-->
+<!--    <form th:action="@{/article/create}"-->
+<!--          method="post"-->
+<!--          data-th-object="${article}">-->
+<!--        <ul class="flex-outer">-->
+<!--            <li>-->
+<!--                <label for="idName">Nom</label>-->
+<!--                <input id="idName" type="text" data-th-field="*{nomArticle}">-->
+<!--            </li>-->
+<!--            <li>-->
+<!--                <label for="idCategorie">Categorie</label>-->
 
-<!--        <ul>-->
-<!--            <li th:each="e : ${encheres}" th:text="${e.id} + ' - ' + ${e.montantEnchere}">Test</li>-->
+<!--                <select id="idCategorie" th:field="*{categorie}">-->
+<!--                    <option th:each="item: ${listeCategorie}"-->
+<!--                            th:text="${item.libelle}"-->
+<!--                            th:value="${item.id_categorie}">-->
+<!--                    </option>-->
+<!--                </select>-->
+<!--            </li>-->
+<!--            <li>-->
+<!--                <label for="dateDebut">Début de début des enchères</label>-->
+<!--                <input id="dateDebut" type="date" name="dateDebut">-->
+<!--            </li>-->
+<!--            <li>-->
+<!--                <label for="dateFin">Début de début des enchères</label>-->
+<!--                <input id="dateFin" type="date" name="dateFin">-->
+<!--            </li>-->
+<!--            <li>-->
+<!--                <label for="idMiseAPrix">Mise à prix</label>-->
+<!--                <input id="idMiseAPrix" type="number" data-th-field="*{miseAPrix}">-->
+<!--            </li>-->
+<!--            <div>-->
+<!--                <form method="POST" enctype="multipart/form-data" action="/">-->
+<!--                    <table>-->
+<!--                        <tr><td>Téléchargez une photo de votre article: </td><td><input type="file" name="file" /></td></tr>-->
+<!--                        <tr><td></td><td><input type="submit" value="Upload" /></td></tr>-->
+<!--                    </table>-->
+<!--                </form>-->
+<!--            </div>-->
+
+<!--            <div>-->
+<!--                <ul>-->
+<!--                    <li th:each="file : ${files}">-->
+<!--                        <a th:href="${file}" th:text="${file}" />-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--            <li>-->
+<!--                <button type="submit">Et hop!</button>-->
+<!--            </li>-->
 <!--        </ul>-->
-
-
-        <!--        <div>-->
-<!--&lt;!&ndash;faire fonction qui dit ça si pas d'enchere en cours&ndash;&gt;-->
-<!--            <p>pas d'enchère en cours pour le moment</p>-->
-<!--        </div>-->
-
-<!--    </div>-->
+<!--    </form>-->
 
 </main>
