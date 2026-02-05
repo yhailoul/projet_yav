@@ -265,14 +265,6 @@ public class UtilisateurController {
         }
 
 
-        // LOG POUR DEBUG
-        System.out.println("=== CRÉATION ARTICLE ===");
-        System.out.println("Utilisateur ID: " + currentUser.getId_utilisateur());
-        System.out.println("Nom article: " + articleVendu.getNomArticle());
-        System.out.println("Date début: " + articleVendu.getDateDebutEnchere());
-        System.out.println("Date fin: " + articleVendu.getDateFinEnchere());
-        System.out.println("Catégorie ID: " + id_categorie);
-
         // Validation de la date
         if(articleVendu.getDateFinEnchere().isBefore(articleVendu.getDateDebutEnchere())){
             model.addAttribute("error", "La date de fin doit être après la date de début");
