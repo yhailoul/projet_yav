@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="layout/layout:: frag-layout
+						(title= ~{:: title},
+						content= ~{::main} )">
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <title>Error 403 - Forbidden </title>
+</head>
+
+<main>
+    <h1>Error - Forbidden</h1>
+    <h3> Accès interdit à la ressource demandée.</h3>
+    <img th:src="@{/image/error403}" alt="image d'un robot qui bloque le passage">
+</main>
+</html>

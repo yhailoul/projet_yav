@@ -2,12 +2,21 @@ package fr.eni.projetyav.controller;
 
 import fr.eni.projetyav.bll.ArticleVenduManager;
 import fr.eni.projetyav.bll.CategorieManager;
+import fr.eni.projetyav.bll.StorageManager;
 import fr.eni.projetyav.bll.UtilisateurService;
 import fr.eni.projetyav.bo.ArticleVendu;
 import fr.eni.projetyav.bo.Categorie;
+import fr.eni.projetyav.bo.Users;
 import fr.eni.projetyav.bo.Utilisateur;
+import fr.eni.projetyav.uploadingfiles.storage.StorageFileNotFoundException;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,7 +24,11 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/utilisateur")
@@ -67,12 +80,15 @@ public class UtilisateurController {
     }
 
     @PostMapping("/register")
-    public String signUpUser(/*@Valid*/ @ModelAttribute("user") Utilisateur user/*,
-                             BindingResult bindingResult,*/ ){
+    public String signUpUser(@ModelAttribute("user") Utilisateur user,/*
+                             BindingResult bindingResult,*/ @RequestParam("confirmation") String confirmation){
         /*if (bindingResult.hasErrors()) {
             return "signup_page";
         }*/
 
+        if(!confirmation.equals(user.getPassword())){
+            return "signup_page";
+        }
         this.userService.insertionProfilDansBDD(user);
 
 
@@ -89,8 +105,16 @@ public class UtilisateurController {
 
         return "view_user_profile";
     }
+//pour voir le profil des autres
+    @GetMapping("/profilDetails")
+    public String viewOthersProfile (Utilisateur user, Model model){
+        long id = user.getId_utilisateur();
+        Utilisateur utilisateur = userService.getUserById(id);
+        model.addAttribute("utilisateur",utilisateur);
+        return"view_other_users_profile";
+    }
 
-    // Modification du profil
+// Modification de son propre profil
     @GetMapping("/modificationProfil")
     public String modificationProfil(Authentication authentication, Model model) {
         Utilisateur currentUser = getCurrentUser(authentication);
@@ -98,8 +122,6 @@ public class UtilisateurController {
         if (currentUser == null) {
             return "redirect:/login";
         }
-
-
 
         model.addAttribute("utilisateur", currentUser);
 
@@ -136,7 +158,7 @@ public class UtilisateurController {
     // Suppression de son propre compte
     @GetMapping("/delete")
     public String deleteUser(Authentication authentication,
-                             RedirectAttributes redirectAttributes) {
+                             RedirectAttributes redirectAttributes, HttpSession session) {
 
         Utilisateur currentUser = getCurrentUser(authentication);
 
@@ -147,16 +169,21 @@ public class UtilisateurController {
         this.userService.eliminationProfil(currentUser.getId_utilisateur());
 
         // Invalider la session après suppression
+        SecurityContextHolder.clearContext();
+        session.invalidate();
+
         redirectAttributes.addFlashAttribute("success", "Compte supprimé avec succès !");
-        return "redirect:/logout";
+        return "redirect:/";
     }
+
+
 
     // --- ADMIN SECTION ---
     // Liste de tous les utilisateurs (ADMIN seulement)
     @GetMapping("/allUsers")
     public String viewAllUsers(Model model) {
         model.addAttribute("userList", userService.readAll());
-        return "admin/user_list"; // Changé le chemin du template
+        return "view_user_profile"; // Changé le chemin du template
     }
 
     // Voir le profil d'un utilisateur spécifique (ADMIN)
@@ -164,7 +191,7 @@ public class UtilisateurController {
     public String displayUserDetails(@RequestParam("id") long id, Model model) {
         Utilisateur user = userService.getUserById(id);
         model.addAttribute("user", user);
-        return "admin/view_user_profile"; // Changé le chemin du template
+        return "view_user_profile"; // Changé le chemin du template
     }
 
     // Désactiver un utilisateur (ADMIN)
@@ -265,6 +292,13 @@ public class UtilisateurController {
 
 
     }
+
+    @GetMapping("/article/delete")
+    public String deleteArticle(@RequestParam(name="id") long id){
+        articleVenduManager.supprimerArticleVendu(id);
+        return"redirect:/utilisateur/mesVente";
+    }
+
 
 
 }

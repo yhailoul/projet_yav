@@ -38,7 +38,7 @@
             <li><a th:href="@{/login}">Se connecter</a></li>
 
 
-            <li><a th:href ="@{/utilisateur/inscription}">S'inscrire</a></li>
+            <li><a th:href ="@{/utilisateur/inscription}" th:if="${#authorization.expression('!isAuthenticated()')}">S'inscrire</a></li>
 
             <li th:if="${#authorization.expression('isAuthenticated()')}">
                 <form th:action="@{/logout}" method="post">

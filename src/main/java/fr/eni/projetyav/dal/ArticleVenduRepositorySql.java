@@ -237,9 +237,8 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
         AND a.date_fin_enchere >= GETDATE();
         """;
 
-        List<ArticleVendu> mesVenteEnCours = jdbcTemplate.query(sql, new Object[]{id}, new ArticleVenduRowMapper());
 
-        return mesVenteEnCours;
+        return jdbcTemplate.query(sql, new ArticleVenduRowMapper(), id_utilisateur);
 
     }
 
@@ -348,7 +347,7 @@ update article_vendu
 
     //impossible d'utiliser BeanPropertySqlParameterSource s'il n'y a pas d'objet
         MapSqlParameterSource map= new MapSqlParameterSource();
-        map.addValue("id", id);
+        map.addValue("id_article", id);
 
         //lancement de la requête
         namedParameterJdbcTemplate.update(sql, map);

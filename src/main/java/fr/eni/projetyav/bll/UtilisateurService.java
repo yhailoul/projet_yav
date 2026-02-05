@@ -8,12 +8,6 @@ import java.util.List;
 
 public interface UtilisateurService {
 
-    String hashPassword(String rawPassword);
-
-    boolean verifyHashedPassword(String rawPassword, String hashedPassword);
-
-
-
     public void insertionProfilDansBDD(Utilisateur utilisateur);
 
     // champs qu'on peut modifier: pseudo nom prenom email telephone rue code postal ville
