@@ -42,16 +42,14 @@ public class PageAccueilController {
         model.addAttribute("listeCategorie",
                 categorieManager.voirLesCategories());
 
-//        List<Enchere> listeEncheresEnCours = enchereManager.listeEncheresEnCours();
-//        System.out.println("=== TOUTES LES ENCHERES ===");
-//        listeEncheresEnCours.forEach(System.out::println);
-//        model.addAttribute("encheres", listeEncheresEnCours);
-//        System.out.println(enchereManager.listeEncheresEnCours());
+
         List<ArticleVendu> venteEnCours = articleVenduManager.chercherVenteEnCours();
         System.out.println("=== TOUTES LES ENCHERES EN COURS ===");
         venteEnCours.forEach(System.out::println);
         model.addAttribute("venteEnCours", venteEnCours);
         System.out.println(articleVenduManager.chercherVenteEnCours());
+
+
 
         model.addAttribute("listeCategorie", categorieManager.voirLesCategories());
         // Liste complète
@@ -71,6 +69,10 @@ public class PageAccueilController {
             parCategorie = articleVenduManager.chercherArticleVenduCategorie(id_categorie);
         }
         model.addAttribute("parCategorie", parCategorie);
+
+        venteEnCours.forEach(a -> System.out.println("venteEnCours id=" + a.getId_article()));
+        parCategorie.forEach(a -> System.out.println("parCategorie id=" + a.getId_article()));
+        parNom.forEach(a -> System.out.println("parNom id=" + a.getId_article()));
 
         return "index";
     }
@@ -131,31 +133,31 @@ public class PageAccueilController {
 //    }
 
 //
-//    @GetMapping("/article/details")
-//    public String displayArticleDetails(@RequestParam(name="id") long id, Model model){
-//        ArticleVendu articleVendu= articleVenduManager.chercherArticleVendu(id);
-//        List<Categorie>listeCategorie = categorieManager.voirLesCategories();
-//        System.out.println("article : "+ articleVendu);
-//        model.addAttribute("getId_categorie", articleVendu.getCategorie().getId_categorie());
-//        model.addAttribute("article", articleVendu);
-//        model.addAttribute("listeCategorie",listeCategorie);
-//        return "view_article_details";
-//    }
     @GetMapping("/article/details")
-    public String displayArticleDetails(@RequestParam(name="id") long id, Model model) {
-        // On cherche l'article, sans filtrer par utilisateur
-        ArticleVendu articleVendu = articleVenduManager.chercherArticleVendu(id);
-
-
-        List<Categorie> listeCategorie = categorieManager.voirLesCategories();
-
-        model.addAttribute("selectedTypeId",
-                articleVendu.getCategorie() != null ? articleVendu.getCategorie().getId_categorie() : null);
+    public String displayArticleDetails(@RequestParam(name="id") long id, Model model){
+        ArticleVendu articleVendu= articleVenduManager.chercherArticleVendu(id);
+        List<Categorie>listeCategorie = categorieManager.voirLesCategories();
+        System.out.println("article : "+ articleVendu);
+        model.addAttribute("getId_categorie", articleVendu.getCategorie().getId_categorie());
         model.addAttribute("article", articleVendu);
-        model.addAttribute("listeCategorie", listeCategorie);
-
+        model.addAttribute("listeCategorie",listeCategorie);
         return "view_article_details";
     }
+//    @GetMapping("/article/details")
+//    public String displayArticleDetails(@RequestParam(name="id") long id, Model model) {
+//        // On cherche l'article, sans filtrer par utilisateur
+//        ArticleVendu articleVendu = articleVenduManager.chercherArticleVendu(id);
+//
+//
+//        List<Categorie> listeCategorie = categorieManager.voirLesCategories();
+//
+//        model.addAttribute("selectedTypeId",
+//                articleVendu.getCategorie() != null ? articleVendu.getCategorie().getId_categorie() : null);
+//        model.addAttribute("article", articleVendu);
+//        model.addAttribute("listeCategorie", listeCategorie);
+//
+//        return "view_article_details";
+//    }
     // POUR TESTER JE METS çA LA ET APRES JE METTRAI çA DANS UTILISATEUR CONTROLLER
 //    @PostMapping("/article/create")
 //    public String createArticle(@ModelAttribute("article") ArticleVendu articleVendu){

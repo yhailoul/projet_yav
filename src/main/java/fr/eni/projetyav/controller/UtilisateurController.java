@@ -264,6 +264,7 @@ public class UtilisateurController {
             return "redirect:/login";
         }
 
+
         // LOG POUR DEBUG
         System.out.println("=== CRÉATION ARTICLE ===");
         System.out.println("Utilisateur ID: " + currentUser.getId_utilisateur());
