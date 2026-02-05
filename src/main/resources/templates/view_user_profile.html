@@ -19,15 +19,26 @@
         <li>
           <a th:href="@{/utilisateur/profil}"> Mon profil</a>
         </li>
+        <li>
+          <a th:href="@{/utilisateur/mesVente}"> Mes Ventes</a>
+        </li>
       </ul>
     </nav>
 
   <div>
-    <h2>
-
-      Bienvenue, <span th:text="${utilisateur.prenom}+' '+${utilisateur.nom}">Utilisateur</span> !
+    <h2>   Bienvenue, <span th:text="${utilisateur.prenom}+' '+${utilisateur.nom}">Utilisateur</span> !
 
     </h2>
+      <div class="image-profil">
+        <th:block th:switch="${utilisateur.pseudo}">
+          <img th:case="'Fonfondu76'" th:src="@{/image/fonfondu76.jpg}" alt="Fonfondu76">
+          <img th:case="'berniedu35'" th:src="@{/image/berniedu35.jpg}" alt="Berniedu35">
+          <img th:case="'vehicule'" th:src="@{/image/vehicule.jpg}" alt="vehicule">
+          <img th:case="'Sport&Loisirs'" th:src="@{/image/sport.jpg}" alt="Sport">
+          <img th:case="*" th:src="@{/image/placeholder.png}" alt="Image par défaut">
+        </th:block>
+      </div>
+
   </div>
 
   <div class="carte-profil">
@@ -108,10 +119,10 @@
           crédit: <span th:text="${utilisateur.credit} + 'points'"></span>
         </div>
         <div>
-          <button style="padding: 10px 15px; background: darkblue; color: white; border-radius: 5px" th:href="@{/recompenses/quotidienne/cliquer}"  id="btn-recompense" type="button">
+          <button th:href="@{/recompenses/quotidienne/cliquer}"  id="btn-recompense" type="button">
             Ajouter des crédits
           </button>
-          <span style="font-family: 'Amiri', serif; color: green" id="msg-credit"> </span>
+          <span id="msg-credit"> </span>
         </div> <!--faut que je prévois une logique pour acheter des points: mais en tout cas je devrais aller dans une autre page -->
       </div>
 
@@ -140,10 +151,10 @@
     <table>
       <thead>
         <tr>
-          <td> pseudo</td>
-          <td> détails</td>
-          <td> désactivation du compte</td>
-          <td> suppression définitive du compte</td>
+          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> pseudo</td>
+          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> détails</td>
+          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> désactivation du compte</td>
+          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> suppression définitive du compte</td>
         </tr>
       </thead>
       <tbody>
