@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html th:replace="~{layout/layout :: frag-layout
-						(title= ~{:: title},
-						content= ~{::main} )}" lang="fr">
+<html th:replace="~{layout/layout :: frag-layout(title= ~{:: title},content= ~{::main} )}" lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Creation de compte</title>
@@ -15,11 +14,11 @@
         <div class="container-sign-up">
             <div class="row-signe-up">
                 <div class="col-md-8">
-                    <img src="/image/Auction-rafiki.png"
-                         class="img-fluid" alt="image_bootstrap">
+                    <img src="/image/Auction-rafiki.png" class="img-fluid" alt="image_bootstrap">
                 </div>
                 <div class="col-md-7">
-                    <form class="form-inscription" th:action="@{/utilisateur/register}" method="post" th:object="${user}">
+                    <form class="form-inscription" th:action="@{/utilisateur/register}" method="post"
+                          th:object="${user}">
                         <div>
                             <label for="idNom">Nom</label>
                             <input type="text" id="idNom" th:field="*{nom}" required autofocus>
@@ -63,15 +62,15 @@
                         <div>
                             <div class="mdpContainer">
                                 <label class="largeur" for="idMdp">Mot de passe</label>
-                                <input type="password" id="idMdp" th:field="*{password}" name="password"  required>
-<!--                                <label class="largeur" for="idMdp">Mot de passe</label>-->
-<!--                                <input type="password" id="idMdp" th:field="*{password}" required>-->
-<!--                                <p>Au minimum un Lettre, un chiffre, un caractère </p>-->
+                                <input type="password" id="idMdp" th:field="*{password}"  required>
+                                <!--                                <label class="largeur" for="idMdp">Mot de passe</label>-->
+                                <!--                                <input type="password" id="idMdp" th:field="*{password}" required>-->
+                                <!--                                <p>Au minimum une Lettre, un chiffre, un caractère </p>-->
 
-<!--                                <div class="password-icon">-->
-<!--                                    <i data-feather="eye"></i>-->
-<!--                                    <i data-feather="eye-off"></i>-->
-<!--                                </div>-->
+                                <!--                                <div class="password-icon">-->
+                                <!--                                    <i data-feather="eye"></i>-->
+                                <!--                                    <i data-feather="eye-off"></i>-->
+                                <!--                                </div>-->
                                 <button type="button" class="mdp" onclick="motDePass('idMdp', this)">
                                     <img src="/image/cacher.png" alt="oeil-ouvert" class="oeil-cacher">
                                     <img src="/image/afficher.png" alt="oeil_fermé" class="oeil-afficher">
@@ -79,21 +78,20 @@
                             </div>
 
                         </div>
-<!--                        <div>-->
-<!--                            <span>Faible</span>-->
-<!--                            <span >Moyen</span>-->
-<!--                            <span>Fort</span>-->
-<!--                        </div>-->
+                        <!--                        <div>-->
+                        <!--                            <span>Faible</span>-->
+                        <!--                            <span >Moyen</span>-->
+                        <!--                            <span>Fort</span>-->
+                        <!--                        </div>-->
 
                         <div>
-                            <div>
+                            <div class="mdpContainer">
                                 <label class="largeur" for="idConfirme">Confirmation</label>
-<!--                                th:field="*{password}" name="password NE PAS AJOUTER dans le input confirmation"-->
-                                <input type="password" id="idConfirme"  name="confirmation" required>
-<!--                                <div class="password-icon">-->
-<!--                                    <i data-feather="eye"></i>-->
-<!--                                    <i data-feather="eye-off"></i>-->
-<!--                                </div>-->
+                                <input type="password" id="idConfirme" name="confirmation" required>
+                                <!--                                <div class="password-icon">-->
+                                <!--                                    <i data-feather="eye"></i>-->
+                                <!--                                    <i data-feather="eye-off"></i>-->
+                                <!--                                </div>-->
                                 <button type="button" class="mdp" onclick="motDePass('idConfirme', this)">
                                     <img src="/image/cacher.png" alt="oeil-ouvert" class="oeil-cacher">
                                     <img src="/image/afficher.png" alt="oeil-fermé" class="oeil-afficher">
@@ -112,6 +110,18 @@
             </div>
         </div>
     </section>
+<!--    <script>-->
+<!--        function motDePass(inputId, button) {-->
+<!--            const input = document.getElementById(inputId);-->
+<!--            if (input.type === "password") {-->
+<!--                input.type = "text";-->
+<!--                button.classList.add("active");-->
+<!--            } else {-->
+<!--                input.type = "password";-->
+<!--                button.classList.remove("active");-->
+<!--            }-->
+<!--        }-->
+<!--    </script>-->
 </main>
 
 </html>

@@ -26,13 +26,17 @@ public class ArticleVenduManagerImpl implements ArticleVenduManager{
         return  this.articleVenduRepository.chercherArticleVendu(id);
     }
 
+
+    public List<ArticleVendu> toutesMesVentes (long id){
+    return  this.articleVenduRepository.toutesMesVentes(id);
+}
     public List<ArticleVendu> mesVentePassee(long id){
         return  this.articleVenduRepository.mesVentePassee(id);
     }
 
     @Override
-    public List<ArticleVendu> mesArticlesVendusCours(long id) {
-        return  this.articleVenduRepository.mesArticlesVendusCours(id);
+    public List<ArticleVendu> mesVenteEnCours(long id) {
+        return  this.articleVenduRepository.mesVenteEnCours(id);
     }
 
     @Override

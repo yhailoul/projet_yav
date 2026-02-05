@@ -10,8 +10,9 @@ public interface ArticleVenduRepository {
     List<ArticleVendu> voirArticleVendu ();
 
     //L'UTILISATEUR PEUT VOIR SES VENTE EN COURS/FUTURES ET PASSEE
+    public List<ArticleVendu> toutesMesVentes (long id);
     public List<ArticleVendu> mesVentePassee(long id);
-    public List<ArticleVendu> mesArticlesVendusCours(long id);
+    public List<ArticleVendu> mesVenteEnCours(long id);
     public List<ArticleVendu> mesVenteFuture(long id);
 
     //l'utilisateur cherche pour annuler vente?

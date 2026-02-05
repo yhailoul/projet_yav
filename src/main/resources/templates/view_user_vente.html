@@ -2,10 +2,67 @@
 <html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
 						content= ~{::main} )}">
-<ul>
-        <li th:each="article : ${mesVentesPassee}">
-            <span th:text="${nomArticle}"></span>
-            <span th:text="${prixVente}"></span>
-            <span th:text="${categorie.libelle}"></span>
+<main>
+    <h1>Mes Ventes</h1>
+
+    <h2>Passées</h2>
+    <ul>
+        <li th:each="article : ${mesVentePassee}">
+            <span th:text="${article.nomArticle}"></span>
+            <span th:text="${article.prixVente}"></span>
+            <span th:text="${article.categorie.libelle}"></span>
         </li>
-        </ul>
+    </ul>
+
+    <h2>En cours</h2>
+    <ul>
+        <li th:each="article : ${mesVenteEnCours}">
+            <span th:text="${article.nomArticle}"></span>
+            <span th:text="${article.prixVente}"></span>
+            <span th:text="${article.categorie.libelle}"></span>
+        </li>
+    </ul>
+
+    <h2>Futures</h2>
+    <ul>
+        <li th:each="article : ${mesVenteFuture}">
+            <span th:text="${article.nomArticle}"></span>
+            <span th:text="${article.miseAPrix}"></span>
+            <span th:text="${article.categorie.libelle}"></span>
+        </li>
+    </ul>
+</main>
+
+<!--<main>-->
+<!--    <h1>Mes Ventes</h1>-->
+<!--    <h2>Passées</h2>-->
+<!--<ul>-->
+<!--    <li th:each="article : ${mesVentesPassee}">-->
+<!--        <span th:text="${article.nomArticle}"></span>-->
+<!--        <span th:text="${prixVente}"></span>-->
+<!--        <span th:text="${categorie.libelle}"></span>-->
+<!--    </li>-->
+<!--    </ul>-->
+<!--    <h2>En cours</h2>-->
+<!--    <ul>-->
+<!--     <li th:each="article : ${mesVenteEnCours}">-->
+<!--    <span th:text="${utilisateur.nomArticle}"></span>-->
+<!--    <span th:text="${prixVente}"></span>-->
+<!--    <span th:text="${categorie.libelle}"></span>-->
+<!--</li>-->
+<!--        </ul>-->
+<!--    <h2>Futures</h2>-->
+<!--    <ul>-->
+<!--    <li th:each="article : ${mesVenteFuture}">-->
+<!--        <span th:text="${nomArticle}"></span>-->
+<!--        <span th:text="${prixVente}"></span>-->
+<!--        <span th:text="${categorie.libelle}"></span>-->
+<!--    </li>-->
+<!--        </ul>-->
+<!--<form th:action="@{/utilisateur/mesVente/mesVentePassee(id=${currentUser.id_utilisateur})}"-->
+<!--      method="get"-->
+<!--      th:object="${article}">-->
+<!--    <img th:src="@{/image/placeholder.png}" alt="Image" onerror="this.style.display='none'">-->
+<!--    <span class="no-img-text">Image Article</span>-->
+<!--</form>-->
+<!--    </main>-->
