@@ -2,36 +2,7 @@
 <html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
 						content= ~{::main} )}">
-<!--<main>-->
-<!--    <h1>Mes Ventes</h1>-->
 
-<!--    <h2>Passées</h2>-->
-<!--    <ul>-->
-<!--        <li th:each="article : ${mesVentePassee}">-->
-<!--            <span th:text="${article.nomArticle}"></span>-->
-<!--            <span th:text="${article.prixVente}"></span>-->
-<!--            <span th:text="${article.categorie.libelle}"></span>-->
-<!--        </li>-->
-<!--    </ul>-->
-
-<!--    <h2>En cours</h2>-->
-<!--    <ul>-->
-<!--        <li th:each="article : ${mesVenteEnCours}">-->
-<!--            <span th:text="${article.nomArticle}"></span>-->
-<!--            <span th:text="${article.prixVente}"></span>-->
-<!--            <span th:text="${article.categorie.libelle}"></span>-->
-<!--        </li>-->
-<!--    </ul>-->
-
-<!--    <h2>Futures</h2>-->
-<!--    <ul>-->
-<!--        <li th:each="article : ${mesVenteFuture}">-->
-<!--            <span th:text="${article.nomArticle}"></span>-->
-<!--            <span th:text="${article.miseAPrix}"></span>-->
-<!--            <span th:text="${article.categorie.libelle}"></span>-->
-<!--        </li>-->
-<!--    </ul>-->
-<!--</main>-->
 
 <main>
     <h1>Mes Ventes</h1>
@@ -54,7 +25,9 @@
         <h3 th:text="${article.nomArticle}">Nom Article</h3>
 
         <!--                    <p class="cate" th:text="${article.categorie.libelle}">Catégorie</p>-->
-
+        <p>
+            Prix actuel : <span th:text="${article.miseAPrix}">0</span> points
+        </p>
         <p>Fin le : <span th:text="${article.dateFinEnchere}">Date</span></p>
 
 <!--        <p>-->
@@ -67,6 +40,9 @@
                 <input type="hidden" name="id" th:value="${article.id_article}" />
                 <button type="submit">Details de l'article</button>
             </form>
+
+            <button><a th:href="@{/article/update}">Modifier</a></button>
+
             <a th:href="@{/utilisateur/article/delete(id=${article.id_article})}"
                class="btn-delete"
                onclick="return confirm('Etes vous sûr.e de vouloir exterminer cet article trop mignon dont la vente pourrait vous rendre très riche?')">
@@ -96,7 +72,7 @@
 
         <!--                    <p class="cate" th:text="${article.categorie.libelle}">Catégorie</p>-->
         <p>
-            Prix actuel : <span th:text="${miseAPrix}">0</span> points
+            Prix actuel : <span th:text="${article.miseAPrix}">0</span> points
         </p>
         <p>Fin le : <span th:text="${article.dateFinEnchere}">Date</span></p>
 
@@ -138,13 +114,13 @@
 
         <!--                    <p class="cate" th:text="${article.categorie.libelle}">Catégorie</p>-->
 
-        <p>Fin le : <span th:text="${article.dateDebutEnchere}">Date</span></p>
+        <p>Début le : <span th:text="${article.dateDebutEnchere}">Date</span></p>
 
 
         <p>Fin le : <span th:text="${article.dateFinEnchere}">Date</span></p>
 
         <p>
-            Prix actuel : <span th:text="${miseAPrix}">0</span> points
+            Prix de départ : <span th:text="${article.miseAPrix}">0</span> points
         </p>
 
 <!--        <p>-->

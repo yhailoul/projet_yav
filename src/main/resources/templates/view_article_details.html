@@ -7,9 +7,9 @@
 
 
   <form th:action="@{/article/details}"
-        method="post"
+        method="get"
         th:object="${article}">
-      <div class="image">
+      <div class="image_details">
       <th:block th:switch="${article.categorie?.libelle}">
           <img th:case="'maison'" th:src="@{/image/maison.png}" alt="Maison">
           <img th:case="'nourriture'" th:src="@{/image/nourriture.jpg}" alt="nourriture">
@@ -39,7 +39,5 @@
       <p >
         Vendeur : <strong th:text="*{utilisateur.pseudo}">Pseudo</strong>
       </p>
-
-    <button><a th:href="@{/article/update}">Modifier</a></button>
 
 </main>

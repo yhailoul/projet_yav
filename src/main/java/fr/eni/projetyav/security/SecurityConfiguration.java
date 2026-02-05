@@ -51,16 +51,18 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/profil").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/allUsers/delete").hasRole("ADMIN")
                             //Catégorie
-                            .requestMatchers(HttpMethod.GET,"/categorie").hasAnyRole("USER","ADMIN")
+//                            .requestMatchers(HttpMethod.GET,"/categorie").hasAnyRole("USER","ADMIN")
                             .requestMatchers(HttpMethod.GET,"/categorie/add").hasAnyRole("USER","ADMIN")
                             //Article
-                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/add").hasAnyRole("USER")
-                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/add").hasAnyRole("USER")
-                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/create").hasAnyRole("USER")
-                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/create").hasAnyRole("USER")
-                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/delete").hasAnyRole("USER")
-                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/delete").hasAnyRole("USER")
-                            .requestMatchers(HttpMethod.GET,"/utilisateur/mesVente").hasAnyRole("USER")
+
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/view").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/add").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/add").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/create").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/create").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/delete").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/delete").hasAnyRole("USER","ADMIN")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/mesVente").hasAnyRole("USER","ADMIN")
 
 
 
@@ -82,8 +84,11 @@ public class SecurityConfiguration {
                             .requestMatchers("/js/*").permitAll()
                             //donner accès aux images
                             .requestMatchers("/image/*").permitAll()
+                            .requestMatchers("/categorie").permitAll()
+                            .requestMatchers("/article/details").permitAll()
                             //Tout ce qui n'est pas spécifié n'est pas accessible
                             .anyRequest().denyAll();
+
                     //déconnexion de la session automatique après 5 minutes
                 }).sessionManagement(session-> session.invalidSessionUrl("/login?expired"));
 

@@ -2,20 +2,34 @@ package fr.eni.projetyav.controller;
 
 import fr.eni.projetyav.bll.ArticleVenduManager;
 import fr.eni.projetyav.bll.CategorieManager;
+import fr.eni.projetyav.bll.StorageManager;
 import fr.eni.projetyav.bll.UtilisateurService;
 import fr.eni.projetyav.bo.ArticleVendu;
 import fr.eni.projetyav.bo.Categorie;
+
 import fr.eni.projetyav.bo.Utilisateur;
+import fr.eni.projetyav.uploadingfiles.storage.StorageFileNotFoundException;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/utilisateur")
@@ -250,13 +264,6 @@ public class UtilisateurController {
             return "redirect:/login";
         }
 
-        // LOG POUR DEBUG
-        System.out.println("=== CRÉATION ARTICLE ===");
-        System.out.println("Utilisateur ID: " + currentUser.getId_utilisateur());
-        System.out.println("Nom article: " + articleVendu.getNomArticle());
-        System.out.println("Date début: " + articleVendu.getDateDebutEnchere());
-        System.out.println("Date fin: " + articleVendu.getDateFinEnchere());
-        System.out.println("Catégorie ID: " + id_categorie);
 
         // Validation de la date
         if(articleVendu.getDateFinEnchere().isBefore(articleVendu.getDateDebutEnchere())){
@@ -280,12 +287,42 @@ public class UtilisateurController {
 
     }
 
-    @GetMapping("/article/delete")
-    public String deleteArticle(@RequestParam(name="id") long id){
-        articleVenduManager.supprimerArticleVendu(id);
-        return"redirect:/utilisateur/mesVente";
+    @GetMapping("/article/view")
+    public String displayArticle(
+            @RequestParam(name="id_categorie", required=false) Integer id_categorie,
+            @RequestParam(name="nomArticle", required=false) String nomArticle,
+            Model model) {
+
+        List<ArticleVendu> venteEnCours = articleVenduManager.chercherVenteEnCours();
+        System.out.println("=== TOUTES LES ENCHERES EN COURS ===");
+        venteEnCours.forEach(System.out::println);
+        model.addAttribute("venteEnCours", venteEnCours);
+        System.out.println(articleVenduManager.chercherVenteEnCours());
+        model.addAttribute("listeCategorie", categorieManager.voirLesCategories());
+        // Liste complète
+        List<ArticleVendu> listeArticle = articleVenduManager.voirArticleVendu();
+        model.addAttribute("listeArticle", listeArticle);
+
+
+        // Filtre par nom
+        List<ArticleVendu> parNom = new ArrayList<>();
+        if(nomArticle != null && !nomArticle.isEmpty()) {
+            parNom = articleVenduManager.chercherArticleVenduNom(nomArticle);
+        }
+        model.addAttribute("parNom", parNom);
+
+        // Filtre par catégorie
+        List<ArticleVendu> parCategorie = new ArrayList<>();
+        if(id_categorie != null) {
+            parCategorie = articleVenduManager.chercherArticleVenduCategorie(id_categorie);
+        }
+        model.addAttribute("parCategorie", parCategorie);
+
+
+
+        return "view_article";
     }
 
-
+//
 
 }

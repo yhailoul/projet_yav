@@ -2,29 +2,49 @@
 <html th:replace="~{layout/layout :: frag-layout
 						(title= ~{:: title},
 						content= ~{::main} )}">
-
 <main>
-
-    <h1>Liste des article</h1>
-    <table>
-        <thead>
-        <tr>
-            <th>Nom</th>
-            <th>Categorie</th>
-            <th>Details</th>
-            <th>Détruire</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr data-th-each="item: ${listeArticle}">
-            <td data-th-text="${id_utilisateur.item.nom}"></td>
-            <td data-th-text="${id_utilisateur.item.categorie?.libelle}"></td>
-            <td><a th:href="@{/article/details(id=${item.id})}">details</a></td>
-            <td><a th:href="@{/article/delete(id=${item.id})}">EXTERMINATE!</a></td>
+<h1>ACHETEZ AUTANT QUE VOUS VOULEZ
+    <br>
+    TANT QUE VOUS POUVEZ</h1>
 
 
-        </tr>
-        </tbody>
-    </table>
+<section class="article">
+    <span th:if="${venteEnCours == null || venteEnCours.isEmpty() }">Il n'y a pas de vente en cours.</span>
+
+    <article class="cartes" th:each="article : ${venteEnCours}">
+        <div class="image">
+            <th:block th:switch="${article.categorie?.libelle}">
+                <img th:case="'maison'" th:src="@{/image/maison.png}" alt="Maison">
+                <img th:case="'nourriture'" th:src="@{/image/nourriture.jpg}" alt="nourriture">
+                <img th:case="'vehicule'" th:src="@{/image/vehicule.jpg}" alt="vehicule">
+                <img th:case="'Sport&Loisirs'" th:src="@{/image/sport.jpg}" alt="Sport">
+                <img th:case="*" th:src="@{/image/placeholder.png}" alt="Image par défaut">
+            </th:block>
+        </div>
+
+        <div class="carte">
+            <h3 th:text="${article.nomArticle}">Nom Article</h3>
+
+            <p class="cate" th:text="${article.categorie.libelle}">Catégorie</p>
+
+            <p>Fin le : <span th:text="${article.dateFinEnchere}">Date</span></p>
+
+            <!--                    <p>-->
+            <!--                        Prix actuel : <span th:text="${montantEnchere}">0</span> points-->
+            <!--                    </p>-->
+            <p>
+                Prix de départ : <span th:text="${article.miseAPrix}">0</span> points
+            </p>
+            <p >
+                Vendeur : <a th:href ="@{/utilisateur/profilDetails}"> <span th:text="${article.utilisateur.pseudo}">Pseudo</span></a>
+            </p>
+
+            <form th:action="@{/article/details}" method="get">
+                <input type="hidden" name="id" th:value="${article.id_article}" />
+                <button type="submit">Details de l'article</button>
+            </form>
+        </div>
+    </article>
+
+</section>
 </main>
-</html>
