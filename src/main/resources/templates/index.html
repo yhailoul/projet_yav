@@ -15,8 +15,10 @@
         <h1 style="text-align: center;">Encheres en cours</h1>
     </section>
 
-    <h3>Filtres:</h3>
-    <section>
+    <h3    style="color: darkblue;
+           font-size: 1.5rem;
+           font-weight: 700">Filtres:</h3>
+    <section class="section-filtre">
         <form th:action="@{/article}" method="get">
             <label for="id_categorie">Catégorie</label>
             <select id="id_categorie"  name="id_categorie" >
