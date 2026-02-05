@@ -9,7 +9,7 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/index.css}">
     <link rel="stylesheet" th:href="@{/css/profil.css}">
-
+    <link rel="icon" type="image/x-icon" href="/image/logo_yav.png">
     <script th:src="@{/js/mdp.js}"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,11 +26,10 @@
     <nav>
         <ul>
 <!--&lt;!&ndash;            JE RETIRE POUR TESTER&ndash;&gt;-->
-<!--            <li th:if="${#authorization.expression('hasRole(''USER'')')}"-->
-<!--            ><a th:href="@{/ajouterArticle}">Vendre</a></li>-->
-            <li><a th:href="@{/article/add}">Vendre</a></li>
+            <li th:if="${#authorization.expression('isAuthenticated()')}"
+            ><a th:href="@{/utilisateur/article/add}">Vendre</a></li>
             <li th:if="${#authorization.expression('hasRole(''USER'')')}"
-            ><a th:href="@{/acheter}">Acheter</a></li>
+            ><a th:href="@{utilisateur/article/add}">Acheter</a></li>
             <li><a th:href="@{/categorie}">Categories</a></li>
             <li th:if="${#authorization.expression('isAuthenticated()')}">
                 <a th:href="@{/utilisateur/profil}"> Profil</a>
@@ -56,8 +55,8 @@
         <div class="footer-nav">
             <h4>Accéss Rapide</h4>
             <p><a th:href="@{/}">Accueil</a></p>
-            <p><a th:href="@{/article/add}">Vendre</a></p>
-            <p><a th:href="@{/acheter}">Acheter</a></p>
+            <p><a th:href="@{/utilisateur/article/add}">Vendre</a></p>
+            <p><a th:href="@{utilisateur/article/add}">Acheter</a></p>
             <p><a th:href="@{/categorie}">Categories</a></p>
         </div>
 
