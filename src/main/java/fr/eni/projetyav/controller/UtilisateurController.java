@@ -293,5 +293,12 @@ public class UtilisateurController {
 
     }
 
+    @GetMapping("/article/delete")
+    public String deleteArticle(@RequestParam(name="id") long id){
+        articleVenduManager.supprimerArticleVendu(id);
+        return"redirect:/utilisateur/mesVente";
+    }
+
+
 
 }

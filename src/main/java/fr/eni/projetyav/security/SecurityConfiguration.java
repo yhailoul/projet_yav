@@ -58,6 +58,8 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.POST,"/utilisateur/article/add").hasAnyRole("USER")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/article/create").hasAnyRole("USER")
                             .requestMatchers(HttpMethod.POST,"/utilisateur/article/create").hasAnyRole("USER")
+                            .requestMatchers(HttpMethod.GET,"/utilisateur/article/delete").hasAnyRole("USER")
+                            .requestMatchers(HttpMethod.POST,"/utilisateur/article/delete").hasAnyRole("USER")
                             .requestMatchers(HttpMethod.GET,"/utilisateur/mesVente").hasAnyRole("USER")
 
 
