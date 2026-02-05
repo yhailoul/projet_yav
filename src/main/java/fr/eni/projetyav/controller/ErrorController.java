@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-public class ErrorController {
+public class ErrorController implements org.springframework.boot.webmvc.error.ErrorController {
 
     @RequestMapping("/error")
     public String handleError(HttpServletRequest request, Model model) {
@@ -20,15 +20,15 @@ public class ErrorController {
             model.addAttribute("status", statusCode);
 
             return switch (statusCode) {
-                case 400 -> "error/400";
-                case 403 -> "error/403";
-                case 404 -> "error/404";
-                case 500 -> "error/500";
-                default -> "error/generic";
+                case 400 -> "Error400";
+                case 403 -> "Error403";
+                case 404 -> "Error404";
+                case 500 -> "Error500";
+                default -> "generic";
             };
         }
 
-        return "error/generic";
+        return "Errorgeneric";
     }
 
     // Routes directes pour tester les pages d'erreur
