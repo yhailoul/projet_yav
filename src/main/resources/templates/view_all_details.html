@@ -9,56 +9,84 @@
 <main>
     <h1>Détails du profil</h1>
     <br>
-    <form action="/utilisateur/allUsers/profil"
-          method="post"
-          data-th-object="${utilisateur}">
-        <ul class="flex-outer">
-            <li>
-                <input type="hidden" data-th-field="*{id_utilisateur}">
-            </li>
-            <li>
-                <label for="idLastName">Nom</label>
-                <input id="idLastName" type="text" data-th-field="*{nom}" >
-            </li>
-            <li>
-                <label for="idFirstName">prenom</label>
-                <input id="idFirstName" type="text" data-th-field="*{prenom}" >
-            </li>
-            <li>
-                <label for="idPseudo">pseudo</label>
-                <input id="idPseudo" type="text" data-th-field="*{pseudo}">
-            </li>
-            <li>
-                <label for="idEmail">email</label>
-                <input id="idEmail" type="text" data-th-field="*{email}">
-            </li>
-            <li>
-                <label for="idTelephone">telephone</label>
-                <input id="idTelephone" type="text" data-th-field="*{telephone}">
-            </li>
-            <li>
-                <label for="idRue">rue</label>
-                <input id="idRue" type="text" data-th-field="*{rue}">
-            </li>
-            <li>
-                <label for="idCodePostal">code postal</label>
-                <input id="idCodePostal" type="text" data-th-field="*{codePostal}">
-            </li>
-            <li>
-                <label for="idVille">ville</label>
-                <input id="idVille" type="text" data-th-field="*{ville}">
-            </li>
-            <li>
-                <label for="idActif">actif</label>
-                <input id="idActif" type="text" data-th-field="*{actif}">
-            </li>
-            <li>
-                <label for="idRole">role</label>
-                <input id="idRole" type="text" data-th-field="*{administrateur}">
-            </li>
+    <div class="carte-profil">
+        <div class="corps-carte-profil">
+            <div>
+                <h3>
+                    informations personnelles
+                </h3>
+                <div>
+                    <h4>
+                        pseudo: <span th:text="${utilisateur.pseudo}"></span>
+                    </h4>
+                </div>
+                <div>
+                    <h4>
+                        nom: <span th:text="${utilisateur.nom}"></span>
+                    </h4>
+                </div>
+                <div>
+                    <h4>
+                        prénom: <span th:text="${utilisateur.prenom}"></span>
+                    </h4>
+                </div>
+                <div>
+                    <h4>
+                        email: <span th:text="${utilisateur.email}"></span>
+                    </h4>
+                </div>
+                <div>
+                    <h3>
+                        téléphone: <span th:text="${utilisateur.telephone}"></span>
+                    </h3>
+                </div>
 
-        </ul>
-    </form>
+            </div>
+
+            <div>
+                <h3>
+                    Adresse
+                </h3>
+                <div>
+                    <h4>
+                        rue: <span th:text="${utilisateur.rue}"></span>
+                    </h4>
+                </div>
+                <div>
+                    <h4>
+                        code postal: <span th:text="${utilisateur.codePostal}"></span>
+                    </h4>
+                </div>
+                <div>
+                    <h4>
+                        ville: <span th:text="${utilisateur.ville}"></span>
+                    </h4>
+                </div>
+            </div>
+            <div>
+                <h3>
+                    Information financières
+                </h3>
+                <div>
+                    crédit: <span th:text="${utilisateur.credit} + 'points'"></span>
+                </div>
+
+            </div>
+            <div>
+                <h3>
+                    Status du compte
+                </h3>
+                <div>
+                    compte actif : <span th:text="${utilisateur.actif}"></span>
+                </div>
+                <div>
+                    role: <span th:text="${utilisateur.administrateur} + 'points'"></span>
+                </div>
+
+            </div>
+            </div>
+        </div>
+    </div>
 </main>
 
 </html>

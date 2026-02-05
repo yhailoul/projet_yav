@@ -2,33 +2,20 @@ package fr.eni.projetyav.controller;
 
 import fr.eni.projetyav.bll.ArticleVenduManager;
 import fr.eni.projetyav.bll.CategorieManager;
-import fr.eni.projetyav.bll.StorageManager;
 import fr.eni.projetyav.bll.UtilisateurService;
 import fr.eni.projetyav.bo.ArticleVendu;
 import fr.eni.projetyav.bo.Categorie;
-import fr.eni.projetyav.bo.Users;
 import fr.eni.projetyav.bo.Utilisateur;
-import fr.eni.projetyav.uploadingfiles.storage.StorageFileNotFoundException;
 import jakarta.servlet.http.HttpSession;
-import jakarta.validation.Valid;
-import org.springframework.core.io.Resource;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.time.LocalDate;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/utilisateur")
