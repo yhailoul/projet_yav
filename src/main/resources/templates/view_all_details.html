@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/layout :: frag-layout(title= ~{:: title},content= ~{::main} )}" lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Creation de compte</title>
+    <link rel="stylesheet" th:href="@{/css/inscription.css}">
+</head>
+<main>
+    <h1>Détails du profil</h1>
+    <br>
+    <form action="/utilisateur/allUsers/profil"
+          method="post"
+          data-th-object="${utilisateur}">
+        <ul class="flex-outer">
+            <li>
+                <input type="hidden" data-th-field="*{id_utilisateur}">
+            </li>
+            <li>
+                <label for="idLastName">Nom</label>
+                <input id="idLastName" type="text" data-th-field="*{nom}" >
+            </li>
+            <li>
+                <label for="idFirstName">prenom</label>
+                <input id="idFirstName" type="text" data-th-field="*{prenom}" >
+            </li>
+            <li>
+                <label for="idPseudo">pseudo</label>
+                <input id="idPseudo" type="text" data-th-field="*{pseudo}">
+            </li>
+            <li>
+                <label for="idEmail">email</label>
+                <input id="idEmail" type="text" data-th-field="*{email}">
+            </li>
+            <li>
+                <label for="idTelephone">telephone</label>
+                <input id="idTelephone" type="text" data-th-field="*{telephone}">
+            </li>
+            <li>
+                <label for="idRue">rue</label>
+                <input id="idRue" type="text" data-th-field="*{rue}">
+            </li>
+            <li>
+                <label for="idCodePostal">code postal</label>
+                <input id="idCodePostal" type="text" data-th-field="*{codePostal}">
+            </li>
+            <li>
+                <label for="idVille">ville</label>
+                <input id="idVille" type="text" data-th-field="*{ville}">
+            </li>
+            <li>
+                <label for="idActif">actif</label>
+                <input id="idActif" type="text" data-th-field="*{actif}">
+            </li>
+            <li>
+                <label for="idRole">role</label>
+                <input id="idRole" type="text" data-th-field="*{administrateur}">
+            </li>
+
+        </ul>
+    </form>
+</main>
+
+</html>

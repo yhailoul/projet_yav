@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/layout :: frag-layout(title= ~{:: title},content= ~{::main} )}" lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Creation de compte</title>
+  <link rel="stylesheet" th:href="@{/css/inscription.css}">
+</head>
+<main>
+  <table>
+    <thead>
+    <tr>
+      <td> pseudo</td>
+      <td> détails</td>
+      <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> désactivation du compte</td>
+      <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> suppression définitive du compte</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item:${userList}">
+      <td th:text="${item.pseudo}"></td>
+      <td><a th:href="@{/utilisateur/allUsers/profil(id=${item.id_utilisateur})}"> détails </a> </td>
+      <td> <a th:href="@{/utilisateur/allUsers/deactivate(id=${item.id_utilisateur})}">Déactivation du compte</a></td>
+      <td><a th:href="@{/utilisateur/allUsers/delete(id=${item.id_utilisateur})}">Suppression DÉFINITIVE </a></td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+
+</html>

@@ -35,7 +35,7 @@
             <li th:if="${#authorization.expression('isAuthenticated()')}">
                 <a th:href="@{/utilisateur/profil}"> Profil</a>
             </li>
-            <li><a th:href="@{/login}">Se connecter</a></li>
+            <li><a th:href="@{/login}" th:if="${#authorization.expression('!isAuthenticated()')}">Se connecter</a></li>
 
 
             <li><a th:href ="@{/utilisateur/inscription}" th:if="${#authorization.expression('!isAuthenticated()')}">S'inscrire</a></li>

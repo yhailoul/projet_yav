@@ -2,7 +2,7 @@
 <html lang="en">
 <head th:replace="layout/layout:: frag-layout
 						(title= ~{:: title},
-						content= ~{::main} )">
+						content= ~{::main} )" lang="fr">
     <meta charset="UTF-8">
 
   <link rel="stylesheet" th:href="@{/css/index.css}">
@@ -126,7 +126,7 @@
         </div> <!--faut que je prévois une logique pour acheter des points: mais en tout cas je devrais aller dans une autre page -->
       </div>
 
-      <div>
+      <div th:if="${#authorization.expression('hasRole(''USER'')')}">
         <button type="button">
           <a th:href="@{/utilisateur/modificationProfil}">
             Modifier le profil
@@ -134,7 +134,7 @@
         </button>
 
       </div>
-      <div>
+      <div th:if="${#authorization.expression('hasRole(''USER'')')}">
         <button type="button">
           <a th:href="@{/utilisateur/delete}">
             Supprimer le compte
@@ -148,24 +148,7 @@
   </div>
 
   <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
-    <table>
-      <thead>
-        <tr>
-          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> pseudo</td>
-          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> détails</td>
-          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> désactivation du compte</td>
-          <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}"> suppression définitive du compte</td>
-        </tr>
-      </thead>
-      <tbody>
-      <tr th:each="item:${userList}">
-        <td th:text="${item.pseudo}"></td>
-        <td th:href="@{/utilisateur/allUsers/profil(id=${item.id_utilisateur})}"> détails</td>
-        <td th:href="@{/utilisateur/allUsers/deactivate(id=${item.id_utilisateur})}">Déactivation du compte</td>
-        <td th:href="@{/utilisateur/allUsers/delete(id=${item.id_utilisateur})}">Suppression DÉFINITIVE </td>
-      </tr>
-      </tbody>
-    </table>
+    <a th:href="@{/utilisateur/allUsers}">VOIR TOUS LES UTILISATEURS</a>
   </div>
 
 </main>
