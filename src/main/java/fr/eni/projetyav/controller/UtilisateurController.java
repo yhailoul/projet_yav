@@ -27,6 +27,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -293,12 +294,42 @@ public class UtilisateurController {
 
     }
 
-    @GetMapping("/article/delete")
-    public String deleteArticle(@RequestParam(name="id") long id){
-        articleVenduManager.supprimerArticleVendu(id);
-        return"redirect:/utilisateur/mesVente";
+    @GetMapping("/article/view")
+    public String displayArticle(
+            @RequestParam(name="id_categorie", required=false) Integer id_categorie,
+            @RequestParam(name="nomArticle", required=false) String nomArticle,
+            Model model) {
+
+        List<ArticleVendu> venteEnCours = articleVenduManager.chercherVenteEnCours();
+        System.out.println("=== TOUTES LES ENCHERES EN COURS ===");
+        venteEnCours.forEach(System.out::println);
+        model.addAttribute("venteEnCours", venteEnCours);
+        System.out.println(articleVenduManager.chercherVenteEnCours());
+        model.addAttribute("listeCategorie", categorieManager.voirLesCategories());
+        // Liste complète
+        List<ArticleVendu> listeArticle = articleVenduManager.voirArticleVendu();
+        model.addAttribute("listeArticle", listeArticle);
+
+
+        // Filtre par nom
+        List<ArticleVendu> parNom = new ArrayList<>();
+        if(nomArticle != null && !nomArticle.isEmpty()) {
+            parNom = articleVenduManager.chercherArticleVenduNom(nomArticle);
+        }
+        model.addAttribute("parNom", parNom);
+
+        // Filtre par catégorie
+        List<ArticleVendu> parCategorie = new ArrayList<>();
+        if(id_categorie != null) {
+            parCategorie = articleVenduManager.chercherArticleVenduCategorie(id_categorie);
+        }
+        model.addAttribute("parCategorie", parCategorie);
+
+
+
+        return "view_article";
     }
 
-
+//
 
 }
