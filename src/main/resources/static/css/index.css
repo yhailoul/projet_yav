@@ -48,6 +48,8 @@
     margin: 0;
     font-size: 1.2rem;
     color: #333;
+    font-family: "Amiri", serif;
+    text-transform: uppercase;
 }
 
 .cate {
@@ -58,6 +60,16 @@
 .hidden{
     display: none;
 }
+/*.btn-search {*/
+/*    background-color: white;*/
+/*    width: 30%;*/
+/*    text-align: end;*/
+/*    font-weight: 600;*/
+/*    height: auto;*/
+/*    !*border: darkblue;*!*/
+/*    border-radius: 3px;*/
+/*    color: darkblue;*/
+/*}*/
 .btn-delete {
     display: inline-block;
     padding: 8px 16px;
