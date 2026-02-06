@@ -65,10 +65,10 @@ public class ArticleVenduManagerImpl implements ArticleVenduManager{
     }
 
 
+//CUD PARCE QUE y'a TROP DE READ DONC READ D'UN COTE, CUD DE L'AUTRE
     @Override
     public void ajouterArticleVendu(ArticleVendu articleVendu) {
         this.articleVenduRepository.ajouterArticleVendu(articleVendu);
-
     }
 
     @Override
@@ -83,13 +83,13 @@ public class ArticleVenduManagerImpl implements ArticleVenduManager{
 
     }
 
-    @Override
-    public void verifierDates(LocalDateTime debut, LocalDateTime fin){
-        if(fin.isBefore(debut) || fin.isEqual(debut)){
-            throw new IllegalArgumentException(
-                    "La date de fin doit être ultérieure à la date de début"
-            );
-
-        }
-    }
+//    @Override
+//    public void verifierDates(LocalDateTime debut, LocalDateTime fin){
+//        if(fin.isBefore(debut) || fin.isEqual(debut)){
+//            throw new IllegalArgumentException(
+//                    "La date de fin doit être ultérieure à la date de début"
+//            );
+//
+//        }
+//    }
 }

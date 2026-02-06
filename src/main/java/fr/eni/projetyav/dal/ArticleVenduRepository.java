@@ -29,9 +29,7 @@ public interface ArticleVenduRepository {
     //la date ne doit pas être antérieure à la date du jour
     //je ne sais pas si on doit ajouter un article + une enchere
     void ajouterArticleVendu(ArticleVendu articleVendu);
-
     void modifArticleVendu(ArticleVendu articleVendu);
-
     //si on supprime l'article, l'enchere s'efface on cascade?
     void supprimerArticleVendu(long id);
 }

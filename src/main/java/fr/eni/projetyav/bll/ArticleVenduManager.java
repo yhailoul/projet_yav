@@ -22,23 +22,20 @@ public interface ArticleVenduManager {
     public List<ArticleVendu> mesVenteFuture(long id);
 
 
-//    //je suis pas sûre si on doit chercher un article ou une enchère
+//ON UTILISE çA POUR TROUVER DANS LA RECHERCHE DE L'INDEX
     List <ArticleVendu> chercherArticleVenduNom(String nomArticle);
-
     public List<ArticleVendu> chercherArticleVenduCategorie(Integer id_categorie);
 
 
 
     public List<ArticleVendu> chercherVenteEnCours();
 
-    //je ne sais pas si on doit ajouter un article + une enchere
+    //CUD PARCE QUE y'a TROP DE READ DONC READ D'UN COTE, CUD DE L'AUTRE
     void ajouterArticleVendu(ArticleVendu articleVendu);
-
     void modifArticleVendu(ArticleVendu articleVendu);
-
     //si on supprime l'article, l'enchere s'efface on cascade?
     void supprimerArticleVendu(long id);
 
-
-    void verifierDates(LocalDateTime debut, LocalDateTime fin);
+//
+//    void verifierDates(LocalDateTime debut, LocalDateTime fin);
 }

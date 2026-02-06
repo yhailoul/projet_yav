@@ -28,8 +28,8 @@
 <!--&lt;!&ndash;            JE RETIRE POUR TESTER&ndash;&gt;-->
             <li th:if="${#authorization.expression('isAuthenticated()')}"
             ><a th:href="@{/utilisateur/article/add}">Vendre</a></li>
-            <li th:if="${#authorization.expression('hasRole(''USER'')')}"
-            ><a th:href="@{utilisateur/article/add}">Acheter</a></li>
+            <li th:if="${#authorization.expression('isAuthenticated()')}"
+            ><a th:href="@{/utilisateur/article/view}">Acheter</a></li>
             <li><a th:href="@{/categorie}">Categories</a></li>
             <li th:if="${#authorization.expression('isAuthenticated()')}">
                 <a th:href="@{/utilisateur/profil}"> Profil</a>

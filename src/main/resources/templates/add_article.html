@@ -16,6 +16,7 @@
             <li>
                 <label for="idCategorie">Categorie</label>
 
+                <!--LISTE DE CATEGORIE A SELECTIONNER-->
                 <select id="idCategorie" name="id_categorie">
                     <option th:each="item: ${listeCategorie}"
                             th:text="${item.libelle}"
@@ -26,6 +27,7 @@
             <li>
                 <label for="description">Description</label>
                 <textarea id="description" type="text" name="description"></textarea>
+                <!--TEXTEAREA POUR AVOIR ASSEZ DE PLACE-->
             </li>
             <li>
                 <label for="dateDebutEnchere">Début de début des enchères</label>

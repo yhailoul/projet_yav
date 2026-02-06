@@ -34,11 +34,15 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
     //VOIR TOUTES VENTES EN COURS PEU IMPORTE LA DATE
     @Override
     public List<ArticleVendu> voirArticleVendu() {
-        String sql = "select * from article_vendu";
-
+        String sql = """
+        select a.*, c.libelle, u.pseudo
+        from article_vendu a
+        JOIN categorie c ON a.id_categorie = c.id_categorie
+        JOIN utilisateur u ON a.id_utilisateur = u.id_utilisateur;
+""";
         //on ajoute le beanPropertyRowMapper pour gérer la liste des objets
         //lancement de la requête de récupérer de la liste d'articleVendu qui est passé en retour
-        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(ArticleVendu.class));
+        return jdbcTemplate.query(sql, new ArticleVenduRowMapper());
     }
 
     //TROUVER UN ARTICLE PRECIS SELON SON ID
@@ -310,7 +314,9 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
 
         String sql = "insert into article_vendu(nom_article, description, date_debut_encheres, date_fin_enchere, mise_a_prix, id_categorie, id_utilisateur)"+
         "values(:nomArticle, :description, :dateDebutEnchere, :dateFinEnchere, :miseAPrix, :id_categorie, :id_utilisateur)";
-// IL FAUT QUE LA DATE DE DEBUT SOIT ANTERIEURE A LA DATE DE FIN
+
+
+// IL FAUT QUE LA DATE DE DEBUT SOIT ANTERIEURE A LA DATE DE FIN DC AJOUT D'UNE CONTRAINTE DANS article_vendu
         //à utiliser lorsque les noms de la table et de la bo sont identiques
         BeanPropertySqlParameterSource map = new BeanPropertySqlParameterSource(articleVendu);
 
@@ -320,7 +326,7 @@ public class ArticleVenduRepositorySql implements  ArticleVenduRepository{
         //récupération de l'id qui vient d'être créé
         long id = keyHolder.getKey().longValue();
 
-        //associe la clé à l'objet passé en paramètre
+        //associe la clé à l'objet passé en paramètre pour le réutiliser ensuite
         articleVendu.setId_article(id);
 
     }

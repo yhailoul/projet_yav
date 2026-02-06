@@ -223,18 +223,14 @@ public class UtilisateurController {
 
         long userId = currentUser.getId_utilisateur();
 
-        System.out.println("=== AFFICHAGE MES VENTES ===");
-        System.out.println("User ID: " + userId);
 
         List<ArticleVendu> mesVentePassee = articleVenduManager.mesVentePassee(userId);
-        System.out.println("Ventes passées: " + mesVentePassee.size());
+
 
         List<ArticleVendu> mesVenteEnCours = articleVenduManager.mesVenteEnCours(userId);
-        System.out.println("Ventes en cours: " + mesVenteEnCours.size());
+
 
         List<ArticleVendu> mesVenteFuture = articleVenduManager.mesVenteFuture(userId);
-        System.out.println("Ventes futures: " + mesVenteFuture.size());
-        System.out.println("============================");
 
         model.addAttribute("mesVentePassee", mesVentePassee);
         model.addAttribute("mesVenteEnCours", mesVenteEnCours);
@@ -252,36 +248,32 @@ public class UtilisateurController {
         return"add_article";
     }
 
+
     @PostMapping("/article/create")
     public String createArticle(@ModelAttribute("article") ArticleVendu articleVendu,
                                 @RequestParam("id_categorie") Long id_categorie,
                                 Authentication authentication,
                                 Model model){
+        //CREE SUR EXEMPLE BARBIE AVEC @REQUEST PARAM POUR RECUP ID CATEGORIE
+        // INJECTE L'OBJET "AUTHENTIFICATION" DE LA SECU
 
+
+        //APPELLE LA FONCTION POUR RECUPERER L'ID UTILISATEUR
         Utilisateur currentUser = getCurrentUser(authentication);
 
-        if(currentUser == null){
-            return "redirect:/login";
-        }
-
-
-        // Validation de la date
-        if(articleVendu.getDateFinEnchere().isBefore(articleVendu.getDateDebutEnchere())){
-            model.addAttribute("error", "La date de fin doit être après la date de début");
-            model.addAttribute("listeCategorie", categorieManager.voirLesCategories());
-            return "add_article";
-        }
-
+        //ASSOCIE L'UTILISATEUR A L'ARTICLE QU'IL VIENT DE CREER(et recup son id)
         articleVendu.setId_utilisateur(currentUser.getId_utilisateur());
 
+        //RECUPERE CATEGORIE DEPUIS L'ID MEME SI C'EST LE LIBELLE QUI S'AFFICHE DANS L'IHM
         Categorie categorie = categorieManager.trouverCategorieParId(id_categorie);
+
+        //ASSOCIE L'ARTICLE A SA CATEGORIE
         articleVendu.setCategorie(categorie);
 
+        //SAUVEGARDE L'ARTICLE DANS LA BD
         articleVenduManager.ajouterArticleVendu(articleVendu);
 
-        System.out.println("Article créé avec ID: " + articleVendu.getId_article());
-        System.out.println("========================");
-
+        //REDIRIGE DANS LA LISTE DE MES VENTES
         return "redirect:/utilisateur/mesVente";
 
 
